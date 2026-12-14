@@ -17,7 +17,7 @@
 - Tests: 35 Python, 24 Node, 11 built-site, all passing. `astro check` shows 0 errors, the build makes 1,639 pages in about 10 seconds, and the SEO audit is clean.
 - Price history was backfilled from LiteLLM's git history: 78 real events since 23 Oct 2026
 - Daily console: `npm run today`, one-click send to Bluesky, Mastodon and Telegram, with compose links for X and LinkedIn
-- Canonical repo is on the main GitHub account. The daily job runs on a mirror owned by a second GitHub account (signed in with the Neo01 Google account).
+- Repos: canonical github.com/The-Neo-Programmer/gauge (main account); the daily job runs on the mirror github.com/Neooo-01/gauge (Neo01 Google sign-in). `git push` updates both; `git pull` takes data from the mirror. A verified run on GitHub takes 45s: 35 tests pass and all 1,639 pages build in 2.5s.
 
 ## Plans and research for this project
 

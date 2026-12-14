@@ -12,7 +12,7 @@ npm run today
 
 This pulls the morning's prices and opens a private page on your computer. Click **Send all** to post to Bluesky, Mastodon and Telegram at once. X and LinkedIn are one click each: the post opens ready to publish. You can edit any post before it goes out. A short checklist tells you if anything else needs you, such as a stale price update on a Monday Search Console check.
 
-Everything else (prices, history, build, deploy, search-engine pings) runs by itself at 07:00 IST. On days when no price changed, the job only records that it checked and skips the build, which takes about 30 seconds.
+Everything else (prices, history, build, deploy, search-engine pings) runs by itself at 07:00 IST. A full run (install, tests, build of all pages, audit) takes about 45 seconds on GitHub. On days when nothing changed it skips the build and takes about 20.
 
 ## One-time setup
 
@@ -20,11 +20,11 @@ Everything else (prices, history, build, deploy, search-engine pings) runs by it
 
 | What | Account | Why |
 |---|---|---|
-| Canonical repo | Main GitHub account | Where the code lives |
-| Actions mirror | Second GitHub account | Runs the daily job; pushes the day's data back to the main repo |
+| Canonical repo | The-Neo-Programmer (main, 092) | [The-Neo-Programmer/gauge](https://github.com/The-Neo-Programmer/gauge), where the code lives |
+| Actions mirror | Neooo-01 (Neo01 Google sign-in) | [Neooo-01/gauge](https://github.com/Neooo-01/gauge) runs the daily job and commits the day's data |
 | Cloudflare | Your choice | Hosts the site on `gauge.pages.dev` |
 
-Pushing from your computer goes to both repos at once (`git push`), because `origin` has two push URLs. The second account adds the main account as a collaborator on the mirror, so one sign-in covers both.
+On this computer, `git push` updates both repos at once, and `git pull` (which `npm run today` runs) brings in the daily data from the mirror. Git uses your 092 sign-in for the main repo and the GitHub CLI's Neooo-01 sign-in for the mirror. If `MAIN_REPO_TOKEN` is set, the daily job also copies its data to the main repo; without it, the main repo catches up whenever you push.
 
 ### 2. GitHub Actions settings, on the mirror repo
 
@@ -43,14 +43,14 @@ Settings > Secrets and variables > Actions.
 
 | Name | Value |
 |---|---|
-| `ACTIONS_REPO` | `<second-account>/gauge`, so only the mirror runs the job |
-| `MAIN_REPO` | `<main-account>/gauge` |
-| `SITE_URL` | `https://gauge.pages.dev`, or your domain later |
+| `ACTIONS_REPO` | `Neooo-01/gauge`, so only the mirror runs the job (already set) |
+| `MAIN_REPO` | `The-Neo-Programmer/gauge` (already set) |
+| `SITE_URL` | `https://gauge.pages.dev`, or your domain later (already set) |
 | `CF_PAGES_PROJECT` | `gauge` (optional) |
 
 Revenue variables (`PUBLIC_AD_PROVIDER`, `AFF_*_URL` and others) are listed in [SCALING.md](SCALING.md). Leave them unset until you are approved: nothing shows until they exist.
 
-On the main repo, set only `ACTIONS_REPO` to the same value, so it never runs the job itself.
+The main repo has only `ACTIONS_REPO` set (already done), so it never runs the job itself.
 
 ### 3. Cloudflare Pages
 
