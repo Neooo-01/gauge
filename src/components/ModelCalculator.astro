@@ -1,0 +1,132 @@
+---
+interface Props {
+  model: {
+    name: string;
+    inputPer1M: number;
+    outputPer1M: number;
+    cacheReadPer1M: number | null;
+    batchInputPer1M: number | null;
+    batchOutputPer1M: number | null;
+    maxInputTokens: number;
+  };
+}
+
+const { model } = Astro.props;
+const presets = [
+  { id: 'chat', label: 'Chatbot', inputTokens: 1200, outputTokens: 350, requestsPerDay: 2500 },
+  { id: 'rag', label: 'Document Q&A', inputTokens: 8500, outputTokens: 600, requestsPerDay: 1000 },
+  { id: 'agent', label: 'Coding agent', inputTokens: 32000, outputTokens: 2500, requestsPerDay: 400 },
+  { id: 'batch', label: 'Bulk processing', inputTokens: 4000, outputTokens: 500, requestsPerDay: 25000 },
+];
+---
+
+<div
+  class="instrument p-5 sm:p-7"
+  data-model-calc
+  data-input-rate={model.inputPer1M}
+  data-output-rate={model.outputPer1M}
+  data-cache-rate={model.cacheReadPer1M ?? ''}
+  data-batch-in-rate={model.batchInputPer1M ?? ''}
+  data-batch-out-rate={model.batchOutputPer1M ?? ''}
+  data-max-input={model.maxInputTokens || 0}
+>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 class="text-lg font-semibold">What would {model.name} cost you?</h2>
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Workload presets">
+      {presets.map((p, i) => (
+        <button
+          type="button"
+          class="btn-quiet"
+          data-preset={p.id}
+          data-in={p.inputTokens}
+          data-out={p.outputTokens}
+          data-reqs={p.requestsPerDay}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {p.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <label><span class="label">Input tokens per request</span><input type="number" min="0" step="100" value="1200" data-field="in" class="field num" /></label>
+    <label><span class="label">Output tokens per request</span><input type="number" min="0" step="50" value="350" data-field="out" class="field num" /></label>
+    <label><span class="label">Requests per day</span><input type="number" min="0" step="100" value="2500" data-field="reqs" class="field num" /></label>
+    <label>
+      <span class="label">Cached input share (%)</span>
+      <input type="number" min="0" max="100" step="5" value={model.cacheReadPer1M ? '40' : '0'} disabled={!model.cacheReadPer1M} data-field="cache" class="field num" />
+    </label>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+    <label class="inline-flex items-center gap-2">
+      <input type="checkbox" data-field="batch" disabled={!model.batchInputPer1M} class="h-4 w-4 accent-[var(--c-signal)]" />
+      Use batch pricing {!model.batchInputPer1M && <span class="text-faint">(not offered for this model)</span>}
+    </label>
+    <span data-out="ctx" class="num"></span>
+  </div>
+
+  <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+    <div class="bg-paper p-4"><dt class="text-sm text-muted">Per request</dt><dd data-out="req" class="readout mt-1 text-xl">$0.00</dd></div>
+    <div class="bg-paper p-4"><dt class="text-sm text-muted">Per day</dt><dd data-out="day" class="readout mt-1 text-xl">$0.00</dd></div>
+    <div class="bg-paper p-4"><dt class="text-sm text-muted">Per month</dt><dd data-out="month" class="readout mt-1 text-2xl text-signal-ink">$0.00</dd></div>
+    <div class="bg-paper p-4"><dt class="text-sm text-muted">Per year</dt><dd data-out="year" class="readout mt-1 text-xl">$0.00</dd></div>
+  </dl>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-model-calc]:not([data-ready])').forEach((root) => {
+      root.dataset.ready = '1';
+      const num = (v) => (v === '' || v === undefined ? null : parseFloat(v));
+      const inRate = num(root.dataset.inputRate) || 0;
+      const outRate = num(root.dataset.outputRate) || 0;
+      const cacheRate = num(root.dataset.cacheRate);
+      const bIn = num(root.dataset.batchInRate);
+      const bOut = num(root.dataset.batchOutRate);
+      const maxIn = num(root.dataset.maxInput) || 0;
+      const f = (n) => root.querySelector(`[data-field="${n}"]`);
+      const o = (n) => root.querySelector(`[data-out="${n}"]`);
+      const val = (n) => Math.max(0, parseFloat(f(n).value || '0') || 0);
+
+      const recalc = () => {
+        const inTok = val('in');
+        const outTok = val('out');
+        const reqs = val('reqs');
+        const batch = f('batch').checked && bIn !== null;
+        const effIn = batch ? bIn : inRate;
+        const effOut = batch && bOut !== null ? bOut : outRate;
+        const cachePct = cacheRate !== null ? Math.min(100, val('cache')) : 0;
+        const cached = inTok * (cachePct / 100);
+        const perReq = ((inTok - cached) * effIn + cached * (cacheRate ?? effIn) + outTok * effOut) / 1e6;
+        const day = perReq * reqs;
+        const money = window.gaugeMoney;
+        window.gaugeTween(o('req'), perReq, (v) => (v > 0 && v < 1 ? '$' + v.toFixed(4) : money(v)));
+        window.gaugeTween(o('day'), day, money);
+        window.gaugeTween(o('month'), day * 30, money);
+        window.gaugeTween(o('year'), day * 365, money);
+        o('ctx').textContent = maxIn ? `Uses ${((inTok / maxIn) * 100).toFixed(1)}% of the ${maxIn.toLocaleString()}-token context` : '';
+      };
+
+      root.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          f('in').value = btn.dataset.in;
+          f('out').value = btn.dataset.out;
+          f('reqs').value = btn.dataset.reqs;
+          root.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          recalc();
+        });
+      });
+      root.querySelectorAll('input').forEach((el) =>
+        el.addEventListener('input', () => {
+          if (el.type === 'number' && el.dataset.field !== 'cache') {
+            root.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          }
+          recalc();
+        }),
+      );
+      recalc();
+    });
+  })();
+</script>

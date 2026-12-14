@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { comparisons, modelBySlug } from '@/lib/datasets';
+import { formatMoney } from '@/config/site';
+
+const title = `AI model comparisons: ${comparisons.length} head-to-head cost breakdowns`;
+const description = `Side-by-side token prices and monthly cost calculators for ${comparisons.length} pairs of AI models from OpenAI, Anthropic, Google, DeepSeek, xAI and Mistral.`;
+const byModel = new Map<string, typeof comparisons>();
+for (const c of comparisons) {
+  for (const s of [c.modelA, c.modelB]) {
+    if (!byModel.has(s)) byModel.set(s, []);
+    byModel.get(s)!.push(c);
+  }
+}
+const groups = [...byModel.entries()]
+  .map(([slug, list]) => ({ model: modelBySlug.get(slug)!, list }))
+  .filter((g) => g.model)
+  .sort((x, y) => x.model.providerLabel.localeCompare(y.model.providerLabel) || x.model.name.localeCompare(y.model.name));
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ label: 'Compare' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Compare two models</h1>
+  <p class="mt-3 max-w-2xl text-muted">Pick a model, then the one you're weighing it against. Each page has a calculator for your own workload.</p>
+
+  <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+    {groups.map((g, i) => (
+      <section class="reveal" style={`--i:${i % 6}`}>
+        <h2 class="font-semibold"><a href={`/models/${g.model.slug}/`} class="hover:underline">{g.model.name}</a></h2>
+        <p class="text-sm text-faint">{g.model.providerLabel}, {formatMoney(g.model.inputPer1M)} / {formatMoney(g.model.outputPer1M)}</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          {g.list.map((c) => {
+            const other = modelBySlug.get(c.modelA === g.model.slug ? c.modelB : c.modelA);
+            return <li><a href={`/compare/${c.slug}/`} class="text-muted hover:text-text">vs {other?.name}</a></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

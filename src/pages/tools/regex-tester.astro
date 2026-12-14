@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+---
+
+<BaseLayout
+  title="Regex tester for JavaScript: matches and capture groups"
+  description="Test JavaScript regular expressions, flags (g, i, m, s), match positions, and capture groups live in your browser."
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/' }, { label: 'Regex Tester' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Regex tester</h1>
+  <p class="mt-2 text-sm text-muted">Live pattern evaluation with instant capture group inspection.</p>
+
+  <div class="instrument mt-6 p-5">
+    <div class="grid gap-3 sm:grid-cols-4">
+      <label class="block sm:col-span-3">
+        <span class="text-xs font-semibold text-muted">Regular Expression</span>
+        <input id="rx-pattern" type="text" value="(HTTP|SQLSTATE)\s+([0-9A-Z]{3,5})" class="field mt-1 font-mono" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-semibold text-muted">Flags</span>
+        <input id="rx-flags" type="text" value="gi" class="field mt-1 font-mono" />
+      </label>
+    </div>
+
+    <label class="mt-4 block">
+      <span class="text-xs font-semibold text-muted">Test String</span>
+      <textarea id="rx-text" rows="5" class="field mt-1 font-mono text-xs">Gateway returned HTTP 429 after database threw SQLSTATE 53300 and HTTP 503.</textarea>
+    </label>
+
+    <div id="rx-status" class="mt-3 font-mono text-xs text-signal-ink">0 matches</div>
+    <div id="rx-matches" class="mt-3 space-y-2 text-xs" />
+  </div>
+
+  <AdSlot slotName="tool-regex" keywords="regex,javascript,devtools" />
+  <Partners context="tool" campaign="tool-regex-tester" />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const patEl = document.getElementById('rx-pattern');
+    const flagsEl = document.getElementById('rx-flags');
+    const textEl = document.getElementById('rx-text');
+    const statusEl = document.getElementById('rx-status');
+    const outEl = document.getElementById('rx-matches');
+
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const run = () => {
+      try {
+        const flags = flagsEl.value.includes('g') ? flagsEl.value : flagsEl.value + 'g';
+        const re = new RegExp(patEl.value, flags);
+        const matches = Array.from(textEl.value.matchAll(re)).slice(0, 100);
+        statusEl.className = 'mt-3 text-sm text-muted';
+        statusEl.textContent = matches.length === 1 ? '1 match' : `${matches.length} matches`;
+        outEl.innerHTML = matches
+          .map(
+            (m, i) => `<div class="rounded-lg border border-line bg-paper p-3 font-mono">
+              <div class="text-signal-ink">#${i + 1} @ index ${m.index}: ${esc(m[0])}</div>
+              ${m.length > 1 ? `<div class="mt-1 text-muted">Groups: ${m.slice(1).map((g, gi) => `[${gi + 1}]=${esc(String(g ?? ''))}`).join(', ')}</div>` : ''}
+            </div>`,
+          )
+          .join('');
+      } catch (e) {
+        statusEl.className = 'mt-3 font-mono text-xs text-signal-ink';
+        statusEl.textContent = `Regex error: ${e.message}`;
+        outEl.innerHTML = '';
+      }
+    };
+
+    [patEl, flagsEl, textEl].forEach((el) => el.addEventListener('input', run));
+    run();
+  })();
+</script>

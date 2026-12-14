@@ -1,0 +1,36 @@
+---
+import { pickOffers, type PageContext } from '@/config/monetization';
+
+interface Props {
+  context: PageContext;
+  campaign: string;
+  heading?: string;
+}
+
+const { context, campaign, heading = 'Ways to spend less' } = Astro.props;
+const picks = pickOffers(context, campaign, 2);
+---
+
+{picks.length > 0 && (
+  <section class="reveal mt-12 border-t border-line pt-8">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="text-lg font-semibold">{heading}</h2>
+      <span class="text-xs text-faint">Partner links. We may earn a commission.</span>
+    </div>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {picks.map(({ offer, url }) => (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener sponsored"
+          data-partner={offer.id}
+          class="group rounded-xl border border-line p-5 transition-colors hover:border-text"
+        >
+          <div class="font-semibold">{offer.name}</div>
+          <p class="mt-1 text-sm leading-relaxed text-muted">{offer.pitch}</p>
+          <div class="mt-3 text-sm font-medium underline decoration-line-strong underline-offset-4 transition-colors group-hover:decoration-signal">{offer.cta}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

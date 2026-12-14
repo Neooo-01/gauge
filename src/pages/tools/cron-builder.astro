@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+---
+
+<BaseLayout
+  title="Cron expression builder: read a cron schedule and see the next runs"
+  description="Build and validate 5-field Unix/GitHub Actions cron schedules with human-readable descriptions and upcoming UTC run timestamps."
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/' }, { label: 'Cron Builder' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Cron expression builder</h1>
+  <p class="mt-2 text-sm text-muted">Inspect 5-field cron schedules for Linux crontab, Kubernetes CronJobs, and GitHub Actions.</p>
+
+  <div class="instrument mt-6 p-5">
+    <div class="flex flex-wrap gap-2">
+      <button type="button" data-cron="*/5 * * * *" class="btn-quiet">Every 5 min</button>
+      <button type="button" data-cron="0 * * * *" class="btn-quiet">Hourly</button>
+      <button type="button" data-cron="0 6 * * *" class="btn-quiet">Daily 06:00 UTC</button>
+      <button type="button" data-cron="0 9 * * 1-5" class="btn-quiet">Weekdays 09:00</button>
+      <button type="button" data-cron="0 0 1 * *" class="btn-quiet">Monthly 1st</button>
+    </div>
+
+    <div class="mt-4">
+      <label for="cron-expr" class="label text-muted">5-Field Cron Expression</label>
+      <input id="cron-expr" type="text" value="0 6 * * *" class="field mt-1.5 font-mono text-lg text-signal-ink" />
+      <div class="mt-1.5 font-mono text-xs text-faint">minute (0-59) · hour (0-23) · day-of-month (1-31) · month (1-12) · day of week (0-6, Sunday is 0)</div>
+    </div>
+
+    <div id="cron-human" class="mt-4 rounded-lg border border-signal bg-signal-wash px-4 py-3 text-sm font-medium text-signal-ink">
+      —
+    </div>
+
+    <div class="mt-5">
+      <h2 class="text-lg font-semibold">Next 6 runs (UTC)</h2>
+      <ul id="cron-runs" class="mt-2 space-y-1.5 font-mono text-xs text-text" />
+    </div>
+  </div>
+
+  <AdSlot slotName="tool-cron" keywords="cron,devops,github-actions" />
+  <Partners context="tool" campaign="tool-cron-builder" />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const exprEl = document.getElementById('cron-expr');
+    const humanEl = document.getElementById('cron-human');
+    const runsEl = document.getElementById('cron-runs');
+
+    const expandField = (token, min, max) => {
+      const set = new Set();
+      for (const part of token.split(',')) {
+        const [rangePart, stepStr] = part.split('/');
+        const step = stepStr ? parseInt(stepStr, 10) : 1;
+        if (!Number.isInteger(step) || step <= 0) return null;
+        let start = min;
+        let end = max;
+        if (rangePart !== '*') {
+          if (rangePart.includes('-')) {
+            const [a, b] = rangePart.split('-').map((x) => parseInt(x, 10));
+            if (!Number.isInteger(a) || !Number.isInteger(b) || a < min || b > max || a > b) return null;
+            start = a;
+            end = b;
+          } else {
+            const v = parseInt(rangePart, 10);
+            if (!Number.isInteger(v) || v < min || v > max) return null;
+            start = v;
+            end = stepStr ? max : v;
+          }
+        }
+        for (let i = start; i <= end; i += step) set.add(i);
+      }
+      return set;
+    };
+
+    const compute = () => {
+      const parts = exprEl.value.trim().split(/\s+/);
+      if (parts.length !== 5) {
+        humanEl.textContent = 'Invalid expression: expected exactly 5 space-separated fields.';
+        runsEl.innerHTML = '';
+        return;
+      }
+      const mins = expandField(parts[0], 0, 59);
+      const hrs = expandField(parts[1], 0, 23);
+      const doms = expandField(parts[2], 1, 31);
+      const mons = expandField(parts[3], 1, 12);
+      const dows = expandField(parts[4], 0, 6);
+      if (!mins || !hrs || !doms || !mons || !dows) {
+        humanEl.textContent = 'Invalid cron field value or range.';
+        runsEl.innerHTML = '';
+        return;
+      }
+
+      // Standard cron: when both day fields are restricted, a run happens if EITHER matches
+      const domAny = parts[2] === '*';
+      const dowAny = parts[4] === '*';
+      const dayMatch = (d) => {
+        const dom = doms.has(d.getUTCDate());
+        const dow = dows.has(d.getUTCDay());
+        if (domAny && dowAny) return true;
+        if (domAny) return dow;
+        if (dowAny) return dom;
+        return dom || dow;
+      };
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const pad = (n) => String(n).padStart(2, '0');
+      const describe = () => {
+        const [m, h, dom, mon, dow] = parts;
+        let when;
+        if (m === '*' && h === '*') when = 'Every minute';
+        else if (/^\*\/\d+$/.test(m) && h === '*') when = `Every ${m.slice(2)} minutes`;
+        else if (/^\d+$/.test(m) && h === '*') when = `At minute ${m} of every hour`;
+        else if (/^\d+$/.test(m) && /^\d+$/.test(h)) when = `At ${pad(h)}:${pad(m)} UTC`;
+        else when = `At minute ${m}, hour ${h} (UTC)`;
+        const bits = [when];
+        if (dow !== '*') bits.push(`on ${dow.split(',').map((x) => (/^\d$/.test(x) ? days[+x] : x.replace(/(\d)-(\d)/, (_, a, b) => `${days[+a]} to ${days[+b]}`))).join(', ')}`);
+        if (dom !== '*') bits.push(`${dow !== '*' ? 'or ' : ''}on day ${dom} of the month`);
+        if (mon !== '*') bits.push(`in month ${mon}`);
+        return bits.join(' ') + '.';
+      };
+      humanEl.textContent = describe();
+
+      const runs = [];
+      const cursor = new Date();
+      cursor.setUTCSeconds(0, 0);
+      cursor.setUTCMinutes(cursor.getUTCMinutes() + 1);
+      let guard = 0;
+      while (runs.length < 6 && guard < 525600) {
+        guard++;
+        if (
+          mins.has(cursor.getUTCMinutes()) &&
+          hrs.has(cursor.getUTCHours()) &&
+          dayMatch(cursor) &&
+          mons.has(cursor.getUTCMonth() + 1)
+        ) {
+          runs.push(cursor.toISOString().replace('T', ' ').slice(0, 19) + ' UTC');
+        }
+        cursor.setUTCMinutes(cursor.getUTCMinutes() + 1);
+      }
+      runsEl.innerHTML = runs
+        .map((r) => `<li class="rounded border border-line bg-paper px-3 py-1.5">${r}</li>`)
+        .join('');
+    };
+
+    document.querySelectorAll('[data-cron]').forEach((b) =>
+      b.addEventListener('click', () => {
+        exprEl.value = b.dataset.cron;
+        compute();
+      }),
+    );
+    exprEl.addEventListener('input', compute);
+    compute();
+  })();
+</script>

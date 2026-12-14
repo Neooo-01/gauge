@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ModelCalculator from '@/components/ModelCalculator.astro';
+import Sparkline from '@/components/Sparkline.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { formatMoney, formatTokens, formatPct, modeLabel, siteUrl } from '@/config/site';
+import { models, comparisons, priceSeries, priceEvents, providerSlug, modelBySlug, type ModelEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return models.map((model) => ({ params: { slug: model.slug }, props: { model } }));
+}
+
+interface Props {
+  model: ModelEntry;
+}
+
+const { model } = Astro.props;
+const series = priceSeries(model.slug);
+const events = priceEvents.filter((e) => e.slug === model.slug && e.type === 'price').slice(0, 6);
+const related = comparisons.filter((c) => c.modelA === model.slug || c.modelB === model.slug).slice(0, 6);
+const siblings = models
+  .filter((m) => m.provider === model.provider && m.slug !== model.slug && m.mode === model.mode)
+  .sort((a, b) => Math.abs(a.blendedPer1M - model.blendedPer1M) - Math.abs(b.blendedPer1M - model.blendedPer1M))
+  .slice(0, 6);
+const successor = model.successorModel ? [...modelBySlug.values()].find((m) => m.id === model.successorModel) : undefined;
+
+// Open models are sold by several hosts under the same name; keep titles unique
+const shared = models.filter((m) => m.name === model.name).length > 1;
+const label = shared ? `${model.name} on ${model.providerLabel}` : model.name;
+const sample = ((2500 * model.inputPer1M + 600 * model.outputPer1M) / 1e6) * 10_000;
+const title = `${label} pricing: ${formatMoney(model.inputPer1M)} input, ${formatMoney(model.outputPer1M)} output per 1M tokens`;
+const description = `${label}${shared ? '' : ` by ${model.providerLabel}`} costs ${formatMoney(model.inputPer1M)} per million input tokens and ${formatMoney(model.outputPer1M)} per million output tokens, with a ${formatTokens(model.maxInputTokens)} context window. Calculate your monthly bill and see cheaper options.`;
+const badgeMd = `[![${model.name} price](${siteUrl(`/badge/${model.slug}.svg`)})](${siteUrl(`/models/${model.slug}/`)})`;
+
+const faq = [
+  {
+    q: `How much does ${model.name} cost?`,
+    a: `${model.name} costs ${formatMoney(model.inputPer1M)} per million input tokens and ${formatMoney(model.outputPer1M)} per million output tokens.${model.cacheReadPer1M ? ` Cached input is ${formatMoney(model.cacheReadPer1M)} per million.` : ''}${model.batchInputPer1M ? ` Batch requests cost ${formatMoney(model.batchInputPer1M)} in and ${formatMoney(model.batchOutputPer1M ?? 0)} out.` : ''}`,
+  },
+  {
+    q: `What is the context window of ${model.name}?`,
+    a: `${model.name} accepts up to ${formatTokens(model.maxInputTokens)} input tokens${model.maxOutputTokens ? ` and returns up to ${formatTokens(model.maxOutputTokens)} output tokens` : ''}.`,
+  },
+  {
+    q: `How much do 10,000 requests to ${model.name} cost?`,
+    a: `With 2,500 input and 600 output tokens per request, 10,000 requests cost about ${formatMoney(sample)}.`,
+  },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `${model.name} cost calculator`,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: siteUrl(`/models/${model.slug}/`),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <Breadcrumbs items={[{ label: 'Prices', href: '/models/' }, { label: model.providerLabel, href: `/providers/${providerSlug(model.provider)}/` }, { label: model.name }]} />
+
+  <header class="flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <p class="text-muted">{model.providerLabel}, {modeLabel(model.mode)}</p>
+      <h1 class="mt-1 text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-tight tracking-tight">{model.name}</h1>
+      {model.deprecationDate && (
+        <p class="mt-2 text-sm text-signal-ink">
+          {model.providerLabel} retires this model on {model.deprecationDate}.
+          {successor && <> Its replacement is <a class="link" href={`/models/${successor.slug}/`}>{successor.name}</a>.</>}
+        </p>
+      )}
+    </div>
+    <a href={model.providerWebsite} target="_blank" rel="noopener nofollow" class="btn-quiet">Official pricing page</a>
+  </header>
+
+  <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-line py-6 lg:grid-cols-4">
+    <div><dt class="text-sm text-muted">Input, per 1M tokens</dt><dd class="readout mt-1 text-3xl">{formatMoney(model.inputPer1M)}</dd></div>
+    <div><dt class="text-sm text-muted">Output, per 1M tokens</dt><dd class="readout mt-1 text-3xl">{formatMoney(model.outputPer1M)}</dd></div>
+    <div><dt class="text-sm text-muted">Context window</dt><dd class="readout mt-1 text-3xl">{formatTokens(model.maxInputTokens)}</dd></div>
+    <div><dt class="text-sm text-muted">10,000 typical requests</dt><dd class="readout mt-1 text-3xl">{formatMoney(sample)}</dd></div>
+  </dl>
+
+  <div class="mt-10">
+    <ModelCalculator model={model} />
+  </div>
+
+  <AdSlot slotName="model" keywords={`ai,${model.provider},llm,pricing`} />
+
+  <section class="reveal mt-14 grid gap-12 lg:grid-cols-2">
+    <div>
+      <h2 class="text-xl font-semibold">Price history</h2>
+      <div class="mt-4">
+        {series.length ? <Sparkline series={series} /> : <p class="text-muted">No history yet.</p>}
+      </div>
+      {events.length > 0 && (
+        <ul class="mt-4 space-y-1 text-sm">
+          {events.map((e) => (
+            <li class="num">
+              <span class="text-muted">{e.date}</span>: input {formatMoney(e.inputOld ?? 0)} to {formatMoney(e.inputNew ?? 0)}, output {formatMoney(e.outputOld ?? 0)} to {formatMoney(e.outputNew ?? 0)} ({formatPct(e.changePct ?? 0)})
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold">Full price sheet</h2>
+      <table class="ratecard sheet mt-3">
+        <tbody>
+          <tr><td class="text-muted">Input</td><td class="r">{formatMoney(model.inputPer1M)} / 1M</td></tr>
+          <tr><td class="text-muted">Output</td><td class="r">{formatMoney(model.outputPer1M)} / 1M</td></tr>
+          <tr><td class="text-muted">Cached input</td><td class="r">{model.cacheReadPer1M !== null ? `${formatMoney(model.cacheReadPer1M)} / 1M` : 'Not offered'}</td></tr>
+          <tr><td class="text-muted">Cache write</td><td class="r">{model.cacheWritePer1M !== null ? `${formatMoney(model.cacheWritePer1M)} / 1M` : 'Not offered'}</td></tr>
+          <tr><td class="text-muted">Batch input / output</td><td class="r">{model.batchInputPer1M !== null ? `${formatMoney(model.batchInputPer1M)} / ${formatMoney(model.batchOutputPer1M ?? 0)}` : 'Not offered'}</td></tr>
+          <tr><td class="text-muted">Max output</td><td class="r">{formatTokens(model.maxOutputTokens)}</td></tr>
+          <tr><td class="text-muted">Can do</td><td class="r">{model.capabilities.length ? model.capabilities.join(', ') : 'Text only'}</td></tr>
+          <tr><td class="text-muted">API id</td><td class="r"><code class="text-xs">{model.id}</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="reveal mt-14 grid gap-12 lg:grid-cols-2">
+    <div>
+      <h2 class="text-xl font-semibold">Cheaper options</h2>
+      {model.cheaperAlternatives.length ? (
+        <ul class="mt-3 divide-y divide-line border-y border-line">
+          {model.cheaperAlternatives.map((alt) => (
+            <li>
+              <a href={`/models/${alt.slug}/`} class="flex items-baseline justify-between gap-4 py-3 hover:text-signal-ink">
+                <span><span class="font-medium">{alt.name}</span> <span class="text-sm text-faint">{alt.providerLabel}</span></span>
+                <span class="num text-sm">{alt.savingsPct}% less</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-muted">{model.name} is already one of the cheapest models of its kind.</p>
+      )}
+    </div>
+    <div>
+      <h2 class="text-xl font-semibold">More from {model.providerLabel}</h2>
+      <ul class="mt-3 divide-y divide-line border-y border-line">
+        {siblings.map((m) => (
+          <li>
+            <a href={`/models/${m.slug}/`} class="flex items-baseline justify-between gap-4 py-3 hover:text-signal-ink">
+              <span class="font-medium">{m.name}</span>
+              <span class="num text-sm text-muted">{formatMoney(m.inputPer1M)} / {formatMoney(m.outputPer1M)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="reveal mt-14">
+      <h2 class="text-xl font-semibold">Compare {model.name} with</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {related.map((c) => {
+          const other = c.modelA === model.slug ? modelBySlug.get(c.modelB) : modelBySlug.get(c.modelA);
+          return <a href={`/compare/${c.slug}/`} class="btn-quiet">{other?.name ?? c.title}</a>;
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="reveal mt-14">
+    <h2 class="text-xl font-semibold">Questions</h2>
+    <div class="mt-3 divide-y divide-line border-y border-line">
+      {faq.map((f) => (
+        <details class="group py-4">
+          <summary class="cursor-pointer list-none font-medium">
+            <span class="inline-block w-5 text-signal-ink transition-transform duration-200 group-open:rotate-45">+</span>{f.q}
+          </summary>
+          <p class="mt-2 pl-5 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal mt-14 rounded-xl border border-line p-5">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-semibold">Put this price in your README</h2>
+        <p class="text-sm text-muted">The badge updates whenever the price does.</p>
+      </div>
+      <img src={`/badge/${model.slug}.svg`} alt={`${model.name} price badge`} height="22" loading="lazy" />
+    </div>
+    <div class="mt-3 flex items-start gap-2">
+      <pre class="code-block flex-1"><code id="badge-md">{badgeMd}</code></pre>
+      <button type="button" class="btn-quiet" data-copy="#badge-md">Copy</button>
+    </div>
+  </section>
+
+  <Partners context="model" campaign={`model-${model.slug}`} />
+
+  <p class="mt-12 text-sm text-faint">
+    Prices come from the open LiteLLM price list and the provider's own pages. Check {model.providerLabel}'s pricing page before you commit a budget.
+  </p>
+</BaseLayout>

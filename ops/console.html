@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gauge: today</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111418'/%3E%3Cpath d='M5 22a11 11 0 0 1 22 0' fill='none' stroke='%23f4f2ec' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 22 L23 12' stroke='%23ff5b1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --ink: #111418; --bone: #f4f2ec; --signal: #ff5b1f;
+    --bg: var(--bone); --text: var(--ink);
+    --paper: color-mix(in oklab, var(--bone) 55%, white);
+    --muted: color-mix(in oklab, var(--ink) 62%, var(--bone));
+    --line: color-mix(in oklab, var(--ink) 13%, var(--bone));
+    --wash: color-mix(in oklab, var(--ink) 5%, var(--bone));
+    --signal-ink: #b23a0e;
+    --ease: cubic-bezier(0.25, 1, 0.5, 1);
+    --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--ink); --text: var(--bone);
+      --paper: color-mix(in oklab, var(--ink) 88%, var(--bone));
+      --muted: color-mix(in oklab, var(--bone) 66%, var(--ink));
+      --line: color-mix(in oklab, var(--bone) 13%, var(--ink));
+      --wash: color-mix(in oklab, var(--bone) 6%, var(--ink));
+      --signal-ink: #ff7a45;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.035em; margin: 28px 0 8px; font-weight: 600; }
+  h2 { font-size: 1.1rem; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .big { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 16px 30px; font: inherit; font-size: 1.1rem; font-weight: 600; background: var(--signal); color: var(--ink); cursor: pointer; transition: transform .14s var(--ease), box-shadow .2s; box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--signal) 70%, transparent); }
+  .big:hover { transform: translateY(-1px); }
+  .big:active { transform: scale(.97); }
+  .big[disabled] { opacity: .55; cursor: default; transform: none; }
+  .quiet { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .88rem; cursor: pointer; text-decoration: none; transition: border-color .15s, transform .12s var(--ease); }
+  .quiet:hover { border-color: var(--text); }
+  .quiet:active { transform: scale(.96); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 16px; opacity: 0; transform: translateY(8px); animation: rise .5s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .preview { white-space: pre-wrap; font-size: .95rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 12px; min-height: 120px; width: 100%; font-family: inherit; color: inherit; resize: vertical; }
+  .tabs { display: flex; gap: 4px; margin-top: 14px; flex-wrap: wrap; }
+  .tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .88rem; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: .85rem; border: 1px solid var(--line); color: var(--muted); text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }
+  .pill.ok { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pill.err { border-color: var(--signal); color: var(--signal-ink); }
+  .pill.off { opacity: .5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill.busy .dot { animation: pulse .8s ease-in-out infinite alternate; background: var(--signal); }
+  @keyframes pulse { from { transform: scale(.6); opacity: .5 } to { transform: scale(1.2); opacity: 1 } }
+  .check { width: 14px; height: 14px; }
+  .check path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: draw .4s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  ul.list { list-style: none; padding: 0; margin: 12px 0 0; }
+  ul.list li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .box { width: 18px; height: 18px; flex: none; border: 1.5px solid var(--muted); border-radius: 5px; display: inline-grid; place-items: center; transform: translateY(3px); }
+  .box.done { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .err-text { color: var(--signal-ink); font-size: .85rem; margin-top: 8px; }
+  .needle { transform-origin: 16px 22px; transition: transform 1s var(--spring); transform: rotate(-70deg); }
+  .done-all .needle { transform: rotate(0deg); }
+  .held { border-left: 3px solid var(--signal); padding-left: 12px; margin-top: 10px; }
+  a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="needle" d="M16 22 L24 11" stroke="#ff5b1f" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22" r="2.6" fill="currentColor"/></svg>
+    Gauge
+    <span class="muted" style="font-weight:400;margin-left:auto" id="meta"></span>
+  </header>
+
+  <h1 id="headline">Loading today…</h1>
+  <p class="muted" id="sub"></p>
+  <div class="row" style="margin-top:24px">
+    <button class="big" id="send-all" disabled>Send all</button>
+    <span class="muted" id="send-note"></span>
+  </div>
+
+  <section id="posts"></section>
+  <section id="held"></section>
+
+  <section style="margin-top:40px">
+    <h2>Today's list</h2>
+    <ul class="list" id="checklist"></ul>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const NAMES = { bluesky: 'Bluesky', mastodon: 'Mastodon', telegram: 'Telegram', x: 'X', linkedin: 'LinkedIn' };
+  const tick = '<svg class="check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let day = null;
+  const selected = {};
+  const edits = {};
+
+  const api = async (path, body) => {
+    const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gauge': '1' }, body: JSON.stringify(body) } : {});
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+    return res.json();
+  };
+
+  const apiReady = () => day.channels.filter((c) => c.api && c.ready).map((c) => c.id);
+  const pending = () => day.posts.filter((p) => apiReady().some((c) => !p.status[c]?.ok));
+
+  function pill(post, ch, busy) {
+    const st = post.status[ch.id];
+    if (!ch.api) {
+      if (st?.ok) return `<span class="pill ok">${tick} ${NAMES[ch.id]}</span>`;
+      return `<a class="pill" href="${esc(post.compose[ch.id])}" target="_blank" rel="noopener" data-manual="${esc(post.id)}|${ch.id}"><span class="dot"></span> Open in ${NAMES[ch.id]}</a>`;
+    }
+    if (!ch.ready) return `<span class="pill off" title="Add keys to .env"><span class="dot"></span> ${NAMES[ch.id]} not connected</span>`;
+    if (busy) return `<span class="pill busy"><span class="dot"></span> ${NAMES[ch.id]}</span>`;
+    if (st?.ok) return st.url ? `<a class="pill ok" href="${esc(st.url)}" target="_blank" rel="noopener">${tick} ${NAMES[ch.id]}</a>` : `<span class="pill ok">${tick} ${NAMES[ch.id]}</span>`;
+    if (st && !st.ok) return `<span class="pill err" title="${esc(st.error)}"><span class="dot"></span> ${NAMES[ch.id]} failed</span>`;
+    return `<span class="pill"><span class="dot"></span> ${NAMES[ch.id]}</span>`;
+  }
+
+  function render(busy = false) {
+    const left = pending().length;
+    const ready = apiReady();
+    const allDone = day.posts.length > 0 && left === 0 && ready.length > 0;
+    document.body.classList.toggle('done-all', allDone);
+    const d = new Date(day.today + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    $('#meta').textContent = d;
+    $('#headline').textContent = !ready.length
+      ? 'Connect a channel to start'
+      : allDone ? "You're done for today" : `${left} post${left === 1 ? '' : 's'} ready to go`;
+    const age = day.syncedAt ? Math.round((Date.now() - Date.parse(day.syncedAt)) / 3600000) : null;
+    $('#sub').textContent = `Prices checked ${age === null ? 'never' : age < 1 ? 'under an hour ago' : `${age} hours ago`}. ${day.pullNote ? day.pullNote[0].toUpperCase() + day.pullNote.slice(1) + '.' : ''}`;
+    const btn = $('#send-all');
+    btn.disabled = busy || !left || !ready.length;
+    btn.textContent = busy ? 'Sending…' : allDone ? 'All sent' : ready.length ? `Send all to ${ready.map((c) => NAMES[c]).join(', ')}` : 'Send all';
+    $('#send-note').textContent = !ready.length ? 'Add Bluesky, Mastodon or Telegram keys to .env, then restart.' : allDone ? 'X and LinkedIn are one click each below.' : '';
+
+    $('#posts').innerHTML = day.posts.map((p, i) => {
+      const tab = selected[p.id] || day.channels.find((c) => c.ready)?.id || 'bluesky';
+      const text = edits[p.id]?.[tab] ?? p.renders[tab];
+      const errors = Object.entries(p.status).filter(([, s]) => s && !s.ok).map(([c, s]) => `<div class="err-text">${NAMES[c]}: ${esc(s.error)}</div>`).join('');
+      return `<article class="card" style="animation-delay:${i * 70}ms">
+        <div class="row" style="justify-content:space-between"><h2>${esc(p.head)}</h2><span class="muted" style="font-size:.85rem">${p.kind === 'changes' ? 'Price changes' : 'Daily post'}</span></div>
+        <div class="tabs" role="tablist">${day.channels.map((c) => `<button class="tab" role="tab" aria-selected="${c.id === tab}" data-tab="${esc(p.id)}|${c.id}">${NAMES[c.id]}</button>`).join('')}</div>
+        <textarea class="preview" data-edit="${esc(p.id)}|${tab}" aria-label="Post text for ${NAMES[tab]}">${esc(text)}</textarea>
+        <div class="muted" style="font-size:.8rem;margin-top:4px">${[...text].length} characters. Edits apply to this channel only.</div>
+        <div class="pills">${day.channels.map((c) => pill(p, c, busy && c.api && c.ready && !p.status[c.id]?.ok)).join('')}</div>
+        ${errors}
+      </article>`;
+    }).join('') || '<p class="card muted">No posts today.</p>';
+
+    $('#held').innerHTML = day.held.length ? `<div class="card"><h2>Held for a look</h2><p class="muted" style="margin-top:6px">These prices moved 80% or more overnight, which is usually a data error. They are left out of the posts. Check the provider's page; if real, they post tomorrow as normal.</p>${day.held.map((e) => `<div class="held">${esc(e.name)} (${esc(e.providerLabel)}): ${e.changePct > 0 ? '+' : ''}${e.changePct}%</div>`).join('')}</div>` : '';
+
+    $('#checklist').innerHTML = day.checklist.map((c) => `<li><span class="box ${c.done ? 'done' : ''}">${c.done ? tick : ''}</span><span>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.label)}</a>` : esc(c.label)}</span></li>`).join('');
+  }
+
+  document.addEventListener('click', async (e) => {
+    const t = e.target.closest('[data-tab]');
+    if (t) {
+      const [id, ch] = t.dataset.tab.split('|');
+      selected[id] = ch;
+      render();
+      return;
+    }
+    const m = e.target.closest('[data-manual]');
+    if (m) {
+      const [postId, channel] = m.dataset.manual.split('|');
+      // The compose window opens via the link; record it as done so the list stays honest
+      setTimeout(async () => { day = (await api('/api/mark', { postId, channel })).day; render(); }, 400);
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-edit]');
+    if (!el) return;
+    const [id, ch] = el.dataset.edit.split('|');
+    edits[id] = { ...(edits[id] || {}), [ch]: el.value };
+  });
+
+  $('#send-all').addEventListener('click', async () => {
+    render(true);
+    try {
+      const out = await api('/api/send', { edits });
+      day = { ...out.day, pullNote: day.pullNote };
+    } catch (err) {
+      $('#send-note').textContent = `Could not send: ${err.message}`;
+    }
+    render(false);
+  });
+
+  api('/api/today').then((d) => { day = d; render(); }).catch((err) => { $('#headline').textContent = 'Console could not load'; $('#sub').textContent = err.message; });
+})();
+</script>
+</body>
+</html>

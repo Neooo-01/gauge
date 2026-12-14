@@ -1,0 +1,43 @@
+---
+import { formatMoney } from '@/config/site';
+
+interface Props {
+  series: [string, number, number][];
+  width?: number;
+  height?: number;
+}
+
+const { series, width = 560, height = 120 } = Astro.props;
+const blended = series.map(([d, i, o]) => ({ d, v: i * 0.75 + o * 0.25 }));
+const pad = 8;
+const vals = blended.map((p) => p.v);
+const min = Math.min(...vals);
+const max = Math.max(...vals);
+const span = max - min || max || 1;
+const pts =
+  blended.length > 1
+    ? blended.map((p, i) => [pad + (i / (blended.length - 1)) * (width - pad * 2), height - pad - ((p.v - min) / span) * (height - pad * 2)])
+    : [
+        [pad, height / 2],
+        [width - pad, height / 2],
+      ];
+// Step line: price holds until it changes
+const d = pts
+  .map(([x, y], i) => (i === 0 ? `M${x.toFixed(1)},${y.toFixed(1)}` : `H${x.toFixed(1)} V${y.toFixed(1)}`))
+  .join(' ');
+const len = Math.round(width * 2 + height * 2);
+const last = pts[pts.length - 1];
+---
+
+<figure class="m-0">
+  <svg viewBox={`0 0 ${width} ${height}`} class="h-auto w-full" role="img" aria-label={`Blended price history, ${blended.length} recorded price points`}>
+    <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} stroke="var(--c-line)" stroke-width="1" />
+    <path d={d} fill="none" stroke="var(--c-text)" stroke-width="2" stroke-linejoin="round" class="spark-line" style={`--len:${len}`} />
+    <circle cx={last[0]} cy={last[1]} r="4.5" fill="var(--c-signal)" />
+  </svg>
+  <figcaption class="mt-2 flex justify-between text-xs text-faint">
+    <span>{blended[0].d}</span>
+    <span class="num">{blended.length > 1 ? `${formatMoney(min)} to ${formatMoney(max)} per 1M (blended)` : `Unchanged at ${formatMoney(blended[0].v)} per 1M (blended)`}</span>
+    <span>{blended[blended.length - 1].d}</span>
+  </figcaption>
+</figure>

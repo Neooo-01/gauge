@@ -1,0 +1,126 @@
+name: Daily price update and deploy
+
+# Runs only in the repository named by the ACTIONS_REPO variable (the Actions
+# account's mirror), so the canonical repo on the main account never double-deploys.
+
+on:
+  schedule:
+    - cron: '30 1 * * *' # 01:30 UTC = 07:00 IST, prices are fresh before your day starts
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+concurrency:
+  group: daily-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: ${{ vars.ACTIONS_REPO == '' || vars.ACTIONS_REPO == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://gauge.pages.dev' }}
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      HAS_INDEXNOW: ${{ secrets.INDEXNOW_KEY != '' }}
+      HAS_MAIN_PUSH: ${{ secrets.MAIN_REPO_TOKEN != '' && vars.MAIN_REPO != '' }}
+      # Revenue switches: unset means off. Read by the build and the built-site tests.
+      PUBLIC_AD_PROVIDER: ${{ vars.PUBLIC_AD_PROVIDER }}
+      PUBLIC_ETHICALADS_ID: ${{ vars.PUBLIC_ETHICALADS_ID }}
+      PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+      PUBLIC_ADSENSE_SLOT: ${{ vars.PUBLIC_ADSENSE_SLOT }}
+      PUBLIC_CARBON_SERVE: ${{ vars.PUBLIC_CARBON_SERVE }}
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+      AFF_RUNPOD_URL: ${{ vars.AFF_RUNPOD_URL }}
+      AFF_NOVITA_URL: ${{ vars.AFF_NOVITA_URL }}
+      AFF_VASTAI_URL: ${{ vars.AFF_VASTAI_URL }}
+      AFF_DIGITALOCEAN_URL: ${{ vars.AFF_DIGITALOCEAN_URL }}
+      AFF_CLOUDWAYS_URL: ${{ vars.AFF_CLOUDWAYS_URL }}
+      AFF_VULTR_URL: ${{ vars.AFF_VULTR_URL }}
+      AFF_MAXCLOUDON_URL: ${{ vars.AFF_MAXCLOUDON_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Restore IndexNow memory
+        uses: actions/cache@v4
+        with:
+          path: data/indexnow_submitted.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: Fetch today's prices and record changes
+        run: python scripts/sync_datasets.py
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Type check
+        run: npm run check
+
+      - name: Write IndexNow key file
+        if: env.HAS_INDEXNOW == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: echo "$INDEXNOW_KEY" > "public/$INDEXNOW_KEY.txt"
+
+      - name: Build site
+        run: npm run build
+
+      - name: SEO and size audit
+        run: npm run audit
+
+      - name: Built-site tests
+        run: npm run test:site
+
+      - name: Save price history
+        run: |
+          git config user.name "gauge-bot"
+          git config user.email "gauge-bot@users.noreply.github.com"
+          git add src/data/generated src/data/history
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Daily prices $(date -u +%F) [skip ci]"
+            git push origin HEAD:main
+            if [ "$HAS_MAIN_PUSH" = "true" ]; then
+              git push "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
+            fi
+          fi
+
+      - name: Create the Pages project on first run
+        if: env.HAS_CF == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages project create "${{ vars.CF_PAGES_PROJECT || 'gauge' }}" --production-branch=main || echo "Project exists."
+
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'gauge' }} --branch=main
+
+      - name: Tell search engines about new pages
+        if: env.HAS_INDEXNOW == 'true' && env.HAS_CF == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/submit_indexnow.mjs --diff

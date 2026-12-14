@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { formatMoney, formatPct } from '@/config/site';
+import { priceEvents, historyStartedAt, eventHref } from '@/lib/datasets';
+
+const events = priceEvents.filter((e) => !e.review);
+const byDate = new Map<string, typeof events>();
+for (const e of events) {
+  if (!byDate.has(e.date)) byDate.set(e.date, []);
+  byDate.get(e.date)!.push(e);
+}
+const days = [...byDate.entries()];
+const drops = events.filter((e) => e.type === 'price' && (e.changePct ?? 0) < 0).length;
+const title = 'AI API price changes: daily log of model price cuts, increases and launches';
+const description = `Every change to AI model API prices since ${historyStartedAt}: ${drops} price cuts, plus increases, new models and retirements across OpenAI, Anthropic, Google, DeepSeek and more.`;
+const fmtDay = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ label: 'Price changes' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Price changes</h1>
+  <p class="mt-3 max-w-2xl text-muted">
+    Gauge compares every model's list price each morning and records what moved. Get the same list by <a class="link" href="/rss.xml">RSS</a>.
+  </p>
+
+  {days.length === 0 ? (
+    <p class="mt-10 rounded-xl border border-dashed border-line-strong p-6 text-muted">
+      Recording started on {historyStartedAt}. Nothing has changed since then; the first change will appear here the morning it happens.
+    </p>
+  ) : (
+    <div class="mt-10 space-y-12">
+      {days.map(([day, list]) => (
+        <section class="reveal">
+          <h2 class="border-b border-line-strong pb-2 text-lg font-semibold">{fmtDay(day)}</h2>
+          <ul class="divide-y divide-line">
+            {list.map((e) => (
+              <li class="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
+                <div>
+                  <a href={eventHref(e)} class="font-medium hover:underline">{e.name}</a>
+                  <span class="ml-2 text-sm text-faint">{e.providerLabel}</span>
+                  {e.type === 'price' && (
+                    <p class="num mt-1 text-sm text-muted">
+                      Input {formatMoney(e.inputOld ?? 0)} to {formatMoney(e.inputNew ?? 0)}, output {formatMoney(e.outputOld ?? 0)} to {formatMoney(e.outputNew ?? 0)} per 1M tokens
+                    </p>
+                  )}
+                  {e.type === 'new' && <p class="num mt-1 text-sm text-muted">Added at {formatMoney(e.inputNew ?? 0)} in, {formatMoney(e.outputNew ?? 0)} out per 1M tokens</p>}
+                  {e.type === 'removed' && <p class="mt-1 text-sm text-muted">No longer listed by the provider</p>}
+                </div>
+                <span class:list={['tag justify-self-start', e.type === 'price' && (e.changePct ?? 0) < 0 && 'tag-signal']}>
+                  {e.type === 'price' ? `${(e.changePct ?? 0) < 0 ? 'Cut' : 'Raised'} ${formatPct(e.changePct ?? 0)}` : e.type === 'new' ? 'New' : 'Retired'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
+
+  <AdSlot slotName="changes" keywords="ai,llm,pricing" />
+  <Partners context="changes" campaign="changes" />
+</BaseLayout>

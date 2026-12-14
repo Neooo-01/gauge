@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { SITE } from '@/config/site';
+import { models } from '@/lib/datasets';
+
+const topModels = models
+  .filter((m) => m.mode === 'chat' && m.inputPer1M > 0 && m.outputPer1M > 0)
+  .slice(0, 30)
+  .map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    provider: m.providerLabel,
+    inRate: m.inputPer1M,
+    outRate: m.outputPer1M,
+    ctx: m.maxInputTokens,
+  }));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'LLM Token & Multi-Model Cost Estimator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: new URL('/tools/token-calculator/', SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title="Token counter and AI cost estimator for 30 models"
+  description="Paste any prompt or document to estimate token count, RAG chunk size, and compare API costs simultaneously across 30+ OpenAI, Anthropic, Gemini, and DeepSeek models."
+  schemas={[schema]}
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/' }, { label: 'Token & Cost Estimator' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Token counter and cost estimator</h1>
+  <p class="mt-2 text-sm text-muted">
+    Paste prompt text below to estimate token volume and compare run costs across 30 active models in real time.
+  </p>
+
+  <div class="instrument mt-6 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <label for="tok-input" class="label text-muted">Prompt / Document Text</label>
+      <div class="flex gap-2">
+        <button id="tok-sample" type="button" class="btn-quiet">Load Sample</button>
+        <button id="tok-clear" type="button" class="btn-quiet">Clear</button>
+      </div>
+    </div>
+    <textarea id="tok-input" rows="7" class="field mt-2 font-mono text-xs" placeholder="Paste system prompt, RAG context, or JSON payload..."></textarea>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-4">
+      <label class="block">
+        <span class="text-xs text-muted">Expected Output Tokens</span>
+        <input id="tok-out" type="number" min="0" value="500" class="field mt-1 font-mono" />
+      </label>
+      <label class="block">
+        <span class="text-xs text-muted">Requests / Month</span>
+        <input id="tok-reqs" type="number" min="1" value="10000" class="field mt-1 font-mono" />
+      </label>
+      <div class="rounded-lg border border-line bg-paper p-3">
+        <div class="text-sm text-muted">Estimated input tokens</div>
+        <div id="tok-est" class="mt-1 font-mono text-xl font-bold text-signal-ink">0</div>
+      </div>
+      <div class="rounded-lg border border-line bg-paper p-3">
+        <div class="text-sm text-muted">Characters / words</div>
+        <div id="tok-stats" class="mt-1 font-mono text-sm font-semibold text-text">0 / 0</div>
+      </div>
+    </div>
+  </div>
+
+  <AdSlot slotName="tool-token" keywords="llm,tokens,openai,anthropic,pricing" />
+
+  <div class="instrument mt-6 overflow-x-auto">
+    <table class="w-full text-left text-xs">
+      <thead class="border-b border-line bg-paper text-muted">
+        <tr>
+          <th class="px-4 py-3 font-medium">Model</th>
+          <th class="px-4 py-3 font-medium">Provider</th>
+          <th class="px-4 py-3 font-medium">Cost / Request</th>
+          <th class="px-4 py-3 font-medium">Monthly Cost</th>
+          <th class="px-4 py-3 font-medium text-right">Calculator</th>
+        </tr>
+      </thead>
+      <tbody id="tok-tbody" class="divide-y divide-line" />
+    </table>
+  </div>
+
+  <Partners context="tool" campaign="tool-token-calculator" />
+</BaseLayout>
+
+<script is:inline define:vars={{ topModels }}>
+  (() => {
+    const input = document.getElementById('tok-input');
+    const outEl = document.getElementById('tok-out');
+    const reqsEl = document.getElementById('tok-reqs');
+    const estEl = document.getElementById('tok-est');
+    const statsEl = document.getElementById('tok-stats');
+    const tbody = document.getElementById('tok-tbody');
+
+    const estimateTokens = (text) => {
+      if (!text) return 0;
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const charEst = Math.ceil(text.length / 4);
+      const wordEst = Math.ceil(words * 1.33);
+      return Math.max(1, Math.round((charEst + wordEst) / 2));
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const fmt = (v) =>
+      v === 0 ? '$0.00' : v < 0.0001 ? '$' + v.toFixed(6) : v < 0.01 ? '$' + v.toFixed(4) : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const render = () => {
+      const txt = input.value;
+      const inTok = estimateTokens(txt);
+      const outTok = Math.max(0, parseFloat(outEl.value || '0'));
+      const reqs = Math.max(1, parseFloat(reqsEl.value || '1'));
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+
+      estEl.textContent = inTok.toLocaleString();
+      statsEl.textContent = `${txt.length.toLocaleString()} / ${words.toLocaleString()}`;
+
+      const rows = topModels
+        .map((m) => {
+          const perReq = (inTok / 1e6) * m.inRate + (outTok / 1e6) * m.outRate;
+          const monthly = perReq * reqs;
+          return { ...m, perReq, monthly };
+        })
+        .sort((a, b) => a.monthly - b.monthly);
+
+      tbody.innerHTML = rows
+        .map(
+          (r) => `<tr class="hover:bg-wash">
+            <td class="px-4 py-2.5 font-mono font-medium text-text"><a href="/models/${r.slug}/" class="hover:text-signal-ink">${esc(r.name)}</a></td>
+            <td class="px-4 py-2.5 text-muted">${esc(r.provider)}</td>
+            <td class="px-4 py-2.5 font-mono text-text">${fmt(r.perReq)}</td>
+            <td class="px-4 py-2.5 font-mono font-semibold text-signal-ink">${fmt(r.monthly)}</td>
+            <td class="px-4 py-2.5 text-right"><a href="/models/${r.slug}/" class="text-signal-ink hover:underline">Open</a></td>
+          </tr>`,
+        )
+        .join('');
+    };
+
+    document.getElementById('tok-sample').addEventListener('click', () => {
+      input.value =
+        'You are a senior distributed systems engineer reviewing an API gateway incident.\n' +
+        'Analyze the attached telemetry log, identify whether HTTP 429 or PostgreSQL SQLSTATE 53300 caused cascading retries, and output a JSON incident summary with root_cause, mitigation_steps, and estimated_recovery_minutes.';
+      render();
+    });
+    document.getElementById('tok-clear').addEventListener('click', () => {
+      input.value = '';
+      render();
+    });
+
+    [input, outEl, reqsEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  })();
+</script>

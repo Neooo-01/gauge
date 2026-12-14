@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "openai",
+    "provider": "openai",
+    "label": "OpenAI",
+    "website": "https://platform.openai.com/docs/pricing",
+    "modelCount": 66,
+    "cheapestModel": {
+      "slug": "openai-gpt-6-luna",
+      "name": "GPT-6 luna",
+      "blendedPer1M": 0.2
+    },
+    "maxContextTokens": 1050000
+  },
+  {
+    "slug": "anthropic",
+    "provider": "anthropic",
+    "label": "Anthropic",
+    "website": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "modelCount": 18,
+    "cheapestModel": {
+      "slug": "anthropic-claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "blendedPer1M": 0.2
+    },
+    "maxContextTokens": 1000000
+  },
+  {
+    "slug": "gemini",
+    "provider": "gemini",
+    "label": "Google Gemini",
+    "website": "https://ai.google.dev/gemini-api/docs/pricing",
+    "modelCount": 46,
+    "cheapestModel": {
+      "slug": "gemini-2-5-flash-lite",
+      "name": "Gemini 2.5 Flash Lite",
+      "blendedPer1M": 0.175
+    },
+    "maxContextTokens": 1048576
+  },
+  {
+    "slug": "deepseek",
+    "provider": "deepseek",
+    "label": "DeepSeek",
+    "website": "https://api-docs.deepseek.com/quick_start/pricing",
+    "modelCount": 6,
+    "cheapestModel": {
+      "slug": "deepseek-coder",
+      "name": "DeepSeek Coder",
+      "blendedPer1M": 0.175
+    },
+    "maxContextTokens": 1000000
+  },
+  {
+    "slug": "xai",
+    "provider": "xai",
+    "label": "xAI (Grok)",
+    "website": "https://docs.x.ai/docs/models",
+    "modelCount": 9,
+    "cheapestModel": {
+      "slug": "xai-grok-4-20",
+      "name": "Grok 4.20",
+      "blendedPer1M": 1.5625
+    },
+    "maxContextTokens": 1000000
+  },
+  {
+    "slug": "mistral",
+    "provider": "mistral",
+    "label": "Mistral AI",
+    "website": "https://docs.mistral.ai/getting-started/models/",
+    "modelCount": 41,
+    "cheapestModel": {
+      "slug": "mistral-ministral-3-3b-2512",
+      "name": "Ministral 3 3B 2512",
+      "blendedPer1M": 0.1
+    },
+    "maxContextTokens": 1048576
+  },
+  {
+    "slug": "groq",
+    "provider": "groq",
+    "label": "Groq",
+    "website": "https://console.groq.com/docs/models",
+    "modelCount": 6,
+    "cheapestModel": {
+      "slug": "groq-meta-llama-prompt-guard-2-22m",
+      "name": "meta-llama/llama-prompt-guard-2-22m",
+      "blendedPer1M": 0.03
+    },
+    "maxContextTokens": 131072
+  },
+  {
+    "slug": "cohere",
+    "provider": "cohere",
+    "label": "Cohere",
+    "website": "https://cohere.com/pricing",
+    "modelCount": 12,
+    "cheapestModel": {
+      "slug": "cohere-command-r7b-12-2024",
+      "name": "command-r7b-12-2024",
+      "blendedPer1M": 0.065625
+    },
+    "maxContextTokens": 256000
+  },
+  {
+    "slug": "perplexity",
+    "provider": "perplexity",
+    "label": "Perplexity",
+    "website": "https://docs.perplexity.ai/guides/pricing",
+    "modelCount": 9,
+    "cheapestModel": {
+      "slug": "perplexity-sonar-small-online",
+      "name": "sonar-small-online",
+      "blendedPer1M": 0.07
+    },
+    "maxContextTokens": 200000
+  },
+  {
+    "slug": "together-ai",
+    "provider": "together_ai",
+    "label": "Together AI",
+    "website": "https://www.together.ai/pricing",
+    "modelCount": 33,
+    "cheapestModel": {
+      "slug": "together-ai-arize-ai-qwen-2-1-5b-instruct",
+      "name": "arize-ai/qwen-2-1.5b-instruct",
+      "blendedPer1M": 0.1
+    },
+    "maxContextTokens": 1048576
+  },
+  {
+    "slug": "fireworks-ai",
+    "provider": "fireworks_ai",
+    "label": "Fireworks AI",
+    "website": "https://fireworks.ai/pricing",
+    "modelCount": 60,
+    "cheapestModel": {
+      "slug": "fireworks-ai-nemotron-lightning-3p5-30b-a3b-spot",
+      "name": "nemotron-lightning-3p5-30b-a3b-spot",
+      "blendedPer1M": 0.04375
+    },
+    "maxContextTokens": 1048576
+  },
+  {
+    "slug": "deepinfra",
+    "provider": "deepinfra",
+    "label": "DeepInfra",
+    "website": "https://deepinfra.com/pricing",
+    "modelCount": 60,
+    "cheapestModel": {
+      "slug": "deepinfra-meta-llama-3-2-3b-instruct",
+      "name": "meta-llama/Llama-3.2-3B-Instruct",
+      "blendedPer1M": 0.02
+    },
+    "maxContextTokens": 1048576
+  }
+]

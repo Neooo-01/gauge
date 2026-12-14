@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { formatMoney, formatTokens, modeLabel } from '@/config/site';
+import { models, providers, type ProviderEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return providers.map((prov) => ({ params: { provider: prov.slug }, props: { prov } }));
+}
+
+interface Props {
+  prov: ProviderEntry;
+}
+
+const { prov } = Astro.props;
+const list = models.filter((m) => m.provider === prov.provider).sort((a, b) => a.blendedPer1M - b.blendedPer1M);
+const title = `${prov.label} API pricing: all ${list.length} models per 1M tokens`;
+const description = `Every ${prov.label} model with input and output prices per million tokens, context windows and cost calculators. Cheapest: ${prov.cheapestModel.name} at ${formatMoney(prov.cheapestModel.blendedPer1M)} blended.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ label: 'Prices', href: '/models/' }, { label: prov.label }]} />
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-4xl font-semibold tracking-tight">{prov.label} pricing</h1>
+      <p class="mt-3 max-w-2xl text-muted">
+        {list.length} models. The cheapest chat model is <a class="link" href={`/models/${prov.cheapestModel.slug}/`}>{prov.cheapestModel.name}</a>; the largest context is {formatTokens(prov.maxContextTokens)} tokens.
+      </p>
+    </div>
+    <a href={prov.website} target="_blank" rel="noopener nofollow" class="btn-quiet">Official pricing page</a>
+  </div>
+
+  <div class="mt-8 overflow-x-auto">
+    <table class="ratecard">
+      <thead><tr><th>Model</th><th>Type</th><th class="r">Input / 1M</th><th class="r">Output / 1M</th><th class="r">Context</th></tr></thead>
+      <tbody>
+        {list.map((m) => (
+          <tr>
+            <td><a href={`/models/${m.slug}/`} class="font-medium hover:underline">{m.name}</a></td>
+            <td class="text-muted">{modeLabel(m.mode)}</td>
+            <td class="r">{formatMoney(m.inputPer1M)}</td>
+            <td class="r">{formatMoney(m.outputPer1M)}</td>
+            <td class="r text-muted">{formatTokens(m.maxInputTokens)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <AdSlot slotName="provider" keywords={`ai,${prov.provider},llm`} />
+  <Partners context="model" campaign={`provider-${prov.slug}`} />
+</BaseLayout>

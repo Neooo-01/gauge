@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ErrorPage from '@/components/ErrorPage.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { siteUrl } from '@/config/site';
+import { pgErrors, type PgErrorEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return pgErrors.map((err) => ({ params: { code: err.slug }, props: { err } }));
+}
+
+interface Props {
+  err: PgErrorEntry;
+}
+
+const { err } = Astro.props;
+const siblings = pgErrors.filter((p) => p.classCode === err.classCode && p.code !== err.code).slice(0, 12);
+const title = `PostgreSQL error ${err.code} ${err.conditionName}: meaning and fix`;
+const description = `SQLSTATE ${err.code} (${err.conditionName}) is a PostgreSQL class ${err.classCode} error: ${err.className.toLowerCase()}. What causes it, how to fix it, and how to catch it in SQL, Node.js and Python.`;
+const pascal = err.conditionName.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+const errorSnippets = [
+  {
+    label: 'Catch it in SQL',
+    code: `DO $$\nBEGIN\n  -- your statement here\nEXCEPTION\n  WHEN ${err.conditionName} THEN\n    RAISE NOTICE 'caught ${err.code}';\nEND $$;`,
+  },
+  {
+    label: 'Catch it in Node.js (pg)',
+    code: `try {\n  await client.query(sql, params);\n} catch (err) {\n  if (err.code === '${err.code}') {\n    // ${err.conditionName}\n  } else {\n    throw err;\n  }\n}`,
+  },
+  {
+    label: 'Catch it in Python (psycopg 3)',
+    code: `from psycopg import errors\n\ntry:\n    cur.execute(sql, params)\nexcept errors.${pascal}:\n    ...  # SQLSTATE ${err.code}`,
+  },
+];
+// Warnings and success codes are reported, never thrown, so there is nothing to catch
+const snippets =
+  err.severity === 'Error'
+    ? errorSnippets
+    : [{ label: 'Show it in psql', code: `\\set VERBOSITY verbose\n-- run your statement; PostgreSQL prints ${err.code} as a ${err.severity.toLowerCase()}` }];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  url: siteUrl(`/errors/postgres/${err.slug}/`),
+};
+---
+
+<BaseLayout title={title} description={description} schemas={[schema]}>
+  <Breadcrumbs items={[{ label: 'Errors', href: '/errors/' }, { label: `PostgreSQL ${err.code}` }]} />
+  <ErrorPage
+    kicker={`PostgreSQL SQLSTATE, class ${err.classCode}: ${err.className}`}
+    heading={`${err.code} ${err.title}`}
+    summary={`PostgreSQL raises SQLSTATE ${err.code} (${err.conditionName}) when ${err.className.toLowerCase()} stops a statement. It is reported with severity ${err.severity.toLowerCase()}.`}
+    cause={`Errors in class ${err.classCode} mean: ${err.className.toLowerCase()}. ${err.title} is the specific condition inside that class.`}
+    fix={err.recommendedFix}
+    snippets={snippets}
+    facts={[
+      ['SQLSTATE', err.code],
+      ['Condition name', err.conditionName],
+      ['C macro', err.macro],
+      ['Severity', err.severity],
+    ]}
+  />
+
+  <AdSlot slotName="postgres" keywords="postgresql,sql,database" />
+
+  {siblings.length > 0 && (
+    <section class="reveal mt-12">
+      <h2 class="text-xl font-semibold">Other class {err.classCode} errors</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {siblings.map((s) => <a href={`/errors/postgres/${s.slug}/`} class="btn-quiet">{s.code} {s.title}</a>)}
+      </div>
+    </section>
+  )}
+  <Partners context="postgres" campaign={`pg-${err.code}`} heading="Managed Postgres" />
+</BaseLayout>

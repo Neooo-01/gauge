@@ -1,0 +1,309 @@
+---
+import '@/styles/global.css';
+import { SITE, siteUrl } from '@/config/site';
+import { MONETIZATION } from '@/config/monetization';
+import { stats } from '@/lib/datasets';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schemas?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, schemas = [], noindex = false } = Astro.props;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = siteUrl(canonicalPath);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/models/', label: 'Prices' },
+  { href: '/compare/', label: 'Compare' },
+  { href: '/changes/', label: 'Price changes' },
+  { href: '/errors/', label: 'Errors' },
+  { href: '/tools/', label: 'Tools' },
+];
+const synced = new Date(stats.syncedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      (() => {
+        // Count a number up/down to a new value (used by every calculator)
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.gaugeTween = (el, to, fmt, ms = 420) => {
+          const from = Number(el.dataset.v || 0);
+          el.dataset.v = String(to);
+          if (reduce || !Number.isFinite(from) || from === to) {
+            el.textContent = fmt(to);
+            return;
+          }
+          const t0 = performance.now();
+          const run = (el._tween = {});
+          const step = (t) => {
+            if (el._tween !== run) return;
+            const k = Math.min(1, (t - t0) / ms);
+            const e = 1 - Math.pow(1 - k, 4);
+            el.textContent = fmt(from + (to - from) * e);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          // Always land on the true number, even if frames are held back
+          setTimeout(() => el._tween === run && (el.textContent = fmt(to)), ms + 80);
+        };
+
+        window.gaugeMoney = (v) => {
+          if (!Number.isFinite(v) || v === 0) return '$0.00';
+          if (v < 0.0001) return '$' + v.toFixed(6);
+          if (v < 0.01) return '$' + v.toFixed(4);
+          if (v < 10) return '$' + v.toFixed(2);
+          return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: AI price changes`} href="/rss.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={siteUrl('/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+
+    {MONETIZATION.adProvider === 'ethicalads' && MONETIZATION.ethicalAdsPublisherId && (
+      <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js" />
+    )}
+    {MONETIZATION.adProvider === 'adsense' && MONETIZATION.adsenseClientId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZATION.adsenseClientId}`}
+        crossorigin="anonymous"
+      />
+    )}
+    {MONETIZATION.cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: MONETIZATION.cfAnalyticsToken })}
+      />
+    )}
+  </head>
+  <body class="min-h-screen bg-bg text-text">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
+        <a href="/" class="group flex items-center gap-2 text-[1.05rem] font-semibold tracking-tight" aria-label="Gauge home">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
+            <path d="M4 22a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M16 22 L24 11" stroke="var(--c-signal)" stroke-width="3" stroke-linecap="round" class="origin-[16px_22px] transition-transform duration-500 ease-[var(--ease-needle)] group-hover:-rotate-[70deg]" />
+            <circle cx="16" cy="22" r="2.6" fill="currentColor" />
+          </svg>
+          Gauge
+        </a>
+
+        <nav class="hidden items-center gap-1 text-[0.92rem] md:flex" aria-label="Main">
+          {nav.map((item) => {
+            const active = path.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'rounded-full px-3 py-1.5 transition-colors',
+                  active ? 'bg-text text-bg' : 'text-muted hover:text-text',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="relative ml-auto w-full max-w-64">
+          <label for="site-search" class="sr-only">Search models, errors and tools</label>
+          <input
+            id="site-search"
+            type="search"
+            placeholder="Search  /"
+            autocomplete="off"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="site-search-results"
+            class="field !rounded-full !py-1.5 !pl-4 text-sm"
+          />
+          <div
+            id="site-search-results"
+            role="listbox"
+            class="absolute right-0 mt-2 hidden max-h-96 w-[min(22rem,90vw)] overflow-y-auto rounded-xl border border-line bg-paper p-1.5 shadow-[0_12px_40px_-12px_rgba(17,20,24,.35)]"
+          />
+        </div>
+      </div>
+      <nav class="flex gap-1 overflow-x-auto no-scrollbar px-4 pb-2 text-sm md:hidden" aria-label="Main mobile">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'shrink-0 rounded-full px-3 py-1',
+              path.startsWith(item.href) ? 'bg-text text-bg' : 'text-muted',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main" class="mx-auto max-w-6xl px-5 pb-20 pt-8">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 text-sm text-muted md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div class="font-semibold text-text">Gauge</div>
+          <p class="mt-2 max-w-sm leading-relaxed">
+            Prices refresh every morning from open data. Last update {synced}. Always confirm with the provider before you commit a budget.
+          </p>
+        </div>
+        <div>
+          <div class="font-medium text-text">Browse</div>
+          <ul class="mt-2 space-y-1.5">
+            <li><a class="hover:text-text" href="/models/">All model prices</a></li>
+            <li><a class="hover:text-text" href="/changes/">Price change log</a></li>
+            <li><a class="hover:text-text" href="/errors/">Error lookup</a></li>
+            <li><a class="hover:text-text" href="/tools/">Browser tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-medium text-text">Data</div>
+          <p class="mt-2 leading-relaxed">
+            Model prices from <a class="link" href="https://github.com/BerriAI/litellm" rel="noopener">LiteLLM</a> (MIT),
+            HTTP codes from <a class="link" href="https://github.com/prettymuchbryce/http-status-codes" rel="noopener">http-status-codes</a> (MIT),
+            SQLSTATE codes from PostgreSQL.
+          </p>
+          <p class="mt-2"><a class="hover:text-text" href="/rss.xml">RSS</a> &nbsp; <a class="hover:text-text" href="/llms.txt">llms.txt</a> &nbsp; <a class="hover:text-text" href="/sitemap-index.xml">Sitemap</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        // Reveal-on-scroll: each .reveal fades up once when it enters the viewport
+        const reveal = () => {
+          const items = document.querySelectorAll('.reveal:not(.is-in)');
+          if (!('IntersectionObserver' in window)) {
+            items.forEach((el) => el.classList.add('is-in'));
+            return;
+          }
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('is-in');
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -6% 0px' },
+          );
+          items.forEach((el) => io.observe(el));
+        };
+        reveal();
+
+        // Copy buttons: <button data-copy="#target"> or data-copy-text="..."
+        document.addEventListener('click', async (ev) => {
+          const btn = ev.target.closest('[data-copy],[data-copy-text]');
+          if (!btn) return;
+          const text = btn.dataset.copyText ?? document.querySelector(btn.dataset.copy)?.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(text);
+            const label = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => (btn.textContent = label), 1400);
+          } catch {}
+        });
+
+        // Site search
+        const input = document.getElementById('site-search');
+        const box = document.getElementById('site-search-results');
+        if (!input || !box) return;
+        let idx = null;
+        let active = -1;
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const load = async () => {
+          if (idx) return;
+          try {
+            const res = await fetch('/search-index.json');
+            if (res.ok) idx = await res.json();
+          } catch {}
+        };
+        const close = () => {
+          box.classList.add('hidden');
+          input.setAttribute('aria-expanded', 'false');
+          active = -1;
+        };
+        const render = () => {
+          const q = input.value.trim().toLowerCase();
+          if (!q || !idx) return close();
+          const terms = q.split(/\s+/);
+          const hits = idx.filter((it) => {
+            const hay = (it.t + ' ' + (it.k || '')).toLowerCase();
+            return terms.every((t) => hay.includes(t));
+          }).slice(0, 12);
+          box.innerHTML = hits.length
+            ? hits.map((m, i) => `<a role="option" id="sr-${i}" href="${esc(m.u)}" class="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-wash"><span class="truncate">${esc(m.t)}</span><span class="shrink-0 text-xs text-faint">${esc(m.c)}</span></a>`).join('')
+            : '<div class="px-3 py-2 text-sm text-muted">Nothing matches. Try a model name, a code like 429, or a tool.</div>';
+          box.classList.remove('hidden');
+          input.setAttribute('aria-expanded', 'true');
+          active = -1;
+        };
+        const move = (d) => {
+          const opts = box.querySelectorAll('[role=option]');
+          if (!opts.length) return;
+          active = (active + d + opts.length) % opts.length;
+          opts.forEach((o, i) => o.classList.toggle('bg-wash', i === active));
+          input.setAttribute('aria-activedescendant', opts[active].id);
+        };
+        input.addEventListener('focus', load);
+        input.addEventListener('input', async () => { await load(); render(); });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+          else if (e.key === 'Enter') {
+            const opts = box.querySelectorAll('[role=option]');
+            const pick = opts[active] || opts[0];
+            if (pick) { e.preventDefault(); location.href = pick.getAttribute('href'); }
+          } else if (e.key === 'Escape') { close(); input.blur(); }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName || '')) {
+            e.preventDefault();
+            input.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!box.contains(e.target) && e.target !== input) close();
+        });
+      })();
+    </script>
+  </body>
+</html>

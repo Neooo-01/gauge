@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { formatMoney, formatTokens, siteUrl } from '@/config/site';
+import { comparisons, modelBySlug, type ComparisonEntry, type ModelEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return comparisons.flatMap((cmp) => {
+    const a = modelBySlug.get(cmp.modelA);
+    const b = modelBySlug.get(cmp.modelB);
+    return a && b ? [{ params: { slug: cmp.slug }, props: { cmp, a, b } }] : [];
+  });
+}
+
+interface Props {
+  cmp: ComparisonEntry;
+  a: ModelEntry;
+  b: ModelEntry;
+}
+
+const { cmp, a, b } = Astro.props;
+const cheaper = a.blendedPer1M <= b.blendedPer1M ? a : b;
+const pricier = cheaper === a ? b : a;
+const pct = pricier.blendedPer1M > 0 ? Math.round((1 - cheaper.blendedPer1M / pricier.blendedPer1M) * 100) : 0;
+const ratio = cheaper.blendedPer1M > 0 ? pricier.blendedPer1M / cheaper.blendedPer1M : 0;
+const others = comparisons.filter((c) => c.slug !== cmp.slug && (c.modelA === a.slug || c.modelB === a.slug || c.modelA === b.slug || c.modelB === b.slug)).slice(0, 8);
+
+const title = `${a.name} vs ${b.name}: price per token and monthly cost`;
+const description = `${a.name} costs ${formatMoney(a.inputPer1M)} in / ${formatMoney(a.outputPer1M)} out per 1M tokens; ${b.name} costs ${formatMoney(b.inputPer1M)} / ${formatMoney(b.outputPer1M)}. ${cheaper.name} is ${pct}% cheaper on a typical workload.`;
+const rows: [string, string, string][] = [
+  ['Provider', a.providerLabel, b.providerLabel],
+  ['Input, per 1M', formatMoney(a.inputPer1M), formatMoney(b.inputPer1M)],
+  ['Output, per 1M', formatMoney(a.outputPer1M), formatMoney(b.outputPer1M)],
+  ['Cached input, per 1M', a.cacheReadPer1M !== null ? formatMoney(a.cacheReadPer1M) : 'Not offered', b.cacheReadPer1M !== null ? formatMoney(b.cacheReadPer1M) : 'Not offered'],
+  ['Batch input, per 1M', a.batchInputPer1M !== null ? formatMoney(a.batchInputPer1M) : 'Not offered', b.batchInputPer1M !== null ? formatMoney(b.batchInputPer1M) : 'Not offered'],
+  ['Context window', formatTokens(a.maxInputTokens), formatTokens(b.maxInputTokens)],
+  ['Max output', formatTokens(a.maxOutputTokens), formatTokens(b.maxOutputTokens)],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${a.name} vs ${b.name} cost calculator`,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: siteUrl(`/compare/${cmp.slug}/`),
+};
+---
+
+<BaseLayout title={title} description={description} schemas={[schema]}>
+  <Breadcrumbs items={[{ label: 'Compare', href: '/compare/' }, { label: `${a.name} vs ${b.name}` }]} />
+
+  <h1 class="text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-tight tracking-tight">{a.name} <span class="text-faint">vs</span> {b.name}</h1>
+  <p class="mt-3 max-w-2xl text-lg text-muted">
+    {pct > 0
+      ? `${cheaper.name} is ${pct}% cheaper. For every dollar spent on ${cheaper.name}, the same work on ${pricier.name} costs about $${ratio.toFixed(2)}.`
+      : `Both cost the same on a typical workload.`}
+  </p>
+
+  <div id="cmp" class="instrument mt-8 p-5 sm:p-7" data-a={JSON.stringify([a.name, a.inputPer1M, a.outputPer1M])} data-b={JSON.stringify([b.name, b.inputPer1M, b.outputPer1M])}>
+    <h2 class="text-lg font-semibold">Your workload</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <label><span class="label">Input tokens per request</span><input id="cmp-in" type="number" min="0" value="3000" class="field num" /></label>
+      <label><span class="label">Output tokens per request</span><input id="cmp-out" type="number" min="0" value="800" class="field num" /></label>
+      <label><span class="label">Requests per month</span><input id="cmp-reqs" type="number" min="0" value="50000" class="field num" /></label>
+    </div>
+    <div class="mt-6 space-y-4">
+      {[['a', a.name], ['b', b.name]].map(([k, name]) => (
+        <div>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-medium">{name}</span>
+            <span id={`cmp-cost-${k}`} class="readout text-2xl">$0.00</span>
+          </div>
+          <div class="mt-2 h-3 overflow-hidden rounded-full bg-wash">
+            <div id={`cmp-bar-${k}`} class="h-full w-0 rounded-full bg-text transition-[width] duration-700 ease-[var(--ease-out-quart)]"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p id="cmp-verdict" class="mt-5 text-muted" aria-live="polite"></p>
+  </div>
+
+  <AdSlot slotName="compare" keywords={`ai,${a.provider},${b.provider}`} />
+
+  <div class="reveal mt-12 overflow-x-auto">
+    <table class="ratecard">
+      <thead><tr><th></th><th class="r">{a.name}</th><th class="r">{b.name}</th></tr></thead>
+      <tbody>
+        {rows.map(([label, va, vb]) => (
+          <tr><td class="text-muted">{label}</td><td class="r">{va}</td><td class="r">{vb}</td></tr>
+        ))}
+        <tr>
+          <td class="text-muted">Full calculator</td>
+          <td class="r"><a class="link" href={`/models/${a.slug}/`}>{a.name}</a></td>
+          <td class="r"><a class="link" href={`/models/${b.slug}/`}>{b.name}</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  {others.length > 0 && (
+    <section class="reveal mt-12">
+      <h2 class="text-xl font-semibold">Other comparisons</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {others.map((c) => <a href={`/compare/${c.slug}/`} class="btn-quiet">{c.title}</a>)}
+      </div>
+    </section>
+  )}
+
+  <Partners context="compare" campaign={`compare-${cmp.slug}`} />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('cmp');
+    if (!root) return;
+    const A = JSON.parse(root.dataset.a);
+    const B = JSON.parse(root.dataset.b);
+    const $ = (id) => document.getElementById(id);
+    const v = (id) => Math.max(0, parseFloat($(id).value || '0') || 0);
+    const run = () => {
+      const i = v('cmp-in'), o = v('cmp-out'), n = v('cmp-reqs');
+      const ca = ((i * A[1] + o * A[2]) / 1e6) * n;
+      const cb = ((i * B[1] + o * B[2]) / 1e6) * n;
+      const max = Math.max(ca, cb) || 1;
+      window.gaugeTween($('cmp-cost-a'), ca, window.gaugeMoney);
+      window.gaugeTween($('cmp-cost-b'), cb, window.gaugeMoney);
+      $('cmp-bar-a').style.width = `${(ca / max) * 100}%`;
+      $('cmp-bar-b').style.width = `${(cb / max) * 100}%`;
+      const [win, lose] = ca <= cb ? [A[0], B[0]] : [B[0], A[0]];
+      const diff = Math.abs(ca - cb);
+      $('cmp-verdict').textContent = diff > 0 ? `${win} saves you ${window.gaugeMoney(diff)} a month over ${lose}.` : 'Same cost for this workload.';
+    };
+    ['cmp-in', 'cmp-out', 'cmp-reqs'].forEach((id) => $(id).addEventListener('input', run));
+    setTimeout(run, 120);
+  })();
+</script>

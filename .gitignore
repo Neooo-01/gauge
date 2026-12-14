@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+data/raw/
+data/ops/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc
+.claude/settings.local.json

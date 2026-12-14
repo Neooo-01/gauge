@@ -1,0 +1,1028 @@
+[
+  {
+    "slug": "anthropic-claude-opus-5-vs-openai-gpt-4o",
+    "title": "Claude Opus 5 vs GPT-4o",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-openai-gpt-4o",
+    "title": "Claude Fable 5 vs GPT-4o",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-openai-gpt-4o",
+    "title": "Claude Sonnet 5 vs GPT-4o",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "gemini-genie-4-vs-openai-gpt-4o",
+    "title": "Genie 4 vs GPT-4o",
+    "modelA": "gemini-genie-4",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "gemini-4-neon-vs-openai-gpt-4o",
+    "title": "Gemini 4 Neon vs GPT-4o",
+    "modelA": "gemini-4-neon",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "gemini-4-argon-vs-openai-gpt-4o",
+    "title": "Gemini 4 Argon vs GPT-4o",
+    "modelA": "gemini-4-argon",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "deepseek-v3-vs-openai-gpt-4o",
+    "title": "DeepSeek V3 vs GPT-4o",
+    "modelA": "deepseek-v3",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "deepseek-r1-vs-openai-gpt-4o",
+    "title": "DeepSeek r1 vs GPT-4o",
+    "modelA": "deepseek-r1",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-openai-gpt-4o",
+    "title": "DeepSeek V3.2 vs GPT-4o",
+    "modelA": "deepseek-v3-2",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "openai-gpt-4o-vs-xai-grok-4-3",
+    "title": "GPT-4o vs Grok 4.3",
+    "modelA": "openai-gpt-4o",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "openai-gpt-4o-vs-xai-grok-4-5",
+    "title": "GPT-4o vs Grok 4.5",
+    "modelA": "openai-gpt-4o",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "openai-gpt-4o-vs-xai-grok-4-6",
+    "title": "GPT-4o vs Grok 4.6",
+    "modelA": "openai-gpt-4o",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-openai-gpt-4o",
+    "title": "Zai Glm 5 vs GPT-4o",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-openai-gpt-4o",
+    "title": "Zai Glm 5.3 vs GPT-4o",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-openai-gpt-4o",
+    "title": "Zai Glm 5.4 vs GPT-4o",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-openai-gpt-4o",
+    "title": "qwen/qwen3.8-27b vs GPT-4o",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-openai-gpt-4o",
+    "title": "openai/gpt-oss-20b vs GPT-4o",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "openai-gpt-4o"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-openai-gpt-5-4",
+    "title": "Claude Opus 5 vs GPT-5.4",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-openai-gpt-5-4",
+    "title": "Claude Fable 5 vs GPT-5.4",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-openai-gpt-5-4",
+    "title": "Claude Sonnet 5 vs GPT-5.4",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "gemini-genie-4-vs-openai-gpt-5-4",
+    "title": "Genie 4 vs GPT-5.4",
+    "modelA": "gemini-genie-4",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "gemini-4-neon-vs-openai-gpt-5-4",
+    "title": "Gemini 4 Neon vs GPT-5.4",
+    "modelA": "gemini-4-neon",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "gemini-4-argon-vs-openai-gpt-5-4",
+    "title": "Gemini 4 Argon vs GPT-5.4",
+    "modelA": "gemini-4-argon",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "deepseek-v3-vs-openai-gpt-5-4",
+    "title": "DeepSeek V3 vs GPT-5.4",
+    "modelA": "deepseek-v3",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "deepseek-r1-vs-openai-gpt-5-4",
+    "title": "DeepSeek r1 vs GPT-5.4",
+    "modelA": "deepseek-r1",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-openai-gpt-5-4",
+    "title": "DeepSeek V3.2 vs GPT-5.4",
+    "modelA": "deepseek-v3-2",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "openai-gpt-5-4-vs-xai-grok-4-3",
+    "title": "GPT-5.4 vs Grok 4.3",
+    "modelA": "openai-gpt-5-4",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "openai-gpt-5-4-vs-xai-grok-4-5",
+    "title": "GPT-5.4 vs Grok 4.5",
+    "modelA": "openai-gpt-5-4",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "openai-gpt-5-4-vs-xai-grok-4-6",
+    "title": "GPT-5.4 vs Grok 4.6",
+    "modelA": "openai-gpt-5-4",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-openai-gpt-5-4",
+    "title": "Zai Glm 5 vs GPT-5.4",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-openai-gpt-5-4",
+    "title": "Zai Glm 5.3 vs GPT-5.4",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-openai-gpt-5-4",
+    "title": "Zai Glm 5.4 vs GPT-5.4",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-openai-gpt-5-4",
+    "title": "qwen/qwen3.8-27b vs GPT-5.4",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-openai-gpt-5-4",
+    "title": "openai/gpt-oss-20b vs GPT-5.4",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "openai-gpt-5-4"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-openai-gpt-5-5",
+    "title": "Claude Opus 5 vs GPT-5.5",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-openai-gpt-5-5",
+    "title": "Claude Fable 5 vs GPT-5.5",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-openai-gpt-5-5",
+    "title": "Claude Sonnet 5 vs GPT-5.5",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "gemini-genie-4-vs-openai-gpt-5-5",
+    "title": "Genie 4 vs GPT-5.5",
+    "modelA": "gemini-genie-4",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "gemini-4-neon-vs-openai-gpt-5-5",
+    "title": "Gemini 4 Neon vs GPT-5.5",
+    "modelA": "gemini-4-neon",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "gemini-4-argon-vs-openai-gpt-5-5",
+    "title": "Gemini 4 Argon vs GPT-5.5",
+    "modelA": "gemini-4-argon",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "deepseek-v3-vs-openai-gpt-5-5",
+    "title": "DeepSeek V3 vs GPT-5.5",
+    "modelA": "deepseek-v3",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "deepseek-r1-vs-openai-gpt-5-5",
+    "title": "DeepSeek r1 vs GPT-5.5",
+    "modelA": "deepseek-r1",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-openai-gpt-5-5",
+    "title": "DeepSeek V3.2 vs GPT-5.5",
+    "modelA": "deepseek-v3-2",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "openai-gpt-5-5-vs-xai-grok-4-3",
+    "title": "GPT-5.5 vs Grok 4.3",
+    "modelA": "openai-gpt-5-5",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "openai-gpt-5-5-vs-xai-grok-4-5",
+    "title": "GPT-5.5 vs Grok 4.5",
+    "modelA": "openai-gpt-5-5",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "openai-gpt-5-5-vs-xai-grok-4-6",
+    "title": "GPT-5.5 vs Grok 4.6",
+    "modelA": "openai-gpt-5-5",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-openai-gpt-5-5",
+    "title": "Zai Glm 5 vs GPT-5.5",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-openai-gpt-5-5",
+    "title": "Zai Glm 5.3 vs GPT-5.5",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-openai-gpt-5-5",
+    "title": "Zai Glm 5.4 vs GPT-5.5",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-openai-gpt-5-5",
+    "title": "qwen/qwen3.8-27b vs GPT-5.5",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-openai-gpt-5-5",
+    "title": "openai/gpt-oss-20b vs GPT-5.5",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "openai-gpt-5-5"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-gemini-genie-4",
+    "title": "Claude Opus 5 vs Genie 4",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-gemini-4-neon",
+    "title": "Claude Opus 5 vs Gemini 4 Neon",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-gemini-4-argon",
+    "title": "Claude Opus 5 vs Gemini 4 Argon",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-deepseek-v3",
+    "title": "Claude Opus 5 vs DeepSeek V3",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "deepseek-v3"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-deepseek-r1",
+    "title": "Claude Opus 5 vs DeepSeek r1",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "deepseek-r1"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-deepseek-v3-2",
+    "title": "Claude Opus 5 vs DeepSeek V3.2",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "deepseek-v3-2"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-xai-grok-4-3",
+    "title": "Claude Opus 5 vs Grok 4.3",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-xai-grok-4-5",
+    "title": "Claude Opus 5 vs Grok 4.5",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-xai-grok-4-6",
+    "title": "Claude Opus 5 vs Grok 4.6",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-mistral-zai-glm-5",
+    "title": "Claude Opus 5 vs Zai Glm 5",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-mistral-zai-glm-5-3",
+    "title": "Claude Opus 5 vs Zai Glm 5.3",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-mistral-zai-glm-5-4",
+    "title": "Claude Opus 5 vs Zai Glm 5.4",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-groq-qwen-qwen3-8-27b",
+    "title": "Claude Opus 5 vs qwen/qwen3.8-27b",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-vs-groq-openai-gpt-oss-20b",
+    "title": "Claude Opus 5 vs openai/gpt-oss-20b",
+    "modelA": "anthropic-claude-opus-5",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-gemini-genie-4",
+    "title": "Claude Fable 5 vs Genie 4",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-gemini-4-neon",
+    "title": "Claude Fable 5 vs Gemini 4 Neon",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-gemini-4-argon",
+    "title": "Claude Fable 5 vs Gemini 4 Argon",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-deepseek-v3",
+    "title": "Claude Fable 5 vs DeepSeek V3",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "deepseek-v3"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-deepseek-r1",
+    "title": "Claude Fable 5 vs DeepSeek r1",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "deepseek-r1"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-deepseek-v3-2",
+    "title": "Claude Fable 5 vs DeepSeek V3.2",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "deepseek-v3-2"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-xai-grok-4-3",
+    "title": "Claude Fable 5 vs Grok 4.3",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-xai-grok-4-5",
+    "title": "Claude Fable 5 vs Grok 4.5",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-xai-grok-4-6",
+    "title": "Claude Fable 5 vs Grok 4.6",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-mistral-zai-glm-5",
+    "title": "Claude Fable 5 vs Zai Glm 5",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-mistral-zai-glm-5-3",
+    "title": "Claude Fable 5 vs Zai Glm 5.3",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-mistral-zai-glm-5-4",
+    "title": "Claude Fable 5 vs Zai Glm 5.4",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-groq-qwen-qwen3-8-27b",
+    "title": "Claude Fable 5 vs qwen/qwen3.8-27b",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "anthropic-claude-fable-5-vs-groq-openai-gpt-oss-20b",
+    "title": "Claude Fable 5 vs openai/gpt-oss-20b",
+    "modelA": "anthropic-claude-fable-5",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-gemini-genie-4",
+    "title": "Claude Sonnet 5 vs Genie 4",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-gemini-4-neon",
+    "title": "Claude Sonnet 5 vs Gemini 4 Neon",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-gemini-4-argon",
+    "title": "Claude Sonnet 5 vs Gemini 4 Argon",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-deepseek-v3",
+    "title": "Claude Sonnet 5 vs DeepSeek V3",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "deepseek-v3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-deepseek-r1",
+    "title": "Claude Sonnet 5 vs DeepSeek r1",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "deepseek-r1"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-deepseek-v3-2",
+    "title": "Claude Sonnet 5 vs DeepSeek V3.2",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "deepseek-v3-2"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-xai-grok-4-3",
+    "title": "Claude Sonnet 5 vs Grok 4.3",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-xai-grok-4-5",
+    "title": "Claude Sonnet 5 vs Grok 4.5",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-xai-grok-4-6",
+    "title": "Claude Sonnet 5 vs Grok 4.6",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-mistral-zai-glm-5",
+    "title": "Claude Sonnet 5 vs Zai Glm 5",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-mistral-zai-glm-5-3",
+    "title": "Claude Sonnet 5 vs Zai Glm 5.3",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-mistral-zai-glm-5-4",
+    "title": "Claude Sonnet 5 vs Zai Glm 5.4",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-groq-qwen-qwen3-8-27b",
+    "title": "Claude Sonnet 5 vs qwen/qwen3.8-27b",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-vs-groq-openai-gpt-oss-20b",
+    "title": "Claude Sonnet 5 vs openai/gpt-oss-20b",
+    "modelA": "anthropic-claude-sonnet-5",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-v3-vs-gemini-genie-4",
+    "title": "DeepSeek V3 vs Genie 4",
+    "modelA": "deepseek-v3",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "deepseek-r1-vs-gemini-genie-4",
+    "title": "DeepSeek r1 vs Genie 4",
+    "modelA": "deepseek-r1",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-gemini-genie-4",
+    "title": "DeepSeek V3.2 vs Genie 4",
+    "modelA": "deepseek-v3-2",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "gemini-genie-4-vs-xai-grok-4-3",
+    "title": "Genie 4 vs Grok 4.3",
+    "modelA": "gemini-genie-4",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "gemini-genie-4-vs-xai-grok-4-5",
+    "title": "Genie 4 vs Grok 4.5",
+    "modelA": "gemini-genie-4",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "gemini-genie-4-vs-xai-grok-4-6",
+    "title": "Genie 4 vs Grok 4.6",
+    "modelA": "gemini-genie-4",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "gemini-genie-4-vs-mistral-zai-glm-5",
+    "title": "Genie 4 vs Zai Glm 5",
+    "modelA": "gemini-genie-4",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "gemini-genie-4-vs-mistral-zai-glm-5-3",
+    "title": "Genie 4 vs Zai Glm 5.3",
+    "modelA": "gemini-genie-4",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "gemini-genie-4-vs-mistral-zai-glm-5-4",
+    "title": "Genie 4 vs Zai Glm 5.4",
+    "modelA": "gemini-genie-4",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "gemini-genie-4-vs-groq-qwen-qwen3-8-27b",
+    "title": "Genie 4 vs qwen/qwen3.8-27b",
+    "modelA": "gemini-genie-4",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "gemini-genie-4-vs-groq-openai-gpt-oss-20b",
+    "title": "Genie 4 vs openai/gpt-oss-20b",
+    "modelA": "gemini-genie-4",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-v3-vs-gemini-4-neon",
+    "title": "DeepSeek V3 vs Gemini 4 Neon",
+    "modelA": "deepseek-v3",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "deepseek-r1-vs-gemini-4-neon",
+    "title": "DeepSeek r1 vs Gemini 4 Neon",
+    "modelA": "deepseek-r1",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-gemini-4-neon",
+    "title": "DeepSeek V3.2 vs Gemini 4 Neon",
+    "modelA": "deepseek-v3-2",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "gemini-4-neon-vs-xai-grok-4-3",
+    "title": "Gemini 4 Neon vs Grok 4.3",
+    "modelA": "gemini-4-neon",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "gemini-4-neon-vs-xai-grok-4-5",
+    "title": "Gemini 4 Neon vs Grok 4.5",
+    "modelA": "gemini-4-neon",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "gemini-4-neon-vs-xai-grok-4-6",
+    "title": "Gemini 4 Neon vs Grok 4.6",
+    "modelA": "gemini-4-neon",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "gemini-4-neon-vs-mistral-zai-glm-5",
+    "title": "Gemini 4 Neon vs Zai Glm 5",
+    "modelA": "gemini-4-neon",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "gemini-4-neon-vs-mistral-zai-glm-5-3",
+    "title": "Gemini 4 Neon vs Zai Glm 5.3",
+    "modelA": "gemini-4-neon",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "gemini-4-neon-vs-mistral-zai-glm-5-4",
+    "title": "Gemini 4 Neon vs Zai Glm 5.4",
+    "modelA": "gemini-4-neon",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "gemini-4-neon-vs-groq-qwen-qwen3-8-27b",
+    "title": "Gemini 4 Neon vs qwen/qwen3.8-27b",
+    "modelA": "gemini-4-neon",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "gemini-4-neon-vs-groq-openai-gpt-oss-20b",
+    "title": "Gemini 4 Neon vs openai/gpt-oss-20b",
+    "modelA": "gemini-4-neon",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-v3-vs-gemini-4-argon",
+    "title": "DeepSeek V3 vs Gemini 4 Argon",
+    "modelA": "deepseek-v3",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "deepseek-r1-vs-gemini-4-argon",
+    "title": "DeepSeek r1 vs Gemini 4 Argon",
+    "modelA": "deepseek-r1",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-gemini-4-argon",
+    "title": "DeepSeek V3.2 vs Gemini 4 Argon",
+    "modelA": "deepseek-v3-2",
+    "modelB": "gemini-4-argon"
+  },
+  {
+    "slug": "gemini-4-argon-vs-xai-grok-4-3",
+    "title": "Gemini 4 Argon vs Grok 4.3",
+    "modelA": "gemini-4-argon",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "gemini-4-argon-vs-xai-grok-4-5",
+    "title": "Gemini 4 Argon vs Grok 4.5",
+    "modelA": "gemini-4-argon",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "gemini-4-argon-vs-xai-grok-4-6",
+    "title": "Gemini 4 Argon vs Grok 4.6",
+    "modelA": "gemini-4-argon",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "gemini-4-argon-vs-mistral-zai-glm-5",
+    "title": "Gemini 4 Argon vs Zai Glm 5",
+    "modelA": "gemini-4-argon",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "gemini-4-argon-vs-mistral-zai-glm-5-3",
+    "title": "Gemini 4 Argon vs Zai Glm 5.3",
+    "modelA": "gemini-4-argon",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "gemini-4-argon-vs-mistral-zai-glm-5-4",
+    "title": "Gemini 4 Argon vs Zai Glm 5.4",
+    "modelA": "gemini-4-argon",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "gemini-4-argon-vs-groq-qwen-qwen3-8-27b",
+    "title": "Gemini 4 Argon vs qwen/qwen3.8-27b",
+    "modelA": "gemini-4-argon",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "gemini-4-argon-vs-groq-openai-gpt-oss-20b",
+    "title": "Gemini 4 Argon vs openai/gpt-oss-20b",
+    "modelA": "gemini-4-argon",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-v3-vs-xai-grok-4-3",
+    "title": "DeepSeek V3 vs Grok 4.3",
+    "modelA": "deepseek-v3",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "deepseek-v3-vs-xai-grok-4-5",
+    "title": "DeepSeek V3 vs Grok 4.5",
+    "modelA": "deepseek-v3",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "deepseek-v3-vs-xai-grok-4-6",
+    "title": "DeepSeek V3 vs Grok 4.6",
+    "modelA": "deepseek-v3",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "deepseek-v3-vs-mistral-zai-glm-5",
+    "title": "DeepSeek V3 vs Zai Glm 5",
+    "modelA": "deepseek-v3",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "deepseek-v3-vs-mistral-zai-glm-5-3",
+    "title": "DeepSeek V3 vs Zai Glm 5.3",
+    "modelA": "deepseek-v3",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "deepseek-v3-vs-mistral-zai-glm-5-4",
+    "title": "DeepSeek V3 vs Zai Glm 5.4",
+    "modelA": "deepseek-v3",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "deepseek-v3-vs-groq-qwen-qwen3-8-27b",
+    "title": "DeepSeek V3 vs qwen/qwen3.8-27b",
+    "modelA": "deepseek-v3",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "deepseek-v3-vs-groq-openai-gpt-oss-20b",
+    "title": "DeepSeek V3 vs openai/gpt-oss-20b",
+    "modelA": "deepseek-v3",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-r1-vs-xai-grok-4-3",
+    "title": "DeepSeek r1 vs Grok 4.3",
+    "modelA": "deepseek-r1",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "deepseek-r1-vs-xai-grok-4-5",
+    "title": "DeepSeek r1 vs Grok 4.5",
+    "modelA": "deepseek-r1",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "deepseek-r1-vs-xai-grok-4-6",
+    "title": "DeepSeek r1 vs Grok 4.6",
+    "modelA": "deepseek-r1",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "deepseek-r1-vs-mistral-zai-glm-5",
+    "title": "DeepSeek r1 vs Zai Glm 5",
+    "modelA": "deepseek-r1",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "deepseek-r1-vs-mistral-zai-glm-5-3",
+    "title": "DeepSeek r1 vs Zai Glm 5.3",
+    "modelA": "deepseek-r1",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "deepseek-r1-vs-mistral-zai-glm-5-4",
+    "title": "DeepSeek r1 vs Zai Glm 5.4",
+    "modelA": "deepseek-r1",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "deepseek-r1-vs-groq-qwen-qwen3-8-27b",
+    "title": "DeepSeek r1 vs qwen/qwen3.8-27b",
+    "modelA": "deepseek-r1",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "deepseek-r1-vs-groq-openai-gpt-oss-20b",
+    "title": "DeepSeek r1 vs openai/gpt-oss-20b",
+    "modelA": "deepseek-r1",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-xai-grok-4-3",
+    "title": "DeepSeek V3.2 vs Grok 4.3",
+    "modelA": "deepseek-v3-2",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-xai-grok-4-5",
+    "title": "DeepSeek V3.2 vs Grok 4.5",
+    "modelA": "deepseek-v3-2",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-xai-grok-4-6",
+    "title": "DeepSeek V3.2 vs Grok 4.6",
+    "modelA": "deepseek-v3-2",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-mistral-zai-glm-5",
+    "title": "DeepSeek V3.2 vs Zai Glm 5",
+    "modelA": "deepseek-v3-2",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-mistral-zai-glm-5-3",
+    "title": "DeepSeek V3.2 vs Zai Glm 5.3",
+    "modelA": "deepseek-v3-2",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-mistral-zai-glm-5-4",
+    "title": "DeepSeek V3.2 vs Zai Glm 5.4",
+    "modelA": "deepseek-v3-2",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-groq-qwen-qwen3-8-27b",
+    "title": "DeepSeek V3.2 vs qwen/qwen3.8-27b",
+    "modelA": "deepseek-v3-2",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-groq-openai-gpt-oss-20b",
+    "title": "DeepSeek V3.2 vs openai/gpt-oss-20b",
+    "modelA": "deepseek-v3-2",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-xai-grok-4-3",
+    "title": "Zai Glm 5 vs Grok 4.3",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-xai-grok-4-3",
+    "title": "Zai Glm 5.3 vs Grok 4.3",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-3",
+    "title": "Zai Glm 5.4 vs Grok 4.3",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-xai-grok-4-3",
+    "title": "qwen/qwen3.8-27b vs Grok 4.3",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-xai-grok-4-3",
+    "title": "openai/gpt-oss-20b vs Grok 4.3",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-xai-grok-4-5",
+    "title": "Zai Glm 5 vs Grok 4.5",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-xai-grok-4-5",
+    "title": "Zai Glm 5.3 vs Grok 4.5",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-5",
+    "title": "Zai Glm 5.4 vs Grok 4.5",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-xai-grok-4-5",
+    "title": "qwen/qwen3.8-27b vs Grok 4.5",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-xai-grok-4-5",
+    "title": "openai/gpt-oss-20b vs Grok 4.5",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-xai-grok-4-6",
+    "title": "Zai Glm 5 vs Grok 4.6",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-xai-grok-4-6",
+    "title": "Zai Glm 5.3 vs Grok 4.6",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-6",
+    "title": "Zai Glm 5.4 vs Grok 4.6",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-xai-grok-4-6",
+    "title": "qwen/qwen3.8-27b vs Grok 4.6",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-xai-grok-4-6",
+    "title": "openai/gpt-oss-20b vs Grok 4.6",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-mistral-zai-glm-5",
+    "title": "qwen/qwen3.8-27b vs Zai Glm 5",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-mistral-zai-glm-5",
+    "title": "openai/gpt-oss-20b vs Zai Glm 5",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-mistral-zai-glm-5-3",
+    "title": "qwen/qwen3.8-27b vs Zai Glm 5.3",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-mistral-zai-glm-5-3",
+    "title": "openai/gpt-oss-20b vs Zai Glm 5.3",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-mistral-zai-glm-5-4",
+    "title": "qwen/qwen3.8-27b vs Zai Glm 5.4",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-mistral-zai-glm-5-4",
+    "title": "openai/gpt-oss-20b vs Zai Glm 5.4",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "mistral-zai-glm-5-4"
+  }
+]

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+
+const tools = [
+  { href: '/tools/token-calculator/', title: 'Token counter and cost estimator', desc: 'Paste a prompt or document. See how many tokens it is and what it costs on 30 models.' },
+  { href: '/tools/json-yaml-csv/', title: 'JSON formatter and CSV converter', desc: 'Validate, pretty-print, sort keys, minify, or turn a JSON array into CSV.' },
+  { href: '/tools/cron-builder/', title: 'Cron expression builder', desc: 'Read a cron schedule in plain English and see its next six runs.' },
+  { href: '/tools/jwt-decoder/', title: 'JWT decoder', desc: 'See a token’s header, claims and expiry. Nothing leaves your browser.' },
+  { href: '/tools/regex-tester/', title: 'Regex tester', desc: 'Test a JavaScript regular expression against sample text and see each match and group.' },
+  { href: '/tools/http-curl-builder/', title: 'cURL command builder', desc: 'Fill in a request and copy it as a cURL command or a fetch call.' },
+];
+---
+
+<BaseLayout
+  title="Developer tools that run in your browser"
+  description="Free token counter, JSON formatter, cron builder, JWT decoder, regex tester and cURL builder. Everything runs locally; nothing you paste is sent to a server."
+>
+  <Breadcrumbs items={[{ label: 'Tools' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">Tools</h1>
+  <p class="mt-3 max-w-2xl text-muted">Six small utilities. They run entirely in your browser, so tokens, keys and data you paste never leave your machine.</p>
+
+  <ul class="mt-10 divide-y divide-line border-y border-line">
+    {tools.map((t, i) => (
+      <li class="reveal" style={`--i:${i}`}>
+        <a href={t.href} class="group grid gap-1 py-6 sm:grid-cols-[1fr_1.4fr] sm:items-baseline sm:gap-8">
+          <span class="text-xl font-semibold transition-colors group-hover:text-signal-ink">{t.title}</span>
+          <span class="text-muted">{t.desc}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

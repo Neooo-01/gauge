@@ -1,0 +1,31 @@
+{
+  "syncedAt": "2026-12-14T18:28:50.027690+00:00",
+  "counts": {
+    "models": 366,
+    "providers": 12,
+    "comparisons": 171,
+    "httpErrors": 58,
+    "pgErrors": 263,
+    "exitCodes": 15,
+    "tools": 6,
+    "priceEventsToday": 8,
+    "totalProgrammaticPages": 891
+  },
+  "sources": [
+    {
+      "name": "BerriAI/litellm",
+      "license": "MIT",
+      "url": "https://github.com/BerriAI/litellm"
+    },
+    {
+      "name": "prettymuchbryce/http-status-codes",
+      "license": "MIT",
+      "url": "https://github.com/prettymuchbryce/http-status-codes"
+    },
+    {
+      "name": "postgres/postgres errcodes.txt",
+      "license": "PostgreSQL License",
+      "url": "https://github.com/postgres/postgres"
+    }
+  ]
+}

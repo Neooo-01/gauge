@@ -1,0 +1,37 @@
+---
+import { MONETIZATION } from '@/config/monetization';
+
+interface Props {
+  slotName?: string;
+  keywords?: string;
+}
+
+const { slotName = 'inline', keywords = 'ai,llm,developer' } = Astro.props;
+const m = MONETIZATION;
+const ethical = m.adProvider === 'ethicalads' && m.ethicalAdsPublisherId;
+const adsense = m.adProvider === 'adsense' && m.adsenseClientId;
+const carbon = m.adProvider === 'carbon' && m.carbonServeUrl;
+---
+
+{(ethical || adsense || carbon) && (
+  <aside class="my-8" aria-label="Advertisement" data-ad-slot={slotName}>
+    <div class="mb-1 text-xs text-faint">Advertisement</div>
+    {ethical && (
+      <div data-ea-publisher={m.ethicalAdsPublisherId} data-ea-type="text" data-ea-keywords={keywords} class="min-h-[60px]" />
+    )}
+    {adsense && (
+      <div class="min-h-[100px]">
+        <ins
+          class="adsbygoogle block"
+          style="display:block"
+          data-ad-client={m.adsenseClientId}
+          data-ad-slot={m.adsenseSlotId || undefined}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+        <script is:inline>try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}</script>
+      </div>
+    )}
+    {carbon && <script async type="text/javascript" src={m.carbonServeUrl} id="_carbonads_js" />}
+  </aside>
+)}

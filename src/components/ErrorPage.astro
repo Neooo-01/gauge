@@ -1,0 +1,58 @@
+---
+/** Shared body for every error-code page: what it means, why, how to fix, code to copy. */
+interface Snippet {
+  label: string;
+  code: string;
+}
+
+interface Props {
+  kicker: string;
+  heading: string;
+  summary: string;
+  cause: string;
+  fix: string;
+  snippets: Snippet[];
+  facts: [string, string][];
+}
+
+const { kicker, heading, summary, cause, fix, snippets, facts } = Astro.props;
+const ids = snippets.map((_, i) => `snip-${i}`);
+---
+
+<p class="text-muted">{kicker}</p>
+<h1 class="mt-1 text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-tight tracking-tight">{heading}</h1>
+<p class="mt-4 max-w-3xl text-lg leading-relaxed">{summary}</p>
+
+<div class="mt-8 grid gap-8 border-y border-line py-8 md:grid-cols-2">
+  <div>
+    <h2 class="font-semibold">Why it happens</h2>
+    <p class="mt-2 leading-relaxed text-muted">{cause}</p>
+  </div>
+  <div>
+    <h2 class="font-semibold">How to fix it</h2>
+    <p class="mt-2 leading-relaxed text-muted">{fix}</p>
+  </div>
+</div>
+
+<slot name="after-fix" />
+
+<section class="reveal mt-10 space-y-6">
+  {snippets.map((s, i) => (
+    <div>
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <h2 class="font-semibold">{s.label}</h2>
+        <button type="button" class="btn-quiet !py-1 text-sm" data-copy={`#${ids[i]}`}>Copy</button>
+      </div>
+      <pre class="code-block"><code id={ids[i]}>{s.code}</code></pre>
+    </div>
+  ))}
+</section>
+
+<dl class="reveal mt-10 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+  {facts.map(([k, v]) => (
+    <div class="flex justify-between gap-4 border-b border-line pb-2">
+      <dt class="text-muted">{k}</dt>
+      <dd class="text-right"><code>{v}</code></dd>
+    </div>
+  ))}
+</dl>

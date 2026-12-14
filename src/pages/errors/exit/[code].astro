@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ErrorPage from '@/components/ErrorPage.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { siteUrl } from '@/config/site';
+import { exitCodes, type ExitCodeEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return exitCodes.map((err) => ({ params: { code: err.slug }, props: { err } }));
+}
+
+interface Props {
+  err: ExitCodeEntry;
+}
+
+const { err } = Astro.props;
+const others = exitCodes.filter((x) => x.code !== err.code);
+const short = err.name.replace(/\s*\(.*\)$/, '');
+const title = `Exit code ${err.code} (${short}): meaning and fix for Linux, Docker and Kubernetes`;
+const description = `${err.summary} ${err.cause} How to fix exit code ${err.code}.`;
+const snippets = [
+  { label: 'Check the exit code', code: `your-command\necho "exit code: $?"` },
+  { label: 'Docker', code: `docker inspect --format '{{.State.ExitCode}} oom={{.State.OOMKilled}} {{.State.Error}}' <container>\ndocker logs --tail 100 <container>` },
+  { label: 'Kubernetes', code: `kubectl describe pod <pod> | grep -A3 "Last State"\nkubectl logs <pod> --previous` },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  url: siteUrl(`/errors/exit/${err.slug}/`),
+};
+---
+
+<BaseLayout title={title} description={description} schemas={[schema]}>
+  <Breadcrumbs items={[{ label: 'Errors', href: '/errors/' }, { label: `Exit ${err.code}` }]} />
+  <ErrorPage
+    kicker={err.signal ? `Process exit status, killed by ${err.signal}` : 'Process exit status'}
+    heading={`Exit code ${err.code}: ${short}`}
+    summary={err.summary}
+    cause={err.cause}
+    fix={err.fix}
+    snippets={snippets}
+    facts={[
+      ['Exit status', String(err.code)],
+      ['Signal', err.signal ?? 'None'],
+    ]}
+  />
+
+  <AdSlot slotName="exit" keywords="docker,kubernetes,linux" />
+
+  <section class="reveal mt-12">
+    <h2 class="text-xl font-semibold">Other exit codes</h2>
+    <div class="mt-3 flex flex-wrap gap-2">
+      {others.map((o) => <a href={`/errors/exit/${o.slug}/`} class="btn-quiet">{o.code} {o.name.replace(/\s*\(.*\)$/, '')}</a>)}
+    </div>
+  </section>
+  <Partners context="exit" campaign={`exit-${err.code}`} heading="Servers with more headroom" />
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { formatMoney, formatTokens, modeLabel } from '@/config/site';
+import { models, providers, providerSlug } from '@/lib/datasets';
+
+const title = `AI API prices for ${models.length} models, per million tokens`;
+const description = `Input, output, cached and batch prices per 1M tokens for ${models.length} AI models from OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, Mistral and more. Updated daily.`;
+const modes = [...new Set(models.map((m) => m.mode))];
+const sorted = [...models].sort((a, b) => a.provider.localeCompare(b.provider) || a.blendedPer1M - b.blendedPer1M);
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[{ label: 'Prices' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">AI API prices</h1>
+  <p class="mt-3 max-w-2xl text-muted">
+    {models.length} models, list prices per million tokens. Sort by any column, filter by provider, and open a model for its cost calculator.
+  </p>
+
+  <div class="sticky top-[57px] z-30 -mx-5 mt-8 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur-md">
+    <div class="grid gap-2 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-center">
+      <label class="sr-only" for="f-q">Filter by name</label>
+      <input id="f-q" type="search" placeholder="Filter by name, like sonnet, gpt-5 or flash" class="field" />
+      <label class="sr-only" for="f-provider">Provider</label>
+      <select id="f-provider" class="field">
+        <option value="">All providers</option>
+        {providers.map((p) => <option value={p.provider}>{p.label} ({p.modelCount})</option>)}
+      </select>
+      <label class="sr-only" for="f-mode">Type</label>
+      <select id="f-mode" class="field">
+        <option value="">All types</option>
+        {modes.map((m) => <option value={m}>{modeLabel(m)}</option>)}
+      </select>
+      <div class="text-sm text-muted sm:text-right"><span id="f-count" class="num text-text">{models.length}</span> shown</div>
+    </div>
+  </div>
+
+  <div class="mt-2 overflow-x-auto">
+    <table class="ratecard" id="price-table">
+      <thead>
+        <tr>
+          <th><button type="button" data-sort="name" class="hover:text-text">Model</button></th>
+          <th><button type="button" data-sort="provider" class="hover:text-text">Provider</button></th>
+          <th class="r"><button type="button" data-sort="in" class="hover:text-text">Input / 1M</button></th>
+          <th class="r"><button type="button" data-sort="out" class="hover:text-text">Output / 1M</button></th>
+          <th class="r"><button type="button" data-sort="ctx" class="hover:text-text">Context</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        {sorted.map((m) => (
+          <tr data-name={`${m.name} ${m.id}`.toLowerCase()} data-provider={m.provider} data-mode={m.mode} data-in={m.inputPer1M} data-out={m.outputPer1M} data-ctx={m.maxInputTokens} data-pl={m.providerLabel}>
+            <td>
+              <a href={`/models/${m.slug}/`} class="font-medium hover:underline">{m.name}</a>
+              {m.mode !== 'chat' && <span class="ml-2 text-xs text-faint">{modeLabel(m.mode)}</span>}
+              {m.deprecationDate && <span class="tag ml-2 !py-0 text-xs">Retires {m.deprecationDate}</span>}
+            </td>
+            <td><a href={`/providers/${providerSlug(m.provider)}/`} class="text-muted hover:text-text">{m.providerLabel}</a></td>
+            <td class="r">{formatMoney(m.inputPer1M)}</td>
+            <td class="r">{formatMoney(m.outputPer1M)}</td>
+            <td class="r text-muted">{formatTokens(m.maxInputTokens)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p id="f-empty" class="hidden py-10 text-center text-muted">No model matches that filter. Clear the search or pick another provider.</p>
+  </div>
+
+  <AdSlot slotName="models-index" keywords="llm,api-pricing" />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const q = document.getElementById('f-q');
+    const prov = document.getElementById('f-provider');
+    const mode = document.getElementById('f-mode');
+    const count = document.getElementById('f-count');
+    const empty = document.getElementById('f-empty');
+    const tbody = document.querySelector('#price-table tbody');
+    const rows = Array.from(tbody.rows);
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) q.value = params.get('q');
+
+    const apply = () => {
+      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const r of rows) {
+        const ok = terms.every((t) => r.dataset.name.includes(t)) && (!prov.value || r.dataset.provider === prov.value) && (!mode.value || r.dataset.mode === mode.value);
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      count.textContent = String(shown);
+      empty.classList.toggle('hidden', shown > 0);
+    };
+
+    let sortKey = null;
+    let dir = 1;
+    document.querySelectorAll('[data-sort]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        dir = sortKey === key ? -dir : 1;
+        sortKey = key;
+        const val = (r) => (key === 'name' ? r.dataset.name : key === 'provider' ? r.dataset.pl : parseFloat(r.dataset[key]));
+        rows.sort((a, b) => (val(a) > val(b) ? dir : val(a) < val(b) ? -dir : 0)).forEach((r) => tbody.appendChild(r));
+        document.querySelectorAll('[data-sort]').forEach((b) => b.removeAttribute('aria-sort'));
+        btn.closest('th').setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        tbody.classList.remove('flash');
+        void tbody.offsetWidth;
+        tbody.classList.add('flash');
+      }),
+    );
+    [q, prov, mode].forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', apply));
+    apply();
+  })();
+</script>

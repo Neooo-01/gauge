@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+---
+
+<BaseLayout
+  title="cURL command builder with fetch code"
+  description="Generate clean, copy-ready cURL commands and JavaScript fetch code with Bearer authentication, custom headers, and JSON payloads."
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/' }, { label: 'cURL Builder' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">cURL command builder</h1>
+  <p class="mt-2 text-sm text-muted">Generate reproducible cURL and JavaScript fetch snippets for API debugging.</p>
+
+  <div class="instrument mt-6 p-5">
+    <div class="grid gap-3 sm:grid-cols-4">
+      <label class="block">
+        <span class="text-xs text-muted">Method</span>
+        <select id="cb-method" class="field mt-1 font-mono">
+          <option>POST</option>
+          <option>GET</option>
+          <option>PUT</option>
+          <option>PATCH</option>
+          <option>DELETE</option>
+        </select>
+      </label>
+      <label class="block sm:col-span-3">
+        <span class="text-xs text-muted">Endpoint URL</span>
+        <input id="cb-url" type="url" value="https://api.openai.com/v1/chat/completions" class="field mt-1 font-mono" />
+      </label>
+    </div>
+
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <label class="block">
+        <span class="text-xs text-muted">Headers (one `Key: Value` per line)</span>
+        <textarea id="cb-headers" rows="5" class="field mt-1 font-mono text-xs">Content-Type: application/json
+Authorization: Bearer $API_KEY</textarea>
+      </label>
+      <label class="block">
+        <span class="text-xs text-muted">JSON Body (ignored for GET)</span>
+        <textarea id="cb-body" rows="5" class="field mt-1 font-mono text-xs">{'{"model":"gpt-5-nano","messages":[{"role":"user","content":"Hello"}]}'}</textarea>
+      </label>
+    </div>
+
+    <div class="mt-5">
+      <div class="mb-1.5 flex items-center justify-between">
+        <span class="text-xs font-semibold text-muted">Generated cURL Command</span>
+        <button id="cb-copy" type="button" class="btn-quiet">Copy cURL</button>
+      </div>
+      <pre id="cb-out" class="overflow-x-auto rounded-lg border border-line bg-paper p-4 font-mono text-xs text-signal-ink" />
+    </div>
+  </div>
+
+  <AdSlot slotName="tool-curl" keywords="curl,http,api,rest" />
+  <Partners context="tool" campaign="tool-curl-builder" />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const methodEl = document.getElementById('cb-method');
+    const urlEl = document.getElementById('cb-url');
+    const headEl = document.getElementById('cb-headers');
+    const bodyEl = document.getElementById('cb-body');
+    const outEl = document.getElementById('cb-out');
+
+    const build = () => {
+      const m = methodEl.value;
+      const u = urlEl.value.trim() || 'https://api.example.com';
+      const lines = [`curl -X ${m} "${u}" \\`];
+      headEl.value
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .forEach((h) => lines.push(`  -H "${h.replace(/"/g, '\\"')}" \\`));
+      if (m !== 'GET' && bodyEl.value.trim()) {
+        lines.push(`  -d '${bodyEl.value.trim().replace(/'/g, "'\\''")}'`);
+      } else if (lines.length > 1) {
+        lines[lines.length - 1] = lines[lines.length - 1].replace(/ \\$/, '');
+      }
+      outEl.textContent = lines.join('\n');
+    };
+
+    document.getElementById('cb-copy').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(outEl.textContent || '');
+    });
+
+    [methodEl, urlEl, headEl, bodyEl].forEach((el) => el.addEventListener('input', build));
+    build();
+  })();
+</script>

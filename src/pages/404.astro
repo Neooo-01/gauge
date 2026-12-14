@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist on Gauge." noindex>
+  <div class="py-16">
+    <h1 class="text-5xl font-semibold tracking-tight">Nothing here</h1>
+    <p class="mt-4 max-w-lg text-lg text-muted">
+      The page may have moved when a model was renamed or retired. Search above, or start from one of these.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/models/" class="btn">All model prices</a>
+      <a href="/errors/" class="btn-quiet">Error lookup</a>
+      <a href="/" class="btn-quiet">Home</a>
+    </div>
+  </div>
+</BaseLayout>

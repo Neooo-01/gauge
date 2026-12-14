@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+---
+
+<BaseLayout
+  title="JSON formatter and validator, with JSON to CSV"
+  description="Format, validate, sort keys, minify JSON, and convert JSON arrays to CSV locally inside your browser."
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/' }, { label: 'JSON & CSV Tool' }]} />
+  <h1 class="text-4xl font-semibold tracking-tight">JSON formatter and CSV converter</h1>
+  <p class="mt-2 text-sm text-muted">100% client-side JSON linting, key sorting, minification, and CSV conversion.</p>
+
+  <div class="instrument mt-6 p-5">
+    <div class="flex flex-wrap gap-2">
+      <button id="j-format" type="button" class="btn">Format (2 spaces)</button>
+      <button id="j-sort" type="button" class="btn-quiet">Sort Keys</button>
+      <button id="j-minify" type="button" class="btn-quiet">Minify</button>
+      <button id="j-csv" type="button" class="btn-quiet">Convert to CSV</button>
+      <button id="j-copy" type="button" class="btn-quiet">Copy Output</button>
+      <button id="j-sample" type="button" class="btn-quiet">Sample JSON</button>
+    </div>
+
+    <div id="j-status" class="mt-3 rounded-lg border border-line bg-paper px-3 py-2 font-mono text-xs text-muted">
+      Ready. Paste JSON on the left.
+    </div>
+
+    <div class="mt-4 grid gap-4 lg:grid-cols-2">
+      <textarea id="j-in" rows="16" class="field font-mono text-xs" placeholder='[{"model":"gpt-5-nano","inputPer1M":0.05}]'></textarea>
+      <textarea id="j-out" rows="16" readonly class="field font-mono text-xs text-signal-ink" placeholder="Formatted JSON or CSV output appears here..."></textarea>
+    </div>
+  </div>
+
+  <AdSlot slotName="tool-json" keywords="json,csv,devtools" />
+  <Partners context="tool" campaign="tool-json-csv" />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const inEl = document.getElementById('j-in');
+    const outEl = document.getElementById('j-out');
+    const statusEl = document.getElementById('j-status');
+
+    const setStatus = (msg, ok = true) => {
+      statusEl.textContent = msg;
+      statusEl.className = `mt-3 rounded-lg border px-3 py-2 font-mono text-xs ${
+        ok ? 'border-line bg-paper text-muted' : 'border-signal bg-signal-wash text-signal-ink'
+      }`;
+    };
+
+    const parseInput = () => {
+      try {
+        return JSON.parse(inEl.value);
+      } catch (e) {
+        setStatus(`Invalid JSON: ${e.message}`, false);
+        return null;
+      }
+    };
+
+    const sortObj = (v) => {
+      if (Array.isArray(v)) return v.map(sortObj);
+      if (v && typeof v === 'object') {
+        return Object.keys(v)
+          .sort()
+          .reduce((acc, k) => {
+            acc[k] = sortObj(v[k]);
+            return acc;
+          }, {});
+      }
+      return v;
+    };
+
+    document.getElementById('j-format').addEventListener('click', () => {
+      const data = parseInput();
+      if (data === null) return;
+      outEl.value = JSON.stringify(data, null, 2);
+      setStatus(`Valid JSON (${outEl.value.length.toLocaleString()} chars)`);
+    });
+
+    document.getElementById('j-sort').addEventListener('click', () => {
+      const data = parseInput();
+      if (data === null) return;
+      outEl.value = JSON.stringify(sortObj(data), null, 2);
+      setStatus('Sorted keys alphabetically.');
+    });
+
+    document.getElementById('j-minify').addEventListener('click', () => {
+      const data = parseInput();
+      if (data === null) return;
+      outEl.value = JSON.stringify(data);
+      setStatus(`Minified to ${outEl.value.length.toLocaleString()} bytes.`);
+    });
+
+    document.getElementById('j-csv').addEventListener('click', () => {
+      const data = parseInput();
+      if (data === null) return;
+      const rows = Array.isArray(data) ? data : [data];
+      if (!rows.length || typeof rows[0] !== 'object') {
+        setStatus('CSV export requires an array of JSON objects.', false);
+        return;
+      }
+      const headers = Array.from(new Set(rows.flatMap((r) => Object.keys(r || {}))));
+      const esc = (val) => {
+        const s = val === null || val === undefined ? '' : typeof val === 'object' ? JSON.stringify(val) : String(val);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [headers.join(','), ...rows.map((r) => headers.map((h) => esc(r?.[h])).join(','))];
+      outEl.value = lines.join('\n');
+      setStatus(`Converted ${rows.length} rows × ${headers.length} columns to CSV.`);
+    });
+
+    document.getElementById('j-copy').addEventListener('click', async () => {
+      if (!outEl.value) return;
+      await navigator.clipboard.writeText(outEl.value);
+      setStatus('Output copied to clipboard.');
+    });
+
+    document.getElementById('j-sample').addEventListener('click', () => {
+      inEl.value = JSON.stringify(
+        [
+          { model: 'gpt-5-nano', provider: 'openai', inputPer1M: 0.05, outputPer1M: 0.4 },
+          { model: 'deepseek-chat', provider: 'deepseek', inputPer1M: 0.28, outputPer1M: 0.42 },
+        ],
+        null,
+        2,
+      );
+      document.getElementById('j-format').click();
+    });
+  })();
+</script>

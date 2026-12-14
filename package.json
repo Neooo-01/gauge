@@ -1,0 +1,38 @@
+{
+  "name": "gauge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gauge: live AI API prices, cost calculators, price-change log and error fixes. Static site rebuilt daily.",
+  "scripts": {
+    "sync": "python scripts/sync_datasets.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "audit": "python scripts/audit_seo.py",
+    "preview": "astro preview",
+    "today": "node ops/server.mjs --open",
+    "indexnow": "node scripts/submit_indexnow.mjs --diff",
+    "indexnow:dry": "node scripts/submit_indexnow.mjs --dry-run --diff",
+    "test": "npm run test:py && npm run test:js",
+    "test:py": "python -m unittest discover -s tests -p \"test_*.py\"",
+    "test:js": "node --test \"tests/*.test.mjs\"",
+    "test:site": "node --test \"tests/site/*.test.mjs\"",
+    "verify": "npm test && npm run check && npm run build && npm run audit && npm run test:site"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

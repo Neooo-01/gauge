@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ErrorPage from '@/components/ErrorPage.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { siteUrl } from '@/config/site';
+import { httpErrors, type HttpErrorEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return httpErrors.map((err) => ({ params: { code: err.slug }, props: { err } }));
+}
+
+interface Props {
+  err: HttpErrorEntry;
+}
+
+const { err } = Astro.props;
+const siblings = httpErrors.filter((x) => x.category === err.category && x.code !== err.code);
+const title = `HTTP ${err.code} ${err.phrase}: what it means and how to fix it`;
+const description = `HTTP ${err.code} ${err.phrase}. ${err.commonCause} ${err.retryable ? 'Safe to retry with backoff.' : 'Do not retry unchanged.'} Fix and code examples.`;
+const retry = err.retryable
+  ? `const wait = Number(res.headers.get('retry-after') ?? 2);\n  await new Promise((r) => setTimeout(r, wait * 1000));\n  // then retry, doubling the wait each time`
+  : `const body = await res.text();\n  throw new Error(\`HTTP ${err.code}: \${body}\`); // fix the request, retrying won't help`;
+const snippets = [
+  { label: 'See the full response', code: `curl -i https://api.example.com/v1/resource` },
+  { label: 'Handle it in JavaScript', code: `const res = await fetch(url, options);\nif (res.status === ${err.code}) {\n  ${retry}\n}` },
+  {
+    label: 'Handle it in Python',
+    code: `import time, requests\n\nres = requests.get(url, timeout=30)\nif res.status_code == ${err.code}:\n    ${err.retryable ? `time.sleep(int(res.headers.get("Retry-After", 2)))  # then retry with backoff` : `raise RuntimeError(f"HTTP ${err.code}: {res.text}")`}`,
+  },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  url: siteUrl(`/errors/http/${err.slug}/`),
+};
+---
+
+<BaseLayout title={title} description={description} schemas={[schema]}>
+  <Breadcrumbs items={[{ label: 'Errors', href: '/errors/' }, { label: `HTTP ${err.code}` }]} />
+  <ErrorPage
+    kicker={`HTTP status code, ${err.categoryLabel.toLowerCase()}`}
+    heading={`${err.code} ${err.phrase}`}
+    summary={err.description}
+    cause={err.commonCause}
+    fix={err.recommendedFix}
+    snippets={snippets}
+    facts={[
+      ['Safe to retry', err.retryable ? 'Yes, with backoff' : 'No'],
+      ['Constant', err.constant],
+      ['Class', err.category],
+      ['Deprecated', err.isDeprecated ? 'Yes' : 'No'],
+    ]}
+  >
+    <p slot="after-fix" class="mt-4 text-sm text-muted">
+      {err.specHref && <>Defined in <a class="link" href={err.specHref} target="_blank" rel="noopener nofollow">{err.specTitle || 'the HTTP specification'}</a>.</>}
+    </p>
+  </ErrorPage>
+
+  <AdSlot slotName="http" keywords="http,api,debugging" />
+
+  {siblings.length > 0 && (
+    <section class="reveal mt-12">
+      <h2 class="text-xl font-semibold">Other {err.category} codes</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {siblings.map((s) => <a href={`/errors/http/${s.slug}/`} class="btn-quiet">{s.code} {s.phrase}</a>)}
+      </div>
+    </section>
+  )}
+  <Partners context="http" campaign={`http-${err.code}`} heading="Hosting that handles this for you" />
+</BaseLayout>

@@ -1,0 +1,137 @@
+[
+  {
+    "code": 0,
+    "slug": "0",
+    "name": "EXIT_SUCCESS",
+    "signal": null,
+    "summary": "Command completed cleanly without errors.",
+    "cause": "Process exited normally via return 0 / sys.exit(0).",
+    "fix": "No action needed."
+  },
+  {
+    "code": 1,
+    "slug": "1",
+    "name": "Catchall General Error",
+    "signal": null,
+    "summary": "Generic failure returned by CLI tools, scripts, or Node/Python exceptions.",
+    "cause": "Uncaught exception, failed assertion, syntax error, or permission denied.",
+    "fix": "Inspect stderr logs and run the command with verbose/debug flags."
+  },
+  {
+    "code": 2,
+    "slug": "2",
+    "name": "Misuse of Shell Builtin / Invalid Arguments",
+    "signal": null,
+    "summary": "Invalid CLI flag, missing operand, or bash syntax error.",
+    "cause": "Unsupported CLI option passed to bash/getopt/argparse.",
+    "fix": "Check `--help` output and verify quoting of arguments and paths."
+  },
+  {
+    "code": 126,
+    "slug": "126",
+    "name": "Command Cannot Execute",
+    "signal": null,
+    "summary": "Found the binary/script, but it is not executable.",
+    "cause": "Missing `+x` permission or wrong binary architecture (e.g. ARM vs x86_64).",
+    "fix": "Run `chmod +x <script>` or verify container architecture (`uname -m`)."
+  },
+  {
+    "code": 127,
+    "slug": "127",
+    "name": "Command Not Found",
+    "signal": null,
+    "summary": "Executable could not be located in `$PATH`.",
+    "cause": "Tool is not installed, `$PATH` is misconfigured, or CRLF line endings in shebang.",
+    "fix": "Install package, verify `which <cmd>`, and convert CRLF to LF (`dos2unix`)."
+  },
+  {
+    "code": 128,
+    "slug": "128",
+    "name": "Invalid Exit Argument",
+    "signal": null,
+    "summary": "Exit called with a non-integer or out-of-range status.",
+    "cause": "Script invoked `exit -1` or `exit 3.14` instead of an integer 0-255.",
+    "fix": "Pass an integer 0-255 to `exit`."
+  },
+  {
+    "code": 129,
+    "slug": "129",
+    "name": "SIGHUP (128 + 1)",
+    "signal": "SIGHUP (1)",
+    "summary": "Terminal hangup or configuration reload signal terminated process.",
+    "cause": "SSH session disconnected or parent terminal closed without `nohup`/tmux.",
+    "fix": "Run long-lived processes under systemd, Docker, tmux, or `nohup`."
+  },
+  {
+    "code": 130,
+    "slug": "130",
+    "name": "SIGINT (128 + 2)",
+    "signal": "SIGINT (2)",
+    "summary": "Process interrupted by user (Ctrl+C) or CI cancellation.",
+    "cause": "Interactive Ctrl+C or orchestrator sent SIGINT.",
+    "fix": "Expected during manual cancel; add SIGINT trap for graceful cleanup."
+  },
+  {
+    "code": 132,
+    "slug": "132",
+    "name": "SIGILL (128 + 4)",
+    "signal": "SIGILL (4)",
+    "summary": "Illegal CPU instruction encountered.",
+    "cause": "Binary compiled with AVX/AVX2/NEON instructions unsupported by host CPU.",
+    "fix": "Rebuild for target CPU architecture or disable incompatible compiler flags."
+  },
+  {
+    "code": 134,
+    "slug": "134",
+    "name": "SIGABRT (128 + 6)",
+    "signal": "SIGABRT (6)",
+    "summary": "Process aborted itself due to fatal assertion or heap corruption.",
+    "cause": "Node.js out-of-heap (`CALL_AND_RETRY_LAST`), C/C++ `abort()`, or Go panic.",
+    "fix": "Increase Node `--max-old-space-size` or inspect core dump / fatal assertion log."
+  },
+  {
+    "code": 137,
+    "slug": "137",
+    "name": "SIGKILL / OOMKilled (128 + 9)",
+    "signal": "SIGKILL (9)",
+    "summary": "Process forcefully killed by kernel OOM killer or `kill -9`.",
+    "cause": "Container exceeded memory cgroup limit (`OOMKilled` in Kubernetes/Docker) or CI timeout.",
+    "fix": "Increase container memory limit, stream large files instead of buffering, or fix memory leaks."
+  },
+  {
+    "code": 139,
+    "slug": "139",
+    "name": "SIGSEGV Segmentation Fault (128 + 11)",
+    "signal": "SIGSEGV (11)",
+    "summary": "Invalid memory access (null pointer dereference or stack overflow).",
+    "cause": "Bug in native C/C++/Rust extension, corrupted shared library, or infinite recursion.",
+    "fix": "Reproduce with sanitizers/gdb, update native dependencies, or check ulimit stack size."
+  },
+  {
+    "code": 141,
+    "slug": "141",
+    "name": "SIGPIPE Broken Pipe (128 + 13)",
+    "signal": "SIGPIPE (13)",
+    "summary": "Process wrote to a pipe whose reader already closed.",
+    "cause": "Piping output to `head`/`grep -q` with `set -o pipefail` enabled.",
+    "fix": "Handle EPIPE cleanly or avoid `pipefail` when early pipe closure is expected."
+  },
+  {
+    "code": 143,
+    "slug": "143",
+    "name": "SIGTERM Graceful Termination (128 + 15)",
+    "signal": "SIGTERM (15)",
+    "summary": "Orchestrator requested process shutdown (Docker stop / K8s pod eviction).",
+    "cause": "Container stop, rolling deployment, or spot instance preemption.",
+    "fix": "Trap SIGTERM to drain in-flight HTTP requests and close DB pools within grace period."
+  },
+  {
+    "code": 255,
+    "slug": "255",
+    "name": "Exit Status Out of Range / SSH Failure",
+    "signal": null,
+    "summary": "SSH connection failed or script exited with -1 wrapped to 255.",
+    "cause": "SSH authentication/network failure or `exit(-1)` wrapped modulo 256.",
+    "fix": "Check SSH keys/host reachability (`ssh -vvv`) or fix negative exit codes."
+  }
+]
