@@ -7,10 +7,10 @@ How Gauge gets from launch to $100–200 a month, what it costs to run, and what
 A static site, rebuilt every morning, that answers one question for developers: what will this AI API cost me?
 
 - 366 models from 12 providers, each with a calculator, price sheet, price history and cheaper alternatives
-- 171 head-to-head comparisons
+- 528 head-to-head comparisons
 - A dated log of every price change, launch and retirement, plus an RSS feed
-- 336 error pages (HTTP, Postgres, exit codes) and 6 tools, which pull in long-tail search traffic
-- 898 pages in all. It costs $0 to run.
+- 720 error pages (384 Node.js, 263 Postgres, 58 HTTP, 15 exit codes) and 6 tools, which pull in long-tail search traffic
+- 1,639 pages in all. It costs $0 to run.
 
 The price-change log is the part nobody else does well. It gives people a reason to come back, it gives the social accounts something new to post each day, and it is what other sites will link to.
 
@@ -58,7 +58,7 @@ On a new domain, expect that to take **6–12 months**. Google is slow to trust 
 4. **Badges (ongoing).** Every model page offers a README badge showing its live price. Each badge someone embeds is a backlink. Mention them when you reply to people.
 5. **Custom domain (month 2–4, about $10 a year).** Once Search Console shows impressions, buy a short domain and set `SITE_URL`. That helps AdSense approval and trust. Keep `gauge.pages.dev` live and add a redirect.
 6. **Turn on revenue in order:** EthicalAds first, partners as soon as you are approved, AdSense once you have the domain. Don't stack several ad networks on one page.
-7. **Add a dataset when the numbers say so.** The archived `docs/archive/VERTICAL_EXPANSION_SPEC.md` has ideas (cloud GPU prices, Docker and Kubernetes errors). Add one only after Search Console shows the error pages or model pages are getting clicks, so you add more of what already works.
+7. **Add a dataset when the numbers say so.** Good candidates: cloud GPU prices, Docker and Kubernetes errors, Python exceptions. Add one only after Search Console shows which page type gets clicks, so you add more of what already works.
 
 ## Signals to watch (Mondays, 2 minutes)
 

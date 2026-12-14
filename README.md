@@ -1,6 +1,6 @@
 # Gauge
 
-**What will your AI bill be?** Live prices, cost calculators and a daily price-change log for 366 AI models, plus fixes for common HTTP, Postgres and exit-code errors.
+**What will your AI bill be?** Live prices, cost calculators and a daily price-change log for 366 AI models, plus fixes for 720 Node.js, Postgres, HTTP and exit-code errors.
 
 A static Astro site, rebuilt every morning by GitHub Actions from open data, deployed to Cloudflare Pages. It costs nothing to run. See [SCALING.md](SCALING.md) for the revenue plan.
 
@@ -12,7 +12,7 @@ npm run today
 
 This pulls the morning's prices and opens a private page on your computer. Click **Send all** to post to Bluesky, Mastodon and Telegram at once. X and LinkedIn are one click each: the post opens ready to publish. You can edit any post before it goes out. A short checklist tells you if anything else needs you, such as a stale price update on a Monday Search Console check.
 
-Everything else (prices, history, build, deploy, search-engine pings) runs by itself at 07:00 IST.
+Everything else (prices, history, build, deploy, search-engine pings) runs by itself at 07:00 IST. On days when no price changed, the job only records that it checked and skips the build, which takes about 30 seconds.
 
 ## One-time setup
 
@@ -79,7 +79,8 @@ npm run verify     # all tests, type check, build, SEO audit, built-site tests
 
 | Folder | What's in it |
 |---|---|
-| `scripts/sync_datasets.py` | Downloads LiteLLM prices, HTTP codes and Postgres errors, cleans them, records price history |
+| `scripts/sync_datasets.py` | Downloads LiteLLM prices, HTTP codes, Postgres and Node.js errors, cleans them, records price history, and tells the daily job whether anything changed |
+| `scripts/node_errors.py` | Parses the Node.js error docs and adds our fixes |
 | `scripts/backfill_history.py` | Rebuilds price history from LiteLLM's git history (one-off) |
 | `scripts/submit_indexnow.mjs` | Tells Bing and others about new and changed pages |
 | `scripts/audit_seo.py` | Fails the build on missing or duplicate titles, descriptions, h1s or canonicals |
@@ -87,10 +88,10 @@ npm run verify     # all tests, type check, build, SEO audit, built-site tests
 | `src/data/generated/` | Today's data (committed by the daily job) |
 | `src/data/history/` | Price history and the change log (committed by the daily job) |
 | `ops/` | The daily console: post writer, senders, local server and page |
-| `tests/` | 27 Python tests, 24 Node tests, 11 built-site tests |
+| `tests/` | 35 Python tests, 24 Node tests, 11 built-site tests |
 
 Brand: Ink `#111418`, Bone `#F4F2EC`, Signal `#FF5B1F`. Instrument Sans and JetBrains Mono, self-hosted.
 
 ## Data and licences
 
-Model prices from [BerriAI/litellm](https://github.com/BerriAI/litellm) (MIT). HTTP status codes from [prettymuchbryce/http-status-codes](https://github.com/prettymuchbryce/http-status-codes) (MIT). Postgres error codes from the PostgreSQL source (PostgreSQL licence). Prices are list prices; always confirm on the provider's own page before committing to a budget.
+Model prices from [BerriAI/litellm](https://github.com/BerriAI/litellm) (MIT). HTTP status codes from [prettymuchbryce/http-status-codes](https://github.com/prettymuchbryce/http-status-codes) (MIT). Postgres error codes from the PostgreSQL source (PostgreSQL licence). Node.js error descriptions from the [Node.js docs](https://github.com/nodejs/node) (MIT). Prices are list prices; always confirm on the provider's own page before committing to a budget.

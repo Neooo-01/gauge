@@ -16,7 +16,13 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import hashlib
+import os
+import sys
 import urllib.request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from node_errors import parse_node_errors  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_RAW_DIR = ROOT / "data" / "raw"
@@ -27,6 +33,7 @@ SOURCES = {
     "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
     "http_codes": "https://raw.githubusercontent.com/prettymuchbryce/http-status-codes/master/codes.json",
     "pg_errcodes": "https://raw.githubusercontent.com/postgres/postgres/master/src/backend/utils/errcodes.txt",
+    "node_errors": "https://raw.githubusercontent.com/nodejs/node/main/doc/api/errors.md",
 }
 
 PRIORITY_PROVIDERS = [
@@ -78,6 +85,8 @@ NON_TEXT_MODELS = re.compile(r"(flux|stable-diffusion|sdxl|playground-v|controln
 RESELLER_PROVIDERS = {"perplexity", "together_ai", "fireworks_ai", "deepinfra", "groq"}
 
 MAX_MODELS = 520
+COMPARE_MODELS = 34  # 34 models -> 561 head-to-head pages
+COMPARE_PER_PROVIDER = 5
 # Open-weight hosts list hundreds of niche checkpoints; keep the most useful slice of each
 RESELLER_CAP = 60
 HISTORY_EVENT_LIMIT = 400
@@ -454,25 +463,31 @@ def normalize_models(raw_json: dict, today_iso: str) -> tuple[list[dict], list[d
         and m["inputPer1M"] > 0
         and m["outputPer1M"] > 0
     ]
-    # Pick top 18 distinct flagship/popular models across providers (max 3 per provider)
+    # Featured models for head-to-heads: newest version of each family first, up to
+    # COMPARE_PER_PROVIDER per provider, skipping audio/preview/dated snapshots
+    niche = re.compile(r"audio|realtime|transcri|tts|search|preview|latest|\bexp\b|\(\d{4}-|guard|image|embed|codex|instruct-\d|\blaw\b|health|financ|legal|medic", re.I)
+
+    def version(m: dict) -> float:
+        # "4.5" in "Claude Opus 4.5", not "14" in "14B" (a size, not a version)
+        hit = re.search(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)(?![\d.])(?!\s*[bB]\b)", m["name"])
+        return float(hit.group(1)) if hit else 0.0
+
+    top_chat = [m for m in top_chat if not niche.search(m["name"]) and not niche.search(m["slug"])]
+    top_chat.sort(key=lambda m: (provider_rank.get(m["provider"], 99), -version(m), len(m["name"])))
     featured_for_compare: list[dict] = []
     per_prov_count: dict[str, int] = defaultdict(int)
-    # Prefer shorter canonical names without noisy suffixes
-    top_chat.sort(key=lambda m: (provider_rank.get(m["provider"], 99), len(m["name"]), -m["maxInputTokens"]))
     for m in top_chat:
-        if per_prov_count[m["provider"]] >= 3:
+        if per_prov_count[m["provider"]] >= COMPARE_PER_PROVIDER:
             continue
         featured_for_compare.append(m)
         per_prov_count[m["provider"]] += 1
-        if len(featured_for_compare) >= 20:
+        if len(featured_for_compare) >= COMPARE_MODELS:
             break
 
     comparisons = []
     seen_pairs: set[tuple[str, str]] = set()
     for i, a in enumerate(featured_for_compare):
         for b in featured_for_compare[i + 1 :]:
-            if a["provider"] == b["provider"]:
-                continue
             pair_sorted = tuple(sorted([a["slug"], b["slug"]]))
             if pair_sorted in seen_pairs:
                 continue
@@ -723,6 +738,29 @@ def read_json(path: Path, default=None):
 TOOL_SLUGS = ["token-calculator", "json-yaml-csv", "cron-builder", "jwt-decoder", "regex-tester", "http-curl-builder"]
 
 
+TIMESTAMP_KEYS = {"syncedAt", "updatedAt"}
+
+
+def _strip_timestamps(value: object) -> object:
+    if isinstance(value, dict):
+        return {k: _strip_timestamps(v) for k, v in value.items() if k not in TIMESTAMP_KEYS}
+    if isinstance(value, list):
+        return [_strip_timestamps(v) for v in value]
+    return value
+
+
+def content_fingerprint() -> str:
+    """Hash of every generated and history file, ignoring sync timestamps."""
+    digest = hashlib.sha256()
+    for folder in (GENERATED_DIR, HISTORY_DIR):
+        for path in sorted(folder.glob("*.json")):
+            if path.name == "stats.json":
+                continue
+            digest.update(path.name.encode())
+            digest.update(json.dumps(_strip_timestamps(read_json(path)), sort_keys=True).encode())
+    return digest.hexdigest()
+
+
 def write_json(path: Path, payload: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -738,10 +776,13 @@ def main() -> None:
     litellm_raw = json.loads(fetch_text(SOURCES["litellm"], DATA_RAW_DIR / "litellm_prices.json", args.offline))
     http_raw = json.loads(fetch_text(SOURCES["http_codes"], DATA_RAW_DIR / "http_codes.json", args.offline))
     pg_raw = fetch_text(SOURCES["pg_errcodes"], DATA_RAW_DIR / "pg_errcodes.txt", args.offline)
+    node_raw = fetch_text(SOURCES["node_errors"], DATA_RAW_DIR / "node_errors.md", args.offline)
+    before = content_fingerprint()
 
     models, providers, comparisons = normalize_models(litellm_raw, today_iso)
     http_errors = normalize_http_codes(http_raw)
     pg_errors = parse_postgres_errcodes(pg_raw)
+    node_errors = parse_node_errors(node_raw)
 
     write_json(GENERATED_DIR / "models.json", models)
     write_json(GENERATED_DIR / "providers.json", providers)
@@ -749,6 +790,7 @@ def main() -> None:
     write_json(GENERATED_DIR / "http_errors.json", http_errors)
     write_json(GENERATED_DIR / "pg_errors.json", pg_errors)
     write_json(GENERATED_DIR / "exit_codes.json", EXIT_CODES)
+    write_json(GENERATED_DIR / "node_errors.json", node_errors)
 
     prev_history = read_json(HISTORY_DIR / "prices.json")
     history, events = update_price_history(prev_history, models, today_iso)
@@ -766,17 +808,27 @@ def main() -> None:
             "httpErrors": len(http_errors),
             "pgErrors": len(pg_errors),
             "exitCodes": len(EXIT_CODES),
+            "nodeErrors": len(node_errors),
             "tools": len(TOOL_SLUGS),
             "priceEventsToday": len(events),
-            "totalProgrammaticPages": len(models) + len(providers) + len(comparisons) + len(http_errors) + len(pg_errors) + len(EXIT_CODES) + len(TOOL_SLUGS),
+            "totalProgrammaticPages": len(models) + len(providers) + len(comparisons) + len(http_errors) + len(pg_errors) + len(EXIT_CODES) + len(node_errors) + len(TOOL_SLUGS),
         },
         "sources": [
             {"name": "BerriAI/litellm", "license": "MIT", "url": "https://github.com/BerriAI/litellm"},
             {"name": "prettymuchbryce/http-status-codes", "license": "MIT", "url": "https://github.com/prettymuchbryce/http-status-codes"},
             {"name": "postgres/postgres errcodes.txt", "license": "PostgreSQL License", "url": "https://github.com/postgres/postgres"},
+            {"name": "nodejs/node doc/api/errors.md", "license": "MIT", "url": "https://github.com/nodejs/node"},
         ],
     }
     write_json(GENERATED_DIR / "stats.json", stats)
+
+    # Tell the daily job whether anything a reader would see changed, so quiet days
+    # can skip the build and deploy (timestamps alone don't count)
+    changed = content_fingerprint() != before
+    stats["counts"]["contentChanged"] = changed
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"changed={'true' if changed else 'false'}\n")
     print(json.dumps(stats["counts"], indent=2))
 
 

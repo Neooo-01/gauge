@@ -4,6 +4,7 @@ import comparisonsData from '@/data/generated/comparisons.json';
 import httpErrorsData from '@/data/generated/http_errors.json';
 import pgErrorsData from '@/data/generated/pg_errors.json';
 import exitCodesData from '@/data/generated/exit_codes.json';
+import nodeErrorsData from '@/data/generated/node_errors.json';
 import statsData from '@/data/generated/stats.json';
 
 export interface CheaperAlt {
@@ -95,12 +96,27 @@ export interface ExitCodeEntry {
   fix: string;
 }
 
+export interface NodeErrorEntry {
+  code: string;
+  slug: string;
+  group: 'node' | 'system' | 'tls';
+  area: string;
+  summary: string;
+  details: string[];
+  cause: string;
+  fix: string;
+  family: string;
+  curated: boolean;
+  deprecated: boolean;
+}
+
 export const models = modelsData as ModelEntry[];
 export const providers = providersData as ProviderEntry[];
 export const comparisons = comparisonsData as ComparisonEntry[];
 export const httpErrors = httpErrorsData as HttpErrorEntry[];
 export const pgErrors = pgErrorsData as PgErrorEntry[];
 export const exitCodes = exitCodesData as ExitCodeEntry[];
+export const nodeErrors = nodeErrorsData as NodeErrorEntry[];
 export const stats = statsData;
 
 export const modelBySlug = new Map<string, ModelEntry>(models.map((m) => [m.slug, m]));

@@ -1,15 +1,16 @@
 {
-  "syncedAt": "2026-12-14T18:28:50.027690+00:00",
+  "syncedAt": "2026-12-14T19:09:19.558649+00:00",
   "counts": {
     "models": 366,
     "providers": 12,
-    "comparisons": 171,
+    "comparisons": 528,
     "httpErrors": 58,
     "pgErrors": 263,
     "exitCodes": 15,
+    "nodeErrors": 384,
     "tools": 6,
-    "priceEventsToday": 8,
-    "totalProgrammaticPages": 891
+    "priceEventsToday": 0,
+    "totalProgrammaticPages": 1632
   },
   "sources": [
     {
@@ -26,6 +27,11 @@
       "name": "postgres/postgres errcodes.txt",
       "license": "PostgreSQL License",
       "url": "https://github.com/postgres/postgres"
+    },
+    {
+      "name": "nodejs/node doc/api/errors.md",
+      "license": "MIT",
+      "url": "https://github.com/nodejs/node"
     }
   ]
 }

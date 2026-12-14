@@ -13,7 +13,7 @@ export const GET: APIRoute = () => {
     `- [All model prices](${siteUrl('/models/')}): ${models.length} models, price per 1M input and output tokens`,
     `- [Price change log](${siteUrl('/changes/')}): daily record of price cuts, increases, launches and retirements`,
     `- [Model comparisons](${siteUrl('/compare/')}): ${stats.counts.comparisons} side-by-side cost breakdowns`,
-    `- [Error lookup](${siteUrl('/errors/')}): HTTP status codes, PostgreSQL SQLSTATE codes, exit codes`,
+    `- [Error lookup](${siteUrl('/errors/')}): HTTP status codes, Node.js error codes, PostgreSQL SQLSTATE codes, exit codes`,
     `- [Tools](${siteUrl('/tools/')}): token counter, JSON, cron, JWT, regex, cURL`,
     '',
     '## Providers',

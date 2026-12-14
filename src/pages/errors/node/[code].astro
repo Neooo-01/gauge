@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ErrorPage from '@/components/ErrorPage.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Partners from '@/components/Partners.astro';
+import { siteUrl } from '@/config/site';
+import { nodeErrors, type NodeErrorEntry } from '@/lib/datasets';
+
+export function getStaticPaths() {
+  return nodeErrors.map((err) => ({ params: { code: err.slug }, props: { err } }));
+}
+
+interface Props {
+  err: NodeErrorEntry;
+}
+
+const { err } = Astro.props;
+const { code } = err;
+const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n))}…`);
+
+const title =
+  err.group === 'system'
+    ? `${code} in Node.js (${err.area}): causes and fixes`
+    : err.group === 'tls'
+      ? `${code}: Node.js TLS certificate error explained and fixed`
+      : `${code} in Node.js: what it means and how to fix it`;
+const description = `${clip(err.summary, 150)} How to fix ${code}.`;
+const kicker =
+  err.group === 'system' ? `Node.js system error, ${err.area}` : err.group === 'tls' ? 'Node.js TLS certificate error' : `Node.js error, ${err.area}`;
+
+const isModule = /^ERR_(REQUIRE|MODULE|IMPORT|PACKAGE|UNKNOWN_FILE_EXTENSION|UNSUPPORTED_DIR|UNSUPPORTED_ESM)/.test(code);
+const shell: Record<string, { label: string; code: string }> = {
+  EADDRINUSE: { label: 'Find what is using the port', code: '# macOS and Linux\nlsof -i :3000\n\n# Windows\nnetstat -ano | findstr :3000' },
+  ECONNREFUSED: { label: 'Check something is listening', code: 'curl -v http://127.0.0.1:3000/\n\n# Docker: from inside the container, use the service name\ncurl -v http://api:3000/' },
+  ENOTFOUND: { label: 'Check the name resolves', code: 'nslookup api.example.com' },
+  ENOENT: { label: 'See where Node.js is looking', code: "node -e \"console.log(process.cwd())\"" },
+  EMFILE: { label: 'Check the open-file limit', code: 'ulimit -n\nulimit -n 4096   # raise it for this shell' },
+  ETIMEDOUT: { label: 'Check the host is reachable', code: 'curl -v --max-time 10 https://api.example.com/' },
+};
+
+const snippets =
+  err.group === 'tls'
+    ? [
+        { label: 'See the certificate the server sends', code: 'openssl s_client -connect example.com:443 -servername example.com -showcerts' },
+        {
+          label: 'Trust an extra CA (corporate proxy, internal CA)',
+          code: '# Add your organisation\'s CA without turning checks off\nNODE_EXTRA_CA_CERTS=/path/to/company-ca.pem node app.js',
+        },
+        {
+          label: 'Catch it',
+          code: `try {\n  await fetch('https://example.com/');\n} catch (err) {\n  if (err.cause?.code === '${code}') {\n    console.error('TLS problem:', err.cause.message);\n  }\n  throw err;\n}`,
+        },
+      ]
+    : err.group === 'system'
+      ? [
+          ...(shell[code] ? [shell[code]] : []),
+          {
+            label: 'Catch it',
+            code: `server.on('error', (err) => {\n  if (err.code === '${code}') {\n    // err.syscall, err.address, err.port and err.path say what failed\n    console.error(err.syscall, err.address ?? err.path, err.port ?? '');\n  }\n});`,
+          },
+        ]
+      : [
+          {
+            label: 'Catch it',
+            code: `try {\n  await doTheThing();\n} catch (err) {\n  if (err.code === '${code}') {\n    // handle it, or rethrow with more context\n  }\n  throw err;\n}`,
+          },
+          isModule
+            ? { label: 'Check how the package is built', code: 'npm ls <package>\nnode -p "require(\'./node_modules/<package>/package.json\').type ?? \'commonjs\'"' }
+            : { label: 'See the full stack', code: 'node --stack-trace-limit=50 --trace-uncaught app.js\nnode -v' },
+        ];
+
+const related = nodeErrors
+  .filter((x) => x.code !== code && (err.group === 'node' ? x.group === 'node' && err.family && x.family === err.family : x.group === err.group))
+  .slice(0, 18);
+const others = related.length ? related : nodeErrors.filter((x) => x.group === err.group && x.code !== code && x.curated).slice(0, 12);
+
+const facts: [string, string][] = [
+  ['Code', code],
+  ['Area', err.area],
+  ['Where you see it', err.group === 'tls' ? 'err.code, or err.cause.code with fetch' : 'err.code'],
+];
+if (err.deprecated) facts.push(['Status', 'Deprecated in current Node.js']);
+
+const schema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, url: siteUrl(`/errors/node/${err.slug}/`) };
+---
+
+<BaseLayout title={title} description={description} schemas={[schema]}>
+  <Breadcrumbs items={[{ label: 'Errors', href: '/errors/' }, { label: 'Node.js', href: '/errors/#node' }, { label: code }]} />
+  <ErrorPage kicker={kicker} heading={code} summary={err.summary} cause={err.cause} fix={err.fix} snippets={snippets} facts={facts}>
+    {err.details.length > 0 && (
+      <section slot="after-fix" class="mt-8 max-w-3xl">
+        <h2 class="font-semibold">More from the Node.js docs</h2>
+        {err.details.map((d) => <p class="mt-2 leading-relaxed text-muted">{d}</p>)}
+      </section>
+    )}
+  </ErrorPage>
+
+  <AdSlot slotName="node" keywords="nodejs,javascript,backend" />
+
+  {others.length > 0 && (
+    <section class="reveal mt-12">
+      <h2 class="text-xl font-semibold">Related errors</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {others.map((o) => <a href={`/errors/node/${o.slug}/`} class="btn-quiet font-mono text-xs">{o.code}</a>)}
+      </div>
+    </section>
+  )}
+  <p class="mt-10 text-xs text-faint">Descriptions are from the <a class="link" href="https://nodejs.org/api/errors.html" rel="noopener">Node.js documentation</a> (MIT). Causes and fixes are Gauge's own.</p>
+  <Partners context="node" campaign={`node-${err.slug}`} heading="Run it somewhere with headroom" />
+</BaseLayout>

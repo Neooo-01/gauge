@@ -9,7 +9,7 @@
 
 export type AdProvider = 'ethicalads' | 'adsense' | 'carbon' | 'none';
 export type OfferCategory = 'gpu' | 'llm-api' | 'hosting' | 'database';
-export type PageContext = 'model' | 'compare' | 'http' | 'postgres' | 'exit' | 'tool' | 'changes';
+export type PageContext = 'model' | 'compare' | 'http' | 'postgres' | 'exit' | 'node' | 'tool' | 'changes';
 
 export interface AffiliateOffer {
   id: string;
@@ -100,6 +100,7 @@ const CONTEXT_PRIORITY: Record<PageContext, OfferCategory[]> = {
   http: ['hosting'],
   postgres: ['database', 'hosting'],
   exit: ['hosting', 'gpu'],
+  node: ['hosting', 'llm-api'],
 };
 
 /** The partner link for an offer, or null when the owner has not set one. */

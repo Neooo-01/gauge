@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import { httpErrors, pgErrors, exitCodes } from '@/lib/datasets';
+import { httpErrors, pgErrors, exitCodes, nodeErrors } from '@/lib/datasets';
 
-const total = httpErrors.length + pgErrors.length + exitCodes.length;
-const title = `Error code lookup: ${total} HTTP, PostgreSQL and exit codes explained`;
-const description = `What ${httpErrors.length} HTTP status codes, ${pgErrors.length} PostgreSQL SQLSTATE errors and ${exitCodes.length} Linux and Docker exit codes mean, why they happen, and how to fix them.`;
+const total = httpErrors.length + pgErrors.length + exitCodes.length + nodeErrors.length;
+const title = `Error code lookup: ${total} HTTP, Node.js, PostgreSQL and exit codes explained`;
+const description = `What ${httpErrors.length} HTTP status codes, ${nodeErrors.length} Node.js errors, ${pgErrors.length} PostgreSQL SQLSTATE errors and ${exitCodes.length} exit codes mean, why they happen, and how to fix them.`;
 const groups = [
   { id: 'http', name: 'HTTP status codes', items: httpErrors.map((h) => ({ href: `/errors/http/${h.slug}/`, code: String(h.code), name: h.phrase, q: `${h.code} ${h.phrase} ${h.constant}` })) },
   { id: 'exit', name: 'Exit codes', items: exitCodes.map((e) => ({ href: `/errors/exit/${e.slug}/`, code: String(e.code), name: e.name.replace(/\s*\(.*\)$/, ''), q: `exit ${e.code} ${e.name} ${e.signal ?? ''}` })) },
+  { id: 'node', name: 'Node.js errors', wide: true, items: nodeErrors.map((n) => ({ href: `/errors/node/${n.slug}/`, code: n.code, name: '', q: `${n.code} ${n.area} ${n.summary}` })) },
   { id: 'postgres', name: 'PostgreSQL SQLSTATE', items: pgErrors.map((p) => ({ href: `/errors/postgres/${p.slug}/`, code: p.code, name: p.title, q: `${p.code} ${p.title} ${p.conditionName} ${p.className}` })) },
 ];
 ---
@@ -20,18 +21,18 @@ const groups = [
 
   <div class="sticky top-[57px] z-30 -mx-5 mt-8 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur-md">
     <label class="sr-only" for="err-q">Filter errors</label>
-    <input id="err-q" type="search" placeholder="429, 23505, OOMKilled, unique violation" class="field max-w-lg" />
+    <input id="err-q" type="search" placeholder="429, ECONNREFUSED, 23505, ERR_REQUIRE_ESM" class="field max-w-lg" />
   </div>
 
   {groups.map((g) => (
-    <section class="mt-10" data-group>
+    <section class="mt-10 scroll-mt-32" id={g.id} data-group>
       <h2 class="text-xl font-semibold">{g.name} <span class="num text-base font-normal text-faint" data-group-count>{g.items.length}</span></h2>
       <ul class="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {g.items.map((it) => (
           <li class="border-b border-line" data-q={it.q.toLowerCase()}>
             <a href={it.href} class="flex items-baseline gap-3 py-2.5 transition-colors hover:text-signal-ink">
-              <code class="w-14 shrink-0 text-sm">{it.code}</code>
-              <span class="truncate">{it.name}</span>
+              <code class={g.wide ? 'truncate text-sm' : 'w-14 shrink-0 text-sm'}>{it.code}</code>
+              {it.name && <span class="truncate">{it.name}</span>}
             </a>
           </li>
         ))}

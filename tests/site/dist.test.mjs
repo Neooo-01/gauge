@@ -31,7 +31,8 @@ function resolves(href) {
 }
 
 test('dist exists with enough pages', { skip: !built && 'run npm run build first' }, () => {
-  assert.ok(html.length > 800, `${html.length} pages`);
+  assert.ok(html.length > 1500, `${html.length} pages`);
+  assert.ok(html.filter((f) => rel(f).startsWith('/errors/node/')).length > 300, 'node error pages');
 });
 
 test('every internal link and asset resolves', { skip: !built }, () => {
@@ -53,7 +54,7 @@ test('sitemap lists only pages that exist', { skip: !built }, () => {
   const maps = files.filter((f) => /sitemap-\d+\.xml$/.test(f));
   assert.ok(maps.length);
   const urls = maps.flatMap((m) => [...read(m).matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]));
-  assert.ok(urls.length > 800);
+  assert.ok(urls.length > 1500);
   const missing = urls.filter((u) => !resolves(u.slice(SITE.length) || '/'));
   assert.deepEqual(missing.slice(0, 10), []);
   assert.ok(!urls.some((u) => u.includes('/404')));

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { models, providers, comparisons, httpErrors, pgErrors, exitCodes } from '@/lib/datasets';
+import { models, providers, comparisons, httpErrors, pgErrors, exitCodes, nodeErrors } from '@/lib/datasets';
 
 export const GET: APIRoute = () => {
   const index = [
@@ -33,6 +33,12 @@ export const GET: APIRoute = () => {
       u: `/errors/http/${h.slug}/`,
       c: 'HTTP',
       k: h.constant,
+    })),
+    ...nodeErrors.map((n) => ({
+      t: `${n.code} (Node.js)`,
+      u: `/errors/node/${n.slug}/`,
+      c: 'Node.js',
+      k: n.area,
     })),
     ...exitCodes.map((e) => ({
       t: `Exit ${e.code} ${e.name}`,

@@ -195,6 +195,17 @@ Section: Class 23 - Integrity Constraint Violation
         self.assertFalse(out[0]["retryable"])
 
 
+class FingerprintTests(unittest.TestCase):
+    def test_timestamps_do_not_count_as_changes(self):
+        a = {"updatedAt": "2026-12-01", "events": [{"slug": "x", "syncedAt": "t1"}]}
+        b = {"updatedAt": "2026-12-02", "events": [{"slug": "x", "syncedAt": "t2"}]}
+        self.assertEqual(sd._strip_timestamps(a), sd._strip_timestamps(b))
+        self.assertNotEqual(sd._strip_timestamps(a), sd._strip_timestamps({"events": [{"slug": "y"}]}))
+
+    def test_fingerprint_is_stable(self):
+        self.assertEqual(sd.content_fingerprint(), sd.content_fingerprint())
+
+
 class GeneratedDataTests(unittest.TestCase):
     """The committed data the site is built from must be internally consistent."""
 
@@ -209,7 +220,9 @@ class GeneratedDataTests(unittest.TestCase):
 
     def test_sizes(self):
         self.assertGreater(len(self.models), 200)
-        self.assertGreater(len(self.comparisons), 50)
+        self.assertGreater(len(self.comparisons), 300)
+        nodes = json.loads((ROOT / "src" / "data" / "generated" / "node_errors.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(nodes), 300)
         self.assertGreater(len(self.pg), 200)
         self.assertGreater(len(self.http), 40)
 

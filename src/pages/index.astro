@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import GaugeDial from '@/components/GaugeDial.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { formatMoney, formatTokens, formatPct, SITE, siteUrl } from '@/config/site';
-import { models, httpErrors, pgErrors, exitCodes, stats, priceEvents, featuredModels, comparisons, eventHref } from '@/lib/datasets';
+import { models, httpErrors, pgErrors, exitCodes, nodeErrors, stats, priceEvents, featuredModels, comparisons, eventHref } from '@/lib/datasets';
 
 const featured = featuredModels(2);
 const defaultSlug = featured.find((m) => /sonnet/i.test(m.name))?.slug ?? featured.find((m) => m.provider === 'openai')?.slug ?? featured[0]?.slug;
@@ -12,10 +12,11 @@ const cheapest = models
   .sort((a, b) => a.blendedPer1M - b.blendedPer1M)
   .slice(0, 8);
 const recent = priceEvents.filter((e) => !e.review).slice(0, 5);
-const errorCount = httpErrors.length + pgErrors.length + exitCodes.length;
+const errorCount = httpErrors.length + pgErrors.length + exitCodes.length + nodeErrors.length;
 const commonErrors = [
   ...httpErrors.filter((h) => [401, 403, 429, 500, 502, 504].includes(h.code)).map((h) => ({ href: `/errors/http/${h.slug}/`, code: String(h.code), name: h.phrase })),
   ...pgErrors.filter((p) => ['23505', '42P01', '53300', '40P01'].includes(p.code)).map((p) => ({ href: `/errors/postgres/${p.slug}/`, code: p.code, name: p.title })),
+  ...nodeErrors.filter((n) => ['ECONNREFUSED', 'ERR_REQUIRE_ESM'].includes(n.code)).map((n) => ({ href: `/errors/node/${n.slug}/`, code: n.code, name: n.area })),
   ...exitCodes.filter((e) => [127, 137, 139].includes(e.code)).map((e) => ({ href: `/errors/exit/${e.slug}/`, code: `exit ${e.code}`, name: e.name.replace(/\s*\(.*\)$/, '') })),
 ];
 
@@ -111,7 +112,7 @@ const schema = {
       {commonErrors.map((e) => (
         <li class="border-b border-line">
           <a href={e.href} class="flex items-baseline gap-3 py-3 transition-colors hover:text-signal-ink">
-            <code class="w-20 shrink-0 text-sm">{e.code}</code>
+            <code class="min-w-20 shrink-0 text-sm">{e.code}</code>
             <span class="truncate">{e.name}</span>
           </a>
         </li>

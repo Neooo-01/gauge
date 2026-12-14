@@ -9,20 +9,19 @@
 
 ## What it is
 
-**Gauge** (gauge.pages.dev): live prices, cost calculators and a daily price-change log for 366 AI models, plus 336 error-fix pages and 6 developer tools. A static Astro site rebuilt every morning by GitHub Actions from open data (LiteLLM prices, HTTP codes, Postgres errcodes) and deployed to Cloudflare Pages. It earns from ads and partner links, both switched on with GitHub variables. README.md covers setup; SCALING.md covers the revenue plan and limits.
+**Gauge** (gauge.pages.dev): live prices, cost calculators and a daily price-change log for 366 AI models, 528 model comparisons, 720 error-fix pages (Node.js, Postgres, HTTP, exit codes) and 6 developer tools: 1,639 pages. A static Astro site rebuilt every morning by GitHub Actions from open data (LiteLLM prices, HTTP codes, Postgres errcodes, Node.js errors doc) and deployed to Cloudflare Pages. It earns from ads and partner links, both switched on with GitHub variables. README.md covers setup; SCALING.md covers the revenue plan and limits.
 
 ## Status (15 Dec 2026)
 
 - Rebuilt and renamed from StackMeter (that name and domain belong to someone else)
-- Tests: 27 Python, 24 Node, 11 built-site, all passing. `astro check` shows 0 errors, the build makes 898 pages, and the SEO audit is clean.
+- Tests: 35 Python, 24 Node, 11 built-site, all passing. `astro check` shows 0 errors, the build makes 1,639 pages in about 10 seconds, and the SEO audit is clean.
 - Price history was backfilled from LiteLLM's git history: 78 real events since 23 Oct 2026
 - Daily console: `npm run today`, one-click send to Bluesky, Mastodon and Telegram, with compose links for X and LinkedIn
-- Canonical repo is on the main GitHub account. The daily job runs on a mirror owned by the second account (anurag.mukherjee.6b@gmail.com).
+- Canonical repo is on the main GitHub account. The daily job runs on a mirror owned by a second GitHub account (signed in with the Neo01 Google account).
 
 ## Plans and research for this project
 
 - `SCALING.md`: the honest path to $100–200 a month, about 25–35k pageviews
-- `docs/archive/`: the pre-rebuild plans. Ideas only; their revenue figures are not reliable.
 
 ## Environment variables the code reads (names only)
 
