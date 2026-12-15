@@ -1672,13 +1672,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -1689,6 +1682,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -1730,13 +1730,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -1747,6 +1740,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -3570,13 +3570,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -3587,6 +3580,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -3633,13 +3633,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -3650,6 +3643,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -3696,13 +3696,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -3713,6 +3706,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -3759,13 +3759,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -3776,6 +3769,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -3822,13 +3822,6 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "gemini-4-argon",
-        "name": "Gemini 4 Argon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 8.0,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-4-carbon",
         "name": "Gemini 4 Carbon",
         "providerLabel": "Google Gemini",
@@ -3839,6 +3832,13 @@
         "slug": "anthropic-claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 6.0,
+        "savingsPct": 40.0
+      },
+      {
+        "slug": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 6.0,
         "savingsPct": 40.0
       }
@@ -5882,72 +5882,6 @@
         "providerLabel": "Google Gemini",
         "blendedPer1M": 4.5,
         "savingsPct": 25.0
-      }
-    ]
-  },
-  {
-    "id": "gemini/gemini-4-argon",
-    "slug": "gemini-4-argon",
-    "name": "Gemini 4 Argon",
-    "provider": "gemini",
-    "providerLabel": "Google Gemini",
-    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
-    "mode": "chat",
-    "inputPer1M": 4.0,
-    "outputPer1M": 20.0,
-    "blendedPer1M": 8.0,
-    "cacheReadPer1M": 0.2,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 2.0,
-    "batchOutputPer1M": 10.0,
-    "maxInputTokens": 1048576,
-    "maxOutputTokens": 1048576,
-    "rpm": 2000.0,
-    "tpm": 800000.0,
-    "modalities": [
-      "text",
-      "image",
-      "audio",
-      "video"
-    ],
-    "capabilities": [
-      "Vision",
-      "Tool Calling",
-      "Reasoning",
-      "Prompt Caching",
-      "Web Search",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-15",
-    "successorModel": "gemini/gemini-4-carbon",
-    "cheaperAlternatives": [
-      {
-        "slug": "anthropic-claude-sonnet-4-6",
-        "name": "Claude Sonnet 4.6",
-        "providerLabel": "Anthropic",
-        "blendedPer1M": 6.0,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "gemini-4-neon",
-        "name": "Gemini 4 Neon",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 6.0,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "together-ai-moonshotai-kimi-k3",
-        "name": "moonshotai/Kimi-K3",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 6.0,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "openai-gpt-5-4",
-        "name": "GPT-5.4",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 5.625,
-        "savingsPct": 29.7
       }
     ]
   },

@@ -1,6 +1,14 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "events": [
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "slug": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
     {
       "date": "2026-12-14",
       "type": "new",

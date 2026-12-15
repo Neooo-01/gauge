@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -182,7 +182,6 @@
     "gemini-3-8-live",
     "gemini-3-8-live-extended-thinking",
     "gemini-3-flash-preview",
-    "gemini-4-argon",
     "gemini-4-carbon",
     "gemini-4-hydrogen",
     "gemini-4-live",

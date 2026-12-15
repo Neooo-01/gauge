@@ -30,7 +30,7 @@
     "provider": "gemini",
     "label": "Google Gemini",
     "website": "https://ai.google.dev/gemini-api/docs/pricing",
-    "modelCount": 46,
+    "modelCount": 45,
     "cheapestModel": {
       "slug": "gemini-2-5-flash-lite",
       "name": "Gemini 2.5 Flash Lite",
