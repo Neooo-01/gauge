@@ -4,7 +4,7 @@
     "provider": "openai",
     "label": "OpenAI",
     "website": "https://platform.openai.com/docs/pricing",
-    "modelCount": 66,
+    "modelCount": 69,
     "cheapestModel": {
       "slug": "openai-gpt-6-luna",
       "name": "GPT-6 luna",

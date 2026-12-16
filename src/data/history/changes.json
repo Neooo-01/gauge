@@ -1,6 +1,36 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "events": [
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "slug": "openai-gpt-6-luna-healthcare",
+      "name": "GPT-6 luna healthcare",
+      "provider": "openai",
+      "providerLabel": "OpenAI",
+      "inputNew": 0.1,
+      "outputNew": 0.5
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "slug": "openai-gpt-6-1-terra-healthcare",
+      "name": "GPT-6.1 terra healthcare",
+      "provider": "openai",
+      "providerLabel": "OpenAI",
+      "inputNew": 1.0,
+      "outputNew": 5.0
+    },
+    {
+      "date": "2026-12-16",
+      "type": "new",
+      "slug": "openai-gpt-6-3-astra-healthcare",
+      "name": "GPT-6.3 astra healthcare",
+      "provider": "openai",
+      "providerLabel": "OpenAI",
+      "inputNew": 8.0,
+      "outputNew": 40.0
+    },
     {
       "date": "2026-12-15",
       "type": "removed",
