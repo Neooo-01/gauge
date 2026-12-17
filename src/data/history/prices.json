@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -196,7 +196,9 @@
     "gemini-gemma-2-27b-it",
     "gemini-gemma-2-9b-it",
     "gemini-genie-4",
+    "gemini-live-1",
     "gemini-live-2-5-flash-preview-native-audio-09-2025",
+    "gemini-live-duplex-1",
     "gemini-omni-1-2-flash",
     "gemini-pro-latest",
     "gemini-robotics-er-2-preview",
@@ -260,10 +262,8 @@
     "openai-gpt-4o-mini",
     "openai-gpt-4o-mini-audio-preview-2024-12-17",
     "openai-gpt-4o-mini-realtime-preview-2024-12-17",
-    "openai-gpt-4o-mini-search-preview",
     "openai-gpt-4o-mini-transcribe",
     "openai-gpt-4o-mini-tts",
-    "openai-gpt-4o-search-preview",
     "openai-gpt-4o-transcribe",
     "openai-gpt-4o-transcribe-diarize",
     "openai-gpt-5-1",
@@ -337,6 +337,8 @@
     "together-ai-deepseek-ai-deepseek-v4-1-flash",
     "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-fast",
     "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot",
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214",
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
     "together-ai-elorian-labs-glimpse-1-0",
     "together-ai-embedding-151m-to-350m",
     "together-ai-embedding-up-to-150m",
@@ -1905,11 +1907,25 @@
         9.0
       ]
     ],
+    "gemini-live-1": [
+      [
+        "2026-12-17",
+        0.75,
+        4.5
+      ]
+    ],
     "gemini-live-2-5-flash-preview-native-audio-09-2025": [
       [
         "2026-10-23",
         0.5,
         2.0
+      ]
+    ],
+    "gemini-live-duplex-1": [
+      [
+        "2026-12-17",
+        1.5,
+        7.5
       ]
     ],
     "gemini-omni-1-1-flash": [
@@ -3105,6 +3121,20 @@
         "2026-12-14",
         0.2,
         0.8
+      ]
+    ],
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214": [
+      [
+        "2026-12-17",
+        0.24,
+        0.96
+      ]
+    ],
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot": [
+      [
+        "2026-12-17",
+        0.06,
+        0.24
       ]
     ],
     "together-ai-deepseek-ai-deepseek-v4-pro-0813": [
@@ -4603,8 +4633,18 @@
       "providerLabel": "Google Gemini",
       "provider": "gemini"
     },
+    "gemini-live-1": {
+      "name": "Gemini Live 1",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
     "gemini-live-2-5-flash-preview-native-audio-09-2025": {
       "name": "Gemini Live 2.5 Flash Preview Native Audio 09 2025",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
+    "gemini-live-duplex-1": {
+      "name": "Gemini Live Duplex 1",
       "providerLabel": "Google Gemini",
       "provider": "gemini"
     },
@@ -5405,6 +5445,16 @@
     },
     "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot": {
       "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
+      "providerLabel": "Together AI",
+      "provider": "together_ai"
+    },
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214": {
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "providerLabel": "Together AI",
+      "provider": "together_ai"
+    },
+    "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot": {
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
       "providerLabel": "Together AI",
       "provider": "together_ai"
     },

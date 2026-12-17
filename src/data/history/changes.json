@@ -1,6 +1,42 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "events": [
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "slug": "gemini-live-1",
+      "name": "Gemini Live 1",
+      "provider": "gemini",
+      "providerLabel": "Google Gemini",
+      "inputNew": 0.75,
+      "outputNew": 4.5
+    },
+    {
+      "date": "2026-12-17",
+      "type": "new",
+      "slug": "gemini-live-duplex-1",
+      "name": "Gemini Live Duplex 1",
+      "provider": "gemini",
+      "providerLabel": "Google Gemini",
+      "inputNew": 1.5,
+      "outputNew": 7.5
+    },
+    {
+      "date": "2026-12-17",
+      "type": "removed",
+      "slug": "openai-gpt-4o-mini-search-preview",
+      "name": "GPT-4o mini search preview",
+      "providerLabel": "OpenAI",
+      "provider": "openai"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "removed",
+      "slug": "openai-gpt-4o-search-preview",
+      "name": "GPT-4o search preview",
+      "providerLabel": "OpenAI",
+      "provider": "openai"
+    },
     {
       "date": "2026-12-16",
       "type": "new",
