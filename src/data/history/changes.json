@@ -1,6 +1,70 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "events": [
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "slug": "mistral-5-0-nano",
+      "name": "Mistral 5.0 Nano",
+      "provider": "mistral",
+      "providerLabel": "Mistral AI",
+      "inputNew": 0.105,
+      "outputNew": 0.3
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "slug": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "provider": "mistral",
+      "providerLabel": "Mistral AI",
+      "inputNew": 0.105,
+      "outputNew": 0.3
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "slug": "mistral-5-0-flash",
+      "name": "Mistral 5.0 Flash",
+      "provider": "mistral",
+      "providerLabel": "Mistral AI",
+      "inputNew": 0.21,
+      "outputNew": 0.6
+    },
+    {
+      "date": "2026-12-18",
+      "type": "new",
+      "slug": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "mistral",
+      "providerLabel": "Mistral AI",
+      "inputNew": 0.21,
+      "outputNew": 0.6
+    },
+    {
+      "date": "2026-12-18",
+      "type": "removed",
+      "slug": "gemini-2-5-flash-preview-tts",
+      "name": "Gemini 2.5 Flash Preview Tts",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "removed",
+      "slug": "gemini-2-5-pro-preview-tts",
+      "name": "Gemini 2.5 Pro Preview Tts",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "removed",
+      "slug": "gemini-3-1-flash-tts-preview",
+      "name": "Gemini 3.1 Flash Tts Preview",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
     {
       "date": "2026-12-17",
       "type": "new",

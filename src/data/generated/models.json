@@ -188,13 +188,6 @@
     "successorModel": "gpt-audio-1.5",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 12.4
-      },
-      {
         "slug": "groq-openai-gpt-oss-20b",
         "name": "openai/gpt-oss-20b",
         "providerLabel": "Groq",
@@ -214,6 +207,13 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.2125,
         "savingsPct": 19.0
+      },
+      {
+        "slug": "deepinfra-deepseek-ai-deepseek-v4-1-flash",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.21,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -273,11 +273,11 @@
         "savingsPct": 30.6
       },
       {
-        "slug": "mistral-small-2603",
-        "name": "Mistral Small 2603",
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 41.7
+        "blendedPer1M": 0.3075,
+        "savingsPct": 31.7
       }
     ]
   },
@@ -337,11 +337,11 @@
         "savingsPct": 32.4
       },
       {
-        "slug": "mistral-small-2603",
-        "name": "Mistral Small 2603",
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 43.2
+        "blendedPer1M": 0.3075,
+        "savingsPct": 33.5
       }
     ]
   },
@@ -1230,13 +1230,6 @@
     "successorModel": "gpt-audio-1.5",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-7-max",
-        "name": "Qwen/Qwen3.7-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 3.75,
-        "savingsPct": 14.3
-      },
-      {
         "slug": "openai-gpt-4-1",
         "name": "GPT-4.1",
         "providerLabel": "OpenAI",
@@ -1256,6 +1249,13 @@
         "providerLabel": "OpenAI",
         "blendedPer1M": 3.4375,
         "savingsPct": 21.4
+      },
+      {
+        "slug": "gemini-3-5-flash",
+        "name": "Gemini 3.5 Flash",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.375,
+        "savingsPct": 22.9
       }
     ]
   },
@@ -1289,13 +1289,6 @@
     "successorModel": "gpt-audio-1.5",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-7-max",
-        "name": "Qwen/Qwen3.7-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 3.75,
-        "savingsPct": 14.3
-      },
-      {
         "slug": "openai-gpt-4-1",
         "name": "GPT-4.1",
         "providerLabel": "OpenAI",
@@ -1315,6 +1308,13 @@
         "providerLabel": "OpenAI",
         "blendedPer1M": 3.4375,
         "savingsPct": 21.4
+      },
+      {
+        "slug": "gemini-3-5-flash",
+        "name": "Gemini 3.5 Flash",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.375,
+        "savingsPct": 22.9
       }
     ]
   },
@@ -1348,13 +1348,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-7-max",
-        "name": "Qwen/Qwen3.7-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 3.75,
-        "savingsPct": 14.3
-      },
-      {
         "slug": "openai-gpt-4-1",
         "name": "GPT-4.1",
         "providerLabel": "OpenAI",
@@ -1374,6 +1367,13 @@
         "providerLabel": "OpenAI",
         "blendedPer1M": 3.4375,
         "savingsPct": 21.4
+      },
+      {
+        "slug": "gemini-3-5-flash",
+        "name": "Gemini 3.5 Flash",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.375,
+        "savingsPct": 22.9
       }
     ]
   },
@@ -2346,7 +2346,8 @@
     "modalities": [
       "text",
       "image",
-      "audio"
+      "audio",
+      "video"
     ],
     "capabilities": [
       "Vision",
@@ -4379,6 +4380,20 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
         "slug": "deepinfra-google-gemma-4-31b-it-turbo",
         "name": "google/gemma-4-31B-it-turbo",
         "providerLabel": "DeepInfra",
@@ -4391,20 +4406,6 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.1375,
         "savingsPct": 21.4
-      },
-      {
-        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
-        "name": "deepseek-v4p1-flash-1214-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.13125,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 29.9
       }
     ]
   },
@@ -5287,13 +5288,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -5311,6 +5305,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -5823,64 +5824,6 @@
     ]
   },
   {
-    "id": "gemini/gemini-2.5-pro-preview-tts",
-    "slug": "gemini-2-5-pro-preview-tts",
-    "name": "Gemini 2.5 Pro Preview Tts",
-    "provider": "gemini",
-    "providerLabel": "Google Gemini",
-    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
-    "mode": "chat",
-    "inputPer1M": 1.0,
-    "outputPer1M": 20.0,
-    "blendedPer1M": 5.75,
-    "cacheReadPer1M": 0.125,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.5,
-    "batchOutputPer1M": 10.0,
-    "maxInputTokens": 8192,
-    "maxOutputTokens": 16384,
-    "rpm": 10000,
-    "tpm": 10000000,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Prompt Caching"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": "gemini/gemini-3.8-flash-tts",
-    "cheaperAlternatives": [
-      {
-        "slug": "openai-gpt-5-2",
-        "name": "GPT-5.2",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 4.8125,
-        "savingsPct": 16.3
-      },
-      {
-        "slug": "openai-gpt-5-6-terra",
-        "name": "GPT-5.6 terra",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 4.5,
-        "savingsPct": 21.7
-      },
-      {
-        "slug": "gemini-3-1-pro-preview",
-        "name": "Gemini 3.1 Pro Preview",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 4.5,
-        "savingsPct": 21.7
-      },
-      {
-        "slug": "gemini-3-1-pro-preview-customtools",
-        "name": "Gemini 3.1 Pro Preview Customtools",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 4.5,
-        "savingsPct": 21.7
-      }
-    ]
-  },
-  {
     "id": "gemini/gemini-4-neon",
     "slug": "gemini-4-neon",
     "name": "Gemini 4 Neon",
@@ -6056,18 +5999,18 @@
         "savingsPct": 11.4
       },
       {
-        "slug": "deepinfra-google-gemma-4-31b-it-turbo",
-        "name": "google/gemma-4-31B-it-turbo",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.1525,
-        "savingsPct": 12.9
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
       },
       {
-        "slug": "mistral-ministral-3-8b-2512",
-        "name": "Ministral 3 8B 2512",
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.15,
-        "savingsPct": 14.3
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
       }
     ]
   },
@@ -6708,13 +6651,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -6732,6 +6668,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -6772,13 +6715,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -6796,6 +6732,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -6836,13 +6779,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -6860,6 +6796,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -6900,13 +6843,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -6924,6 +6860,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -7081,6 +7024,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7097,13 +7047,6 @@
       {
         "slug": "fireworks-ai-glm-5p3-flash-flex",
         "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-spot",
-        "name": "glm-5p3-flash-spot",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.11875,
         "savingsPct": 20.8
@@ -7142,6 +7085,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7158,13 +7108,6 @@
       {
         "slug": "fireworks-ai-glm-5p3-flash-flex",
         "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-spot",
-        "name": "glm-5p3-flash-spot",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.11875,
         "savingsPct": 20.8
@@ -7203,6 +7146,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7219,13 +7169,6 @@
       {
         "slug": "fireworks-ai-glm-5p3-flash-flex",
         "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-spot",
-        "name": "glm-5p3-flash-spot",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.11875,
         "savingsPct": 20.8
@@ -7264,6 +7207,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7283,13 +7233,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 18.2
-      },
-      {
-        "slug": "fireworks-ai-inkling-2-mini-spot",
-        "name": "inkling-2-mini-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -7324,6 +7267,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7343,13 +7293,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 15.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 18.2
       }
     ]
   },
@@ -7384,6 +7327,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -7403,13 +7353,130 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 15.0
+      }
+    ]
+  },
+  {
+    "id": "mistral/mistral-5-0-nano",
+    "slug": "mistral-5-0-nano",
+    "name": "Mistral 5.0 Nano",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "providerWebsite": "https://docs.mistral.ai/models/mistral-5-nano",
+    "mode": "chat",
+    "inputPer1M": 0.105,
+    "outputPer1M": 0.3,
+    "blendedPer1M": 0.15375,
+    "cacheReadPer1M": 0.0125,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 256000,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "deepinfra-google-gemma-4-26b-a4b-it",
+        "name": "google/gemma-4-26B-A4B-it",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.1375,
+        "savingsPct": 10.6
+      },
+      {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
+        "name": "deepseek-v4p1-flash-1214-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
       },
       {
         "slug": "fireworks-ai-hy4-flash",
         "name": "hy4-flash",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
-        "savingsPct": 18.2
+        "savingsPct": 20.2
+      }
+    ]
+  },
+  {
+    "id": "mistral/mistral-5-nano",
+    "slug": "mistral-5-nano",
+    "name": "Mistral 5 Nano",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "providerWebsite": "https://docs.mistral.ai/models/mistral-5-nano",
+    "mode": "chat",
+    "inputPer1M": 0.105,
+    "outputPer1M": 0.3,
+    "blendedPer1M": 0.15375,
+    "cacheReadPer1M": 0.0125,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 256000,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "deepinfra-google-gemma-4-26b-a4b-it",
+        "name": "google/gemma-4-26B-A4B-it",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.1375,
+        "savingsPct": 10.6
+      },
+      {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
+        "name": "deepseek-v4p1-flash-1214-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "fireworks-ai-hy4-flash",
+        "name": "hy4-flash",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.12275,
+        "savingsPct": 20.2
       }
     ]
   },
@@ -7958,6 +8025,130 @@
         "providerLabel": "Together AI",
         "blendedPer1M": 0.19,
         "savingsPct": 27.6
+      }
+    ]
+  },
+  {
+    "id": "mistral/mistral-5-0-flash",
+    "slug": "mistral-5-0-flash",
+    "name": "Mistral 5.0 Flash",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "providerWebsite": "https://docs.mistral.ai/models/mistral-5-flash",
+    "mode": "chat",
+    "inputPer1M": 0.21,
+    "outputPer1M": 0.6,
+    "blendedPer1M": 0.3075,
+    "cacheReadPer1M": 0.025,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 256000,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "mistral-small-2603",
+        "name": "Mistral Small 2603",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "mistral-small-latest",
+        "name": "Mistral Small Latest",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "mistral-vibe-cli-fast",
+        "name": "Mistral Vibe Cli Fast",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "deepinfra-google-gemma-4-31b-it",
+        "name": "google/gemma-4-31B-it",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.25,
+        "savingsPct": 18.7
+      }
+    ]
+  },
+  {
+    "id": "mistral/mistral-5-flash",
+    "slug": "mistral-5-flash",
+    "name": "Mistral 5 Flash",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "providerWebsite": "https://docs.mistral.ai/models/mistral-5-flash",
+    "mode": "chat",
+    "inputPer1M": 0.21,
+    "outputPer1M": 0.6,
+    "blendedPer1M": 0.3075,
+    "cacheReadPer1M": 0.025,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 256000,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "mistral-small-2603",
+        "name": "Mistral Small 2603",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "mistral-small-latest",
+        "name": "Mistral Small Latest",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "mistral-vibe-cli-fast",
+        "name": "Mistral Vibe Cli Fast",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.2625,
+        "savingsPct": 14.6
+      },
+      {
+        "slug": "deepinfra-google-gemma-4-31b-it",
+        "name": "google/gemma-4-31B-it",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.25,
+        "savingsPct": 18.7
       }
     ]
   },
@@ -8970,13 +9161,6 @@
     "successorModel": "mistral/mistral-large-4",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -8994,6 +9178,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -9032,13 +9223,6 @@
     "successorModel": "mistral/mistral-large-4",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -9056,6 +9240,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -9094,13 +9285,6 @@
     "successorModel": "mistral/mistral-large-4",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -9118,6 +9302,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -9156,13 +9347,6 @@
     "successorModel": "mistral/mistral-large-4",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -9180,6 +9364,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -9218,13 +9409,6 @@
     "successorModel": "mistral/mistral-large-4",
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen4-max",
-        "name": "Qwen/Qwen4-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 2.25,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "mistral-zai-glm-5-4",
         "name": "Zai Glm 5.4",
         "providerLabel": "Mistral AI",
@@ -9242,6 +9426,13 @@
         "slug": "anthropic-claude-haiku-4-5",
         "name": "Claude Haiku 4.5",
         "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 2.0,
         "savingsPct": 33.3
       }
@@ -9681,13 +9872,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 12.4
-      },
-      {
         "slug": "groq-openai-gpt-oss-20b",
         "name": "openai/gpt-oss-20b",
         "providerLabel": "Groq",
@@ -9707,6 +9891,13 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.2125,
         "savingsPct": 19.0
+      },
+      {
+        "slug": "deepinfra-deepseek-ai-deepseek-v4-1-flash",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.21,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -9744,13 +9935,6 @@
         "savingsPct": 15.0
       },
       {
-        "slug": "together-ai-reflection-beam-1-0-501b-a23b",
-        "name": "reflection/Beam-1.0-501B-A23B",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.6,
-        "savingsPct": 20.0
-      },
-      {
         "slug": "gemini-3-1-flash-lite",
         "name": "Gemini 3.1 Flash Lite",
         "providerLabel": "Google Gemini",
@@ -9758,11 +9942,18 @@
         "savingsPct": 25.0
       },
       {
-        "slug": "together-ai-qwen-qwen3-7-plus",
-        "name": "Qwen/Qwen3.7-Plus",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.56,
-        "savingsPct": 25.3
+        "slug": "deepseek-flash",
+        "name": "DeepSeek Flash",
+        "providerLabel": "DeepSeek",
+        "blendedPer1M": 0.525,
+        "savingsPct": 30.0
+      },
+      {
+        "slug": "mistral-deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4 1 Flash 1017",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.525,
+        "savingsPct": 30.0
       }
     ]
   },
@@ -9796,13 +9987,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-7-max",
-        "name": "Qwen/Qwen3.7-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 3.75,
-        "savingsPct": 14.3
-      },
-      {
         "slug": "openai-gpt-4-1",
         "name": "GPT-4.1",
         "providerLabel": "OpenAI",
@@ -9822,6 +10006,13 @@
         "providerLabel": "OpenAI",
         "blendedPer1M": 3.4375,
         "savingsPct": 21.4
+      },
+      {
+        "slug": "gemini-3-5-flash",
+        "name": "Gemini 3.5 Flash",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.375,
+        "savingsPct": 22.9
       }
     ]
   },
@@ -9855,13 +10046,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-7-max",
-        "name": "Qwen/Qwen3.7-Max",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 3.75,
-        "savingsPct": 14.3
-      },
-      {
         "slug": "openai-gpt-4-1",
         "name": "GPT-4.1",
         "providerLabel": "OpenAI",
@@ -9881,6 +10065,13 @@
         "providerLabel": "OpenAI",
         "blendedPer1M": 3.4375,
         "savingsPct": 21.4
+      },
+      {
+        "slug": "gemini-3-5-flash",
+        "name": "Gemini 3.5 Flash",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.375,
+        "savingsPct": 22.9
       }
     ]
   },
@@ -10593,25 +10784,25 @@
         "savingsPct": 13.7
       },
       {
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 19.1
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 19.1
+      },
+      {
         "slug": "deepinfra-google-gemma-4-31b-it-turbo",
         "name": "google/gemma-4-31B-it-turbo",
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.1525,
         "savingsPct": 19.7
-      },
-      {
-        "slug": "deepinfra-google-gemma-4-26b-a4b-it",
-        "name": "google/gemma-4-26B-A4B-it",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.1375,
-        "savingsPct": 27.6
-      },
-      {
-        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
-        "name": "deepseek-v4p1-flash-1214-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.13125,
-        "savingsPct": 30.9
       }
     ]
   },
@@ -10668,65 +10859,6 @@
         "providerLabel": "DeepSeek",
         "blendedPer1M": 0.175,
         "savingsPct": 12.5
-      }
-    ]
-  },
-  {
-    "id": "together_ai/Qwen/Qwen3.8-Flash",
-    "slug": "together-ai-qwen-qwen3-8-flash",
-    "name": "Qwen/Qwen3.8-Flash",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://www.together.ai/pricing",
-    "mode": "chat",
-    "inputPer1M": 0.15,
-    "outputPer1M": 0.47,
-    "blendedPer1M": 0.23,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-qwen-qwen3-235b-a22b-instruct-2507",
-        "name": "Qwen/Qwen3-235B-A22B-Instruct-2507",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.205,
-        "savingsPct": 10.9
-      },
-      {
-        "slug": "openai-gpt-6-luna",
-        "name": "GPT-6 luna",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 0.2,
-        "savingsPct": 13.0
-      },
-      {
-        "slug": "anthropic-claude-haiku-5-5",
-        "name": "Claude Haiku 5.5",
-        "providerLabel": "Anthropic",
-        "blendedPer1M": 0.2,
-        "savingsPct": 13.0
-      },
-      {
-        "slug": "mistral-ministral-14b-2512",
-        "name": "Ministral 14B 2512",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2,
-        "savingsPct": 13.0
       }
     ]
   },
@@ -10885,13 +11017,6 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 12.4
-      },
-      {
         "slug": "groq-openai-gpt-oss-20b",
         "name": "openai/gpt-oss-20b",
         "providerLabel": "Groq",
@@ -10911,6 +11036,13 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.2125,
         "savingsPct": 19.0
+      },
+      {
+        "slug": "deepinfra-deepseek-ai-deepseek-v4-1-flash",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "providerLabel": "DeepInfra",
+        "blendedPer1M": 0.21,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -11070,22 +11202,22 @@
         "savingsPct": 10.7
       },
       {
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 12.1
+      },
+      {
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 12.1
+      },
+      {
         "slug": "mistral-small-2603",
         "name": "Mistral Small 2603",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "mistral-small-latest",
-        "name": "Mistral Small Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "mistral-vibe-cli-fast",
-        "name": "Mistral Vibe Cli Fast",
         "providerLabel": "Mistral AI",
         "blendedPer1M": 0.2625,
         "savingsPct": 25.0
@@ -11146,11 +11278,11 @@
         "savingsPct": 25.6
       },
       {
-        "slug": "mistral-small-2603",
-        "name": "Mistral Small 2603",
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 37.5
+        "blendedPer1M": 0.3075,
+        "savingsPct": 26.8
       }
     ]
   },
@@ -11277,125 +11409,6 @@
     ]
   },
   {
-    "id": "together_ai/Qwen/Qwen3.7-Plus",
-    "slug": "together-ai-qwen-qwen3-7-plus",
-    "name": "Qwen/Qwen3.7-Plus",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://api.together.ai/v1/models",
-    "mode": "chat",
-    "inputPer1M": 0.32,
-    "outputPer1M": 1.28,
-    "blendedPer1M": 0.56,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "together-ai-thinkingmachines-inkling-2-small",
-        "name": "thinkingmachines/Inkling-2-Small",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.475,
-        "savingsPct": 15.2
-      },
-      {
-        "slug": "openai-gpt-5-4-nano",
-        "name": "GPT-5.4 nano",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 0.4625,
-        "savingsPct": 17.4
-      },
-      {
-        "slug": "openai-gpt-5-6-luna",
-        "name": "GPT-5.6 luna",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 0.45,
-        "savingsPct": 19.6
-      },
-      {
-        "slug": "mistral-code-fim-latest",
-        "name": "Mistral Code Fim Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.45,
-        "savingsPct": 19.6
-      }
-    ]
-  },
-  {
-    "id": "together_ai/reflection/Beam-1.0-501B-A23B",
-    "slug": "together-ai-reflection-beam-1-0-501b-a23b",
-    "name": "reflection/Beam-1.0-501B-A23B",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://api.together.ai/v1/models",
-    "mode": "chat",
-    "inputPer1M": 0.4,
-    "outputPer1M": 1.2,
-    "blendedPer1M": 0.6,
-    "cacheReadPer1M": 0.04,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1048576,
-    "maxOutputTokens": 1048576,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Prompt Caching",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": "together_ai/thinkingmachines/Inkling-2-Small",
-    "cheaperAlternatives": [
-      {
-        "slug": "deepseek-flash",
-        "name": "DeepSeek Flash",
-        "providerLabel": "DeepSeek",
-        "blendedPer1M": 0.525,
-        "savingsPct": 12.5
-      },
-      {
-        "slug": "mistral-deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4 1 Flash 1017",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.525,
-        "savingsPct": 12.5
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.525,
-        "savingsPct": 12.5
-      },
-      {
-        "slug": "together-ai-thinkingmachines-inkling-2-small",
-        "name": "thinkingmachines/Inkling-2-Small",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.475,
-        "savingsPct": 20.8
-      }
-    ]
-  },
-  {
     "id": "together_ai/meta-models/Muse-Glimmer-30B",
     "slug": "together-ai-meta-models-muse-glimmer-30b",
     "name": "meta-models/Muse-Glimmer-30B",
@@ -11433,13 +11446,6 @@
         "savingsPct": 11.8
       },
       {
-        "slug": "together-ai-qwen-qwen3-7-plus",
-        "name": "Qwen/Qwen3.7-Plus",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.56,
-        "savingsPct": 12.2
-      },
-      {
         "slug": "deepseek-flash",
         "name": "DeepSeek Flash",
         "providerLabel": "DeepSeek",
@@ -11450,6 +11456,13 @@
         "slug": "mistral-deepseek-v4-1-flash-1017",
         "name": "DeepSeek V4 1 Flash 1017",
         "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.525,
+        "savingsPct": 17.6
+      },
+      {
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "providerLabel": "Together AI",
         "blendedPer1M": 0.525,
         "savingsPct": 17.6
       }
@@ -11496,18 +11509,18 @@
         "savingsPct": 20.3
       },
       {
-        "slug": "together-ai-reflection-beam-1-0-501b-a23b",
-        "name": "reflection/Beam-1.0-501B-A23B",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.6,
-        "savingsPct": 25.0
-      },
-      {
         "slug": "gemini-3-1-flash-lite",
         "name": "Gemini 3.1 Flash Lite",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 0.5625,
         "savingsPct": 29.7
+      },
+      {
+        "slug": "gemini-gemma-2-27b-it",
+        "name": "Gemini Gemma 2 27B It",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 0.525,
+        "savingsPct": 34.4
       }
     ]
   },
@@ -11626,66 +11639,6 @@
         "providerLabel": "Google Gemini",
         "blendedPer1M": 0.5625,
         "savingsPct": 46.4
-      }
-    ]
-  },
-  {
-    "id": "together_ai/Qwen/Qwen3.6-Plus",
-    "slug": "together-ai-qwen-qwen3-6-plus",
-    "name": "Qwen/Qwen3.6-Plus",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://api.together.ai/v1/models",
-    "mode": "chat",
-    "inputPer1M": 0.5,
-    "outputPer1M": 3.0,
-    "blendedPer1M": 1.125,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Reasoning",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "gemini-3-5-flash-lite",
-        "name": "Gemini 3.5 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.85,
-        "savingsPct": 24.4
-      },
-      {
-        "slug": "gemini-exp-1206",
-        "name": "Gemini Exp 1206",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.85,
-        "savingsPct": 24.4
-      },
-      {
-        "slug": "gemini-flash-lite-latest",
-        "name": "Gemini Flash Lite Latest",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.85,
-        "savingsPct": 24.4
-      },
-      {
-        "slug": "mistral-code-agent-latest",
-        "name": "Mistral Code Agent Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.8,
-        "savingsPct": 28.9
       }
     ]
   },
@@ -12112,128 +12065,6 @@
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 1.5625,
         "savingsPct": 27.3
-      }
-    ]
-  },
-  {
-    "id": "together_ai/Qwen/Qwen4-Max",
-    "slug": "together-ai-qwen-qwen4-max",
-    "name": "Qwen/Qwen4-Max",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://api.together.ai/v1/models",
-    "mode": "chat",
-    "inputPer1M": 1.5,
-    "outputPer1M": 4.5,
-    "blendedPer1M": 2.25,
-    "cacheReadPer1M": 0.075,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Vision",
-      "Tool Calling",
-      "Reasoning",
-      "Prompt Caching",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "openai-gpt-6-1-terra",
-        "name": "GPT-6.1 terra",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 2.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "anthropic-claude-haiku-4-5",
-        "name": "Claude Haiku 4.5",
-        "providerLabel": "Anthropic",
-        "blendedPer1M": 2.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "gemini-robotics-er-2-preview",
-        "name": "Gemini Robotics Er 2 Preview",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 2.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "gemini-robotics-er-2-streaming-preview",
-        "name": "Gemini Robotics Er 2 Streaming Preview",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 2.0,
-        "savingsPct": 11.1
-      }
-    ]
-  },
-  {
-    "id": "together_ai/Qwen/Qwen3.7-Max",
-    "slug": "together-ai-qwen-qwen3-7-max",
-    "name": "Qwen/Qwen3.7-Max",
-    "provider": "together_ai",
-    "providerLabel": "Together AI",
-    "providerWebsite": "https://www.together.ai/pricing",
-    "mode": "chat",
-    "inputPer1M": 2.5,
-    "outputPer1M": 7.5,
-    "blendedPer1M": 3.75,
-    "cacheReadPer1M": 0.5,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Prompt Caching",
-      "Structured Output"
-    ],
-    "deprecationDate": "2026-12-18",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 3.0,
-        "savingsPct": 20.0
-      },
-      {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 20.0
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 20.0
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 20.0
       }
     ]
   },
@@ -14838,6 +14669,54 @@
     ]
   },
   {
+    "id": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+    "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+    "name": "deepseek-v4p1-flash-1214-flex",
+    "provider": "fireworks_ai",
+    "providerLabel": "Fireworks AI",
+    "providerWebsite": "https://docs.fireworks.ai/serverless/pricing.md",
+    "mode": "chat",
+    "inputPer1M": 0.075,
+    "outputPer1M": 0.3,
+    "blendedPer1M": 0.13125,
+    "cacheReadPer1M": 0.0015,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 393216,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.105,
+        "savingsPct": 20.0
+      },
+      {
+        "slug": "fireworks-ai-hy4-flash-spot",
+        "name": "hy4-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.061375,
+        "savingsPct": 53.2
+      }
+    ]
+  },
+  {
     "id": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
     "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
     "name": "deepseek-v4p1-flash-1214-spot",
@@ -14925,6 +14804,13 @@
         "savingsPct": 16.2
       },
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 20.0
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -14937,13 +14823,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 25.2
-      },
-      {
-        "slug": "fireworks-ai-inkling-2-mini-spot",
-        "name": "inkling-2-mini-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 27.6
       }
     ]
   },
@@ -14979,6 +14858,20 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 13.7
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 13.7
+      },
+      {
         "slug": "deepinfra-google-gemma-4-31b-it-turbo",
         "name": "google/gemma-4-31B-it-turbo",
         "providerLabel": "DeepInfra",
@@ -14988,20 +14881,6 @@
       {
         "slug": "mistral-ministral-3-8b-2512",
         "name": "Ministral 3 8B 2512",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.15,
-        "savingsPct": 15.8
-      },
-      {
-        "slug": "mistral-ministral-8b-2512",
-        "name": "Ministral 8B 2512",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.15,
-        "savingsPct": 15.8
-      },
-      {
-        "slug": "mistral-ministral-8b-latest",
-        "name": "Ministral 8B Latest",
         "providerLabel": "Mistral AI",
         "blendedPer1M": 0.15,
         "savingsPct": 15.8
@@ -15585,62 +15464,6 @@
     "batchOutputPer1M": null,
     "maxInputTokens": 131072,
     "maxOutputTokens": 131072,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [],
-    "deprecationDate": null,
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-meta-llama-guard-4-12b",
-        "name": "meta-llama/Llama-Guard-4-12B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.18,
-        "savingsPct": 10.0
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-us-spot",
-        "name": "glm-5p3-flash-us-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.178125,
-        "savingsPct": 10.9
-      },
-      {
-        "slug": "gemini-2-5-flash-lite",
-        "name": "Gemini 2.5 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.175,
-        "savingsPct": 12.5
-      },
-      {
-        "slug": "deepseek-coder",
-        "name": "DeepSeek Coder",
-        "providerLabel": "DeepSeek",
-        "blendedPer1M": 0.175,
-        "savingsPct": 12.5
-      }
-    ]
-  },
-  {
-    "id": "fireworks_ai/accounts/fireworks/models/deepseek-coder-7b-base",
-    "slug": "fireworks-ai-deepseek-coder-7b-base",
-    "name": "deepseek-coder-7b-base",
-    "provider": "fireworks_ai",
-    "providerLabel": "Fireworks AI",
-    "providerWebsite": "https://fireworks.ai/pricing",
-    "mode": "chat",
-    "inputPer1M": 0.2,
-    "outputPer1M": 0.2,
-    "blendedPer1M": 0.2,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096,
     "rpm": null,
     "tpm": null,
     "modalities": [
@@ -17212,6 +17035,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -17231,13 +17061,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 18.2
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-flex",
-        "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -17270,6 +17093,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -17289,13 +17119,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 15.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 18.2
       }
     ]
   },
@@ -17331,6 +17154,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 13.9
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -17350,13 +17180,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.11875,
         "savingsPct": 22.1
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.105,
-        "savingsPct": 31.1
       }
     ]
   },
@@ -17396,6 +17219,13 @@
         "savingsPct": 11.3
       },
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 15.3
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -17408,13 +17238,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 17.7
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -17456,6 +17279,13 @@
         "savingsPct": 12.0
       },
       {
+        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-flex",
+        "name": "deepseek-v4p1-flash-1214-flex",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 16.0
+      },
+      {
         "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
         "name": "deepseek-v4p1-flash-1214-spot",
         "providerLabel": "Fireworks AI",
@@ -17468,13 +17298,6 @@
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 18.4
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 21.4
       }
     ]
   },
@@ -17511,6 +17334,20 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
         "slug": "deepinfra-google-gemma-4-31b-it-turbo",
         "name": "google/gemma-4-31B-it-turbo",
         "providerLabel": "DeepInfra",
@@ -17523,20 +17360,6 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.1375,
         "savingsPct": 21.4
-      },
-      {
-        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
-        "name": "deepseek-v4p1-flash-1214-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.13125,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 29.9
       }
     ]
   },
@@ -17583,18 +17406,18 @@
         "savingsPct": 11.4
       },
       {
-        "slug": "deepinfra-google-gemma-4-31b-it-turbo",
-        "name": "google/gemma-4-31B-it-turbo",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.1525,
-        "savingsPct": 12.9
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
       },
       {
-        "slug": "mistral-ministral-3-8b-2512",
-        "name": "Ministral 3 8B 2512",
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.15,
-        "savingsPct": 14.3
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
       }
     ]
   },
@@ -17631,6 +17454,20 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 12.1
+      },
+      {
         "slug": "deepinfra-google-gemma-4-31b-it-turbo",
         "name": "google/gemma-4-31B-it-turbo",
         "providerLabel": "DeepInfra",
@@ -17643,20 +17480,6 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.1375,
         "savingsPct": 21.4
-      },
-      {
-        "slug": "fireworks-ai-deepseek-v4p1-flash-1214-spot",
-        "name": "deepseek-v4p1-flash-1214-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.13125,
-        "savingsPct": 25.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 29.9
       }
     ]
   },
@@ -17701,18 +17524,18 @@
         "savingsPct": 13.9
       },
       {
-        "slug": "deepinfra-google-gemma-4-31b-it-turbo",
-        "name": "google/gemma-4-31B-it-turbo",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.1525,
-        "savingsPct": 15.3
+        "slug": "mistral-5-0-nano",
+        "name": "Mistral 5.0 Nano",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.15375,
+        "savingsPct": 14.6
       },
       {
-        "slug": "mistral-ministral-3-8b-2512",
-        "name": "Ministral 3 8B 2512",
+        "slug": "mistral-5-nano",
+        "name": "Mistral 5 Nano",
         "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.15,
-        "savingsPct": 16.7
+        "blendedPer1M": 0.15375,
+        "savingsPct": 14.6
       }
     ]
   },
@@ -18426,11 +18249,11 @@
         "savingsPct": 12.0
       },
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 14.8
+        "slug": "groq-openai-gpt-oss-20b",
+        "name": "openai/gpt-oss-20b",
+        "providerLabel": "Groq",
+        "blendedPer1M": 0.2175,
+        "savingsPct": 19.4
       }
     ]
   },
@@ -18484,11 +18307,11 @@
         "savingsPct": 12.0
       },
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 14.8
+        "slug": "groq-openai-gpt-oss-20b",
+        "name": "openai/gpt-oss-20b",
+        "providerLabel": "Groq",
+        "blendedPer1M": 0.2175,
+        "savingsPct": 19.4
       }
     ]
   },
@@ -18542,11 +18365,11 @@
         "savingsPct": 12.8
       },
       {
-        "slug": "together-ai-qwen-qwen3-8-flash",
-        "name": "Qwen/Qwen3.8-Flash",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.23,
-        "savingsPct": 15.6
+        "slug": "groq-openai-gpt-oss-20b",
+        "name": "openai/gpt-oss-20b",
+        "providerLabel": "Groq",
+        "blendedPer1M": 0.2175,
+        "savingsPct": 20.2
       }
     ]
   },
@@ -18815,6 +18638,20 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 10.2
+      },
+      {
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 10.2
+      },
+      {
         "slug": "together-ai-ricursive-ai-ripple-65b-preview",
         "name": "ricursive-ai/Ripple-65B-Preview",
         "providerLabel": "Together AI",
@@ -18827,20 +18664,6 @@
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.3,
         "savingsPct": 12.4
-      },
-      {
-        "slug": "deepinfra-deepseek-ai-deepseek-v3-2",
-        "name": "deepseek-ai/DeepSeek-V3.2",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.29,
-        "savingsPct": 15.3
-      },
-      {
-        "slug": "deepinfra-meta-llama-3-3-70b-instruct",
-        "name": "meta-llama/Llama-3.3-70B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.2725,
-        "savingsPct": 20.4
       }
     ]
   },
@@ -18887,18 +18710,18 @@
         "savingsPct": 11.4
       },
       {
-        "slug": "together-ai-ricursive-ai-ripple-65b-preview",
-        "name": "ricursive-ai/Ripple-65B-Preview",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.3,
-        "savingsPct": 14.3
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 12.1
       },
       {
-        "slug": "deepinfra-qwen-qwen2-5-vl-32b-instruct",
-        "name": "Qwen/Qwen2.5-VL-32B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.3,
-        "savingsPct": 14.3
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 12.1
       }
     ]
   },
@@ -18942,22 +18765,22 @@
         "savingsPct": 12.0
       },
       {
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 13.4
+      },
+      {
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 13.4
+      },
+      {
         "slug": "mistral-small-2603",
         "name": "Mistral Small 2603",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 26.1
-      },
-      {
-        "slug": "mistral-small-latest",
-        "name": "Mistral Small Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 26.1
-      },
-      {
-        "slug": "mistral-vibe-cli-fast",
-        "name": "Mistral Vibe Cli Fast",
         "providerLabel": "Mistral AI",
         "blendedPer1M": 0.2625,
         "savingsPct": 26.1
@@ -19007,18 +18830,18 @@
         "savingsPct": 16.2
       },
       {
-        "slug": "together-ai-ricursive-ai-ripple-65b-preview",
-        "name": "ricursive-ai/Ripple-65B-Preview",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.3,
-        "savingsPct": 18.9
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 16.9
       },
       {
-        "slug": "deepinfra-qwen-qwen2-5-vl-32b-instruct",
-        "name": "Qwen/Qwen2.5-VL-32B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.3,
-        "savingsPct": 18.9
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 16.9
       }
     ]
   },
@@ -19061,25 +18884,25 @@
         "savingsPct": 15.5
       },
       {
+        "slug": "mistral-5-0-flash",
+        "name": "Mistral 5.0 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 16.9
+      },
+      {
+        "slug": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.3075,
+        "savingsPct": 16.9
+      },
+      {
         "slug": "deepinfra-qwen-qwen2-5-vl-32b-instruct",
         "name": "Qwen/Qwen2.5-VL-32B-Instruct",
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.3,
         "savingsPct": 18.9
-      },
-      {
-        "slug": "openai-gpt-4o-mini",
-        "name": "GPT-4o mini",
-        "providerLabel": "OpenAI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 29.1
-      },
-      {
-        "slug": "mistral-small-2603",
-        "name": "Mistral Small 2603",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.2625,
-        "savingsPct": 29.1
       }
     ]
   },
@@ -20317,41 +20140,6 @@
     "cheaperAlternatives": []
   },
   {
-    "id": "gemini-2.5-flash-preview-tts",
-    "slug": "gemini-2-5-flash-preview-tts",
-    "name": "Gemini 2.5 Flash Preview Tts",
-    "provider": "gemini",
-    "providerLabel": "Google Gemini",
-    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
-    "mode": "audio_speech",
-    "inputPer1M": 0.5,
-    "outputPer1M": 10.0,
-    "blendedPer1M": 2.875,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.25,
-    "batchOutputPer1M": 5.0,
-    "maxInputTokens": 8192,
-    "maxOutputTokens": 16384,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [],
-    "deprecationDate": "2026-12-18",
-    "successorModel": "gemini/gemini-3.8-flash-tts",
-    "cheaperAlternatives": [
-      {
-        "slug": "gemini-3-8-flash-lite-tts",
-        "name": "Gemini 3.8 Flash Lite Tts",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 1.875,
-        "savingsPct": 34.8
-      }
-    ]
-  },
-  {
     "id": "gemini/gemini-live-duplex-1",
     "slug": "gemini-live-duplex-1",
     "name": "Gemini Live Duplex 1",
@@ -20490,55 +20278,6 @@
         "providerLabel": "Google Gemini",
         "blendedPer1M": 2.8125,
         "savingsPct": 50.0
-      }
-    ]
-  },
-  {
-    "id": "gemini/gemini-3.1-flash-tts-preview",
-    "slug": "gemini-3-1-flash-tts-preview",
-    "name": "Gemini 3.1 Flash Tts Preview",
-    "provider": "gemini",
-    "providerLabel": "Google Gemini",
-    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
-    "mode": "audio_speech",
-    "inputPer1M": 1.0,
-    "outputPer1M": 20.0,
-    "blendedPer1M": 5.75,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.5,
-    "batchOutputPer1M": 10.0,
-    "maxInputTokens": 8192,
-    "maxOutputTokens": 16384,
-    "rpm": 10,
-    "tpm": 4000000,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [],
-    "deprecationDate": "2026-12-18",
-    "successorModel": "gemini/gemini-3.8-flash-tts",
-    "cheaperAlternatives": [
-      {
-        "slug": "gemini-2-5-flash-preview-tts",
-        "name": "Gemini 2.5 Flash Preview Tts",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 2.875,
-        "savingsPct": 50.0
-      },
-      {
-        "slug": "gemini-3-8-flash-tts",
-        "name": "Gemini 3.8 Flash Tts",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 2.625,
-        "savingsPct": 54.3
-      },
-      {
-        "slug": "gemini-3-8-flash-lite-tts",
-        "name": "Gemini 3.8 Flash Lite Tts",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 1.875,
-        "savingsPct": 67.4
       }
     ]
   },

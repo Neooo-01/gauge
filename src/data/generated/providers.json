@@ -30,7 +30,7 @@
     "provider": "gemini",
     "label": "Google Gemini",
     "website": "https://ai.google.dev/gemini-api/docs/pricing",
-    "modelCount": 47,
+    "modelCount": 44,
     "cheapestModel": {
       "slug": "gemini-2-5-flash-lite",
       "name": "Gemini 2.5 Flash Lite",
@@ -69,7 +69,7 @@
     "provider": "mistral",
     "label": "Mistral AI",
     "website": "https://docs.mistral.ai/getting-started/models/",
-    "modelCount": 41,
+    "modelCount": 45,
     "cheapestModel": {
       "slug": "mistral-ministral-3-3b-2512",
       "name": "Ministral 3 3B 2512",
@@ -121,7 +121,7 @@
     "provider": "together_ai",
     "label": "Together AI",
     "website": "https://www.together.ai/pricing",
-    "modelCount": 35,
+    "modelCount": 29,
     "cheapestModel": {
       "slug": "together-ai-arize-ai-qwen-2-1-5b-instruct",
       "name": "arize-ai/qwen-2-1.5b-instruct",

@@ -168,9 +168,9 @@
     "modelB": "openai-gpt-6-3-astra"
   },
   {
-    "slug": "mistral-large-4-vs-openai-gpt-6-3-astra",
-    "title": "Mistral Large 4 vs GPT-6.3 astra",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-openai-gpt-6-3-astra",
+    "title": "Mistral 5 Nano vs GPT-6.3 astra",
+    "modelA": "mistral-5-nano",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
@@ -354,9 +354,9 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
-    "slug": "mistral-large-4-vs-openai-gpt-6-2-sol",
-    "title": "Mistral Large 4 vs GPT-6.2 sol",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-openai-gpt-6-2-sol",
+    "title": "Mistral 5 Nano vs GPT-6.2 sol",
+    "modelA": "mistral-5-nano",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
@@ -534,9 +534,9 @@
     "modelB": "openai-gpt-6-2-astra"
   },
   {
-    "slug": "mistral-large-4-vs-openai-gpt-6-2-astra",
-    "title": "Mistral Large 4 vs GPT-6.2 astra",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-openai-gpt-6-2-astra",
+    "title": "Mistral 5 Nano vs GPT-6.2 astra",
+    "modelA": "mistral-5-nano",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
@@ -708,9 +708,9 @@
     "modelB": "openai-gpt-6-1-sol"
   },
   {
-    "slug": "mistral-large-4-vs-openai-gpt-6-1-sol",
-    "title": "Mistral Large 4 vs GPT-6.1 sol",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-openai-gpt-6-1-sol",
+    "title": "Mistral 5 Nano vs GPT-6.1 sol",
+    "modelA": "mistral-5-nano",
     "modelB": "openai-gpt-6-1-sol"
   },
   {
@@ -876,9 +876,9 @@
     "modelB": "openai-gpt-6-1-terra"
   },
   {
-    "slug": "mistral-large-4-vs-openai-gpt-6-1-terra",
-    "title": "Mistral Large 4 vs GPT-6.1 terra",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-openai-gpt-6-1-terra",
+    "title": "Mistral 5 Nano vs GPT-6.1 terra",
+    "modelA": "mistral-5-nano",
     "modelB": "openai-gpt-6-1-terra"
   },
   {
@@ -1038,10 +1038,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "anthropic-claude-opus-5-5-vs-mistral-large-4",
-    "title": "Claude Opus 5.5 vs Mistral Large 4",
+    "slug": "anthropic-claude-opus-5-5-vs-mistral-5-nano",
+    "title": "Claude Opus 5.5 vs Mistral 5 Nano",
     "modelA": "anthropic-claude-opus-5-5",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-groq-qwen-qwen3-8-27b",
@@ -1194,10 +1194,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "anthropic-claude-haiku-5-5-vs-mistral-large-4",
-    "title": "Claude Haiku 5.5 vs Mistral Large 4",
+    "slug": "anthropic-claude-haiku-5-5-vs-mistral-5-nano",
+    "title": "Claude Haiku 5.5 vs Mistral 5 Nano",
     "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "anthropic-claude-haiku-5-5-vs-groq-qwen-qwen3-8-27b",
@@ -1344,10 +1344,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "anthropic-claude-sonnet-5-5-vs-mistral-large-4",
-    "title": "Claude Sonnet 5.5 vs Mistral Large 4",
+    "slug": "anthropic-claude-sonnet-5-5-vs-mistral-5-nano",
+    "title": "Claude Sonnet 5.5 vs Mistral 5 Nano",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "anthropic-claude-sonnet-5-5-vs-groq-qwen-qwen3-8-27b",
@@ -1488,10 +1488,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-large-4",
-    "title": "Claude Fable 5.2 vs Mistral Large 4",
+    "slug": "anthropic-claude-fable-5-2-vs-mistral-5-nano",
+    "title": "Claude Fable 5.2 vs Mistral 5 Nano",
     "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "anthropic-claude-fable-5-2-vs-groq-qwen-qwen3-8-27b",
@@ -1626,10 +1626,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-large-4",
-    "title": "Claude Mythos 5.2 vs Mistral Large 4",
+    "slug": "anthropic-claude-mythos-5-2-vs-mistral-5-nano",
+    "title": "Claude Mythos 5.2 vs Mistral 5 Nano",
     "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "anthropic-claude-mythos-5-2-vs-groq-qwen-qwen3-8-27b",
@@ -1758,10 +1758,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-genie-4-vs-mistral-large-4",
-    "title": "Genie 4 vs Mistral Large 4",
+    "slug": "gemini-genie-4-vs-mistral-5-nano",
+    "title": "Genie 4 vs Mistral 5 Nano",
     "modelA": "gemini-genie-4",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "gemini-genie-4-vs-groq-qwen-qwen3-8-27b",
@@ -1884,10 +1884,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-4-neon-vs-mistral-large-4",
-    "title": "Gemini 4 Neon vs Mistral Large 4",
+    "slug": "gemini-4-neon-vs-mistral-5-nano",
+    "title": "Gemini 4 Neon vs Mistral 5 Nano",
     "modelA": "gemini-4-neon",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "gemini-4-neon-vs-groq-qwen-qwen3-8-27b",
@@ -2004,10 +2004,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-4-carbon-vs-mistral-large-4",
-    "title": "Gemini 4 Carbon vs Mistral Large 4",
+    "slug": "gemini-4-carbon-vs-mistral-5-nano",
+    "title": "Gemini 4 Carbon vs Mistral 5 Nano",
     "modelA": "gemini-4-carbon",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "gemini-4-carbon-vs-groq-qwen-qwen3-8-27b",
@@ -2118,10 +2118,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-4-hydrogen-vs-mistral-large-4",
-    "title": "Gemini 4 Hydrogen vs Mistral Large 4",
+    "slug": "gemini-4-hydrogen-vs-mistral-5-nano",
+    "title": "Gemini 4 Hydrogen vs Mistral 5 Nano",
     "modelA": "gemini-4-hydrogen",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "gemini-4-hydrogen-vs-groq-qwen-qwen3-8-27b",
@@ -2226,10 +2226,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-large-4",
-    "title": "Gemini 3.8 Flash vs Mistral Large 4",
+    "slug": "gemini-3-8-flash-vs-mistral-5-nano",
+    "title": "Gemini 3.8 Flash vs Mistral 5 Nano",
     "modelA": "gemini-3-8-flash",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "gemini-3-8-flash-vs-groq-qwen-qwen3-8-27b",
@@ -2328,10 +2328,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "deepseek-v4-pro-vs-mistral-large-4",
-    "title": "DeepSeek V4 Pro vs Mistral Large 4",
+    "slug": "deepseek-v4-pro-vs-mistral-5-nano",
+    "title": "DeepSeek V4 Pro vs Mistral 5 Nano",
     "modelA": "deepseek-v4-pro",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "deepseek-v4-pro-vs-groq-qwen-qwen3-8-27b",
@@ -2424,10 +2424,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "deepseek-v3-2-vs-mistral-large-4",
-    "title": "DeepSeek V3.2 vs Mistral Large 4",
+    "slug": "deepseek-v3-2-vs-mistral-5-nano",
+    "title": "DeepSeek V3.2 vs Mistral 5 Nano",
     "modelA": "deepseek-v3-2",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "deepseek-v3-2-vs-groq-qwen-qwen3-8-27b",
@@ -2514,10 +2514,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "deepseek-v3-vs-mistral-large-4",
-    "title": "DeepSeek V3 vs Mistral Large 4",
+    "slug": "deepseek-v3-vs-mistral-5-nano",
+    "title": "DeepSeek V3 vs Mistral 5 Nano",
     "modelA": "deepseek-v3",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "deepseek-v3-vs-groq-qwen-qwen3-8-27b",
@@ -2598,10 +2598,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "deepseek-r1-vs-mistral-large-4",
-    "title": "DeepSeek r1 vs Mistral Large 4",
+    "slug": "deepseek-r1-vs-mistral-5-nano",
+    "title": "DeepSeek r1 vs Mistral 5 Nano",
     "modelA": "deepseek-r1",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "deepseek-r1-vs-groq-qwen-qwen3-8-27b",
@@ -2676,10 +2676,10 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "deepseek-coder-vs-mistral-large-4",
-    "title": "DeepSeek Coder vs Mistral Large 4",
+    "slug": "deepseek-coder-vs-mistral-5-nano",
+    "title": "DeepSeek Coder vs Mistral 5 Nano",
     "modelA": "deepseek-coder",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "deepseek-coder-vs-groq-qwen-qwen3-8-27b",
@@ -2748,9 +2748,9 @@
     "modelB": "xai-grok-4-7"
   },
   {
-    "slug": "mistral-large-4-vs-xai-grok-4-7",
-    "title": "Mistral Large 4 vs Grok 4.7",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-xai-grok-4-7",
+    "title": "Mistral 5 Nano vs Grok 4.7",
+    "modelA": "mistral-5-nano",
     "modelB": "xai-grok-4-7"
   },
   {
@@ -2814,9 +2814,9 @@
     "modelB": "xai-grok-4-6"
   },
   {
-    "slug": "mistral-large-4-vs-xai-grok-4-6",
-    "title": "Mistral Large 4 vs Grok 4.6",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-xai-grok-4-6",
+    "title": "Mistral 5 Nano vs Grok 4.6",
+    "modelA": "mistral-5-nano",
     "modelB": "xai-grok-4-6"
   },
   {
@@ -2874,9 +2874,9 @@
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "mistral-large-4-vs-xai-grok-4-5",
-    "title": "Mistral Large 4 vs Grok 4.5",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-xai-grok-4-5",
+    "title": "Mistral 5 Nano vs Grok 4.5",
+    "modelA": "mistral-5-nano",
     "modelB": "xai-grok-4-5"
   },
   {
@@ -2928,9 +2928,9 @@
     "modelB": "xai-grok-4-3"
   },
   {
-    "slug": "mistral-large-4-vs-xai-grok-4-3",
-    "title": "Mistral Large 4 vs Grok 4.3",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-xai-grok-4-3",
+    "title": "Mistral 5 Nano vs Grok 4.3",
+    "modelA": "mistral-5-nano",
     "modelB": "xai-grok-4-3"
   },
   {
@@ -2976,9 +2976,9 @@
     "modelB": "xai-grok-4-20"
   },
   {
-    "slug": "mistral-large-4-vs-xai-grok-4-20",
-    "title": "Mistral Large 4 vs Grok 4.20",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-xai-grok-4-20",
+    "title": "Mistral 5 Nano vs Grok 4.20",
+    "modelA": "mistral-5-nano",
     "modelB": "xai-grok-4-20"
   },
   {
@@ -3018,9 +3018,9 @@
     "modelB": "mistral-zai-glm-5-4"
   },
   {
-    "slug": "mistral-large-4-vs-mistral-zai-glm-5-4",
-    "title": "Mistral Large 4 vs Zai Glm 5.4",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-mistral-zai-glm-5-4",
+    "title": "Mistral 5 Nano vs Zai Glm 5.4",
+    "modelA": "mistral-5-nano",
     "modelB": "mistral-zai-glm-5-4"
   },
   {
@@ -3054,9 +3054,9 @@
     "modelB": "mistral-zai-glm-5-3"
   },
   {
-    "slug": "mistral-large-4-vs-mistral-zai-glm-5-3",
-    "title": "Mistral Large 4 vs Zai Glm 5.3",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-mistral-zai-glm-5-3",
+    "title": "Mistral 5 Nano vs Zai Glm 5.3",
+    "modelA": "mistral-5-nano",
     "modelB": "mistral-zai-glm-5-3"
   },
   {
@@ -3084,9 +3084,9 @@
     "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
-    "slug": "mistral-large-4-vs-mistral-zai-glm-5-3-flash",
-    "title": "Mistral Large 4 vs Zai Glm 5.3 Flash",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-mistral-zai-glm-5-3-flash",
+    "title": "Mistral 5 Nano vs Zai Glm 5.3 Flash",
+    "modelA": "mistral-5-nano",
     "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
@@ -3108,9 +3108,9 @@
     "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
-    "slug": "mistral-large-4-vs-mistral-zai-glm-5",
-    "title": "Mistral Large 4 vs Zai Glm 5",
-    "modelA": "mistral-large-4",
+    "slug": "mistral-5-nano-vs-mistral-zai-glm-5",
+    "title": "Mistral 5 Nano vs Zai Glm 5",
+    "modelA": "mistral-5-nano",
     "modelB": "mistral-zai-glm-5"
   },
   {
@@ -3132,22 +3132,22 @@
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "groq-qwen-qwen3-8-27b-vs-mistral-large-4",
-    "title": "qwen/qwen3.8-27b vs Mistral Large 4",
+    "slug": "groq-qwen-qwen3-8-27b-vs-mistral-5-nano",
+    "title": "qwen/qwen3.8-27b vs Mistral 5 Nano",
     "modelA": "groq-qwen-qwen3-8-27b",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
-    "slug": "groq-openai-gpt-oss-20b-vs-mistral-large-4",
-    "title": "openai/gpt-oss-20b vs Mistral Large 4",
+    "slug": "groq-openai-gpt-oss-20b-vs-mistral-5-nano",
+    "title": "openai/gpt-oss-20b vs Mistral 5 Nano",
     "modelA": "groq-openai-gpt-oss-20b",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
-    "slug": "groq-openai-gpt-oss-120b-vs-mistral-large-4",
-    "title": "openai/gpt-oss-120b vs Mistral Large 4",
+    "slug": "groq-openai-gpt-oss-120b-vs-mistral-5-nano",
+    "title": "openai/gpt-oss-120b vs Mistral 5 Nano",
     "modelA": "groq-openai-gpt-oss-120b",
-    "modelB": "mistral-large-4"
+    "modelB": "mistral-5-nano"
   },
   {
     "slug": "groq-openai-gpt-oss-20b-vs-groq-qwen-qwen3-8-27b",

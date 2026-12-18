@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -112,8 +112,8 @@
     "fireworks-ai-cogito-v1-preview-llama-8b",
     "fireworks-ai-cogito-v1-preview-qwen-14b",
     "fireworks-ai-deepseek-coder-1b-base",
-    "fireworks-ai-deepseek-coder-7b-base",
     "fireworks-ai-deepseek-r1-distill-qwen-1p5b",
+    "fireworks-ai-deepseek-v4p1-flash-1214-flex",
     "fireworks-ai-deepseek-v4p1-flash-1214-spot",
     "fireworks-ai-deepseek-v4p1-flash-1214-us-spot",
     "fireworks-ai-ernie-4p5-21b-a3b-pt",
@@ -162,11 +162,8 @@
     "gemini-2-5-flash-native-audio-latest",
     "gemini-2-5-flash-native-audio-preview-09-2025",
     "gemini-2-5-flash-native-audio-preview-12-2025",
-    "gemini-2-5-flash-preview-tts",
-    "gemini-2-5-pro-preview-tts",
     "gemini-3-1-flash-lite",
     "gemini-3-1-flash-live-preview",
-    "gemini-3-1-flash-tts-preview",
     "gemini-3-1-pro-preview",
     "gemini-3-1-pro-preview-customtools",
     "gemini-3-5-flash",
@@ -211,6 +208,10 @@
     "groq-openai-gpt-oss-20b",
     "groq-openai-gpt-oss-safeguard-20b",
     "groq-qwen-qwen3-8-27b",
+    "mistral-5-0-flash",
+    "mistral-5-0-nano",
+    "mistral-5-flash",
+    "mistral-5-nano",
     "mistral-code-agent-latest",
     "mistral-code-fim-latest",
     "mistral-code-latest",
@@ -349,12 +350,6 @@
     "together-ai-moonshotai-kimi-k3-1-pro",
     "together-ai-nvidia-nemotron-3-5-super-vl",
     "together-ai-qwen-qwen3-5-9b",
-    "together-ai-qwen-qwen3-6-plus",
-    "together-ai-qwen-qwen3-7-max",
-    "together-ai-qwen-qwen3-7-plus",
-    "together-ai-qwen-qwen3-8-flash",
-    "together-ai-qwen-qwen4-max",
-    "together-ai-reflection-beam-1-0-501b-a23b",
     "together-ai-ricursive-ai-ripple-65b-preview",
     "together-ai-stepfun-ai-step-5",
     "together-ai-tencent-hy4",
@@ -1274,6 +1269,13 @@
         0.28
       ]
     ],
+    "fireworks-ai-deepseek-v4p1-flash-1214-flex": [
+      [
+        "2026-12-18",
+        0.075,
+        0.3
+      ]
+    ],
     "fireworks-ai-deepseek-v4p1-flash-1214-spot": [
       [
         "2026-12-16",
@@ -2032,6 +2034,34 @@
         "2026-10-23",
         0.8,
         4.0
+      ]
+    ],
+    "mistral-5-0-flash": [
+      [
+        "2026-12-18",
+        0.21,
+        0.6
+      ]
+    ],
+    "mistral-5-0-nano": [
+      [
+        "2026-12-18",
+        0.105,
+        0.3
+      ]
+    ],
+    "mistral-5-flash": [
+      [
+        "2026-12-18",
+        0.21,
+        0.6
+      ]
+    ],
+    "mistral-5-nano": [
+      [
+        "2026-12-18",
+        0.105,
+        0.3
       ]
     ],
     "mistral-code-agent-latest": [
@@ -4188,6 +4218,11 @@
       "providerLabel": "Fireworks AI",
       "provider": "fireworks_ai"
     },
+    "fireworks-ai-deepseek-v4p1-flash-1214-flex": {
+      "name": "deepseek-v4p1-flash-1214-flex",
+      "providerLabel": "Fireworks AI",
+      "provider": "fireworks_ai"
+    },
     "fireworks-ai-deepseek-v4p1-flash-1214-spot": {
       "name": "deepseek-v4p1-flash-1214-spot",
       "providerLabel": "Fireworks AI",
@@ -4712,6 +4747,26 @@
       "name": "qwen/qwen3.8-27b",
       "providerLabel": "Groq",
       "provider": "groq"
+    },
+    "mistral-5-0-flash": {
+      "name": "Mistral 5.0 Flash",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    "mistral-5-0-nano": {
+      "name": "Mistral 5.0 Nano",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    "mistral-5-flash": {
+      "name": "Mistral 5 Flash",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    "mistral-5-nano": {
+      "name": "Mistral 5 Nano",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
     },
     "mistral-code-agent-latest": {
       "name": "Mistral Code Agent Latest",
