@@ -30,7 +30,7 @@
     "provider": "gemini",
     "label": "Google Gemini",
     "website": "https://ai.google.dev/gemini-api/docs/pricing",
-    "modelCount": 44,
+    "modelCount": 49,
     "cheapestModel": {
       "slug": "gemini-2-5-flash-lite",
       "name": "Gemini 2.5 Flash Lite",
@@ -121,7 +121,7 @@
     "provider": "together_ai",
     "label": "Together AI",
     "website": "https://www.together.ai/pricing",
-    "modelCount": 29,
+    "modelCount": 30,
     "cheapestModel": {
       "slug": "together-ai-arize-ai-qwen-2-1-5b-instruct",
       "name": "arize-ai/qwen-2-1.5b-instruct",

@@ -78,9 +78,9 @@
     "modelB": "openai-gpt-6-3-astra"
   },
   {
-    "slug": "gemini-3-8-flash-vs-openai-gpt-6-3-astra",
-    "title": "Gemini 3.8 Flash vs GPT-6.3 astra",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-3-astra",
+    "title": "Gemini 4 Helium Eap vs GPT-6.3 astra",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
@@ -264,9 +264,9 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
-    "slug": "gemini-3-8-flash-vs-openai-gpt-6-2-sol",
-    "title": "Gemini 3.8 Flash vs GPT-6.2 sol",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-2-sol",
+    "title": "Gemini 4 Helium Eap vs GPT-6.2 sol",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
@@ -444,9 +444,9 @@
     "modelB": "openai-gpt-6-2-astra"
   },
   {
-    "slug": "gemini-3-8-flash-vs-openai-gpt-6-2-astra",
-    "title": "Gemini 3.8 Flash vs GPT-6.2 astra",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-2-astra",
+    "title": "Gemini 4 Helium Eap vs GPT-6.2 astra",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
@@ -618,9 +618,9 @@
     "modelB": "openai-gpt-6-1-sol"
   },
   {
-    "slug": "gemini-3-8-flash-vs-openai-gpt-6-1-sol",
-    "title": "Gemini 3.8 Flash vs GPT-6.1 sol",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-1-sol",
+    "title": "Gemini 4 Helium Eap vs GPT-6.1 sol",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "openai-gpt-6-1-sol"
   },
   {
@@ -786,9 +786,9 @@
     "modelB": "openai-gpt-6-1-terra"
   },
   {
-    "slug": "gemini-3-8-flash-vs-openai-gpt-6-1-terra",
-    "title": "Gemini 3.8 Flash vs GPT-6.1 terra",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-1-terra",
+    "title": "Gemini 4 Helium Eap vs GPT-6.1 terra",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "openai-gpt-6-1-terra"
   },
   {
@@ -948,10 +948,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-opus-5-5-vs-gemini-3-8-flash",
-    "title": "Claude Opus 5.5 vs Gemini 3.8 Flash",
+    "slug": "anthropic-claude-opus-5-5-vs-gemini-4-helium-eap",
+    "title": "Claude Opus 5.5 vs Gemini 4 Helium Eap",
     "modelA": "anthropic-claude-opus-5-5",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-deepseek-v4-pro",
@@ -1104,10 +1104,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-haiku-5-5-vs-gemini-3-8-flash",
-    "title": "Claude Haiku 5.5 vs Gemini 3.8 Flash",
+    "slug": "anthropic-claude-haiku-5-5-vs-gemini-4-helium-eap",
+    "title": "Claude Haiku 5.5 vs Gemini 4 Helium Eap",
     "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "anthropic-claude-haiku-5-5-vs-deepseek-v4-pro",
@@ -1254,10 +1254,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-sonnet-5-5-vs-gemini-3-8-flash",
-    "title": "Claude Sonnet 5.5 vs Gemini 3.8 Flash",
+    "slug": "anthropic-claude-sonnet-5-5-vs-gemini-4-helium-eap",
+    "title": "Claude Sonnet 5.5 vs Gemini 4 Helium Eap",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "anthropic-claude-sonnet-5-5-vs-deepseek-v4-pro",
@@ -1398,10 +1398,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-3-8-flash",
-    "title": "Claude Fable 5.2 vs Gemini 3.8 Flash",
+    "slug": "anthropic-claude-fable-5-2-vs-gemini-4-helium-eap",
+    "title": "Claude Fable 5.2 vs Gemini 4 Helium Eap",
     "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "anthropic-claude-fable-5-2-vs-deepseek-v4-pro",
@@ -1536,10 +1536,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-3-8-flash",
-    "title": "Claude Mythos 5.2 vs Gemini 3.8 Flash",
+    "slug": "anthropic-claude-mythos-5-2-vs-gemini-4-helium-eap",
+    "title": "Claude Mythos 5.2 vs Gemini 4 Helium Eap",
     "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "anthropic-claude-mythos-5-2-vs-deepseek-v4-pro",
@@ -1668,9 +1668,9 @@
     "modelB": "gemini-genie-4"
   },
   {
-    "slug": "gemini-3-8-flash-vs-gemini-genie-4",
-    "title": "Gemini 3.8 Flash vs Genie 4",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-gemini-genie-4",
+    "title": "Gemini 4 Helium Eap vs Genie 4",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "gemini-genie-4"
   },
   {
@@ -1794,9 +1794,9 @@
     "modelB": "gemini-4-neon"
   },
   {
-    "slug": "gemini-3-8-flash-vs-gemini-4-neon",
-    "title": "Gemini 3.8 Flash vs Gemini 4 Neon",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-gemini-4-neon",
+    "title": "Gemini 4 Helium Eap vs Gemini 4 Neon",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "gemini-4-neon"
   },
   {
@@ -1914,10 +1914,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "gemini-3-8-flash-vs-gemini-4-carbon",
-    "title": "Gemini 3.8 Flash vs Gemini 4 Carbon",
-    "modelA": "gemini-3-8-flash",
-    "modelB": "gemini-4-carbon"
+    "slug": "gemini-4-carbon-vs-gemini-4-helium-eap",
+    "title": "Gemini 4 Carbon vs Gemini 4 Helium Eap",
+    "modelA": "gemini-4-carbon",
+    "modelB": "gemini-4-helium-eap"
   },
   {
     "slug": "deepseek-v4-pro-vs-gemini-4-carbon",
@@ -2028,9 +2028,9 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "gemini-3-8-flash-vs-gemini-4-hydrogen",
-    "title": "Gemini 3.8 Flash vs Gemini 4 Hydrogen",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-gemini-4-hydrogen",
+    "title": "Gemini 4 Helium Eap vs Gemini 4 Hydrogen",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "gemini-4-hydrogen"
   },
   {
@@ -2142,111 +2142,111 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "deepseek-v4-pro-vs-gemini-3-8-flash",
-    "title": "DeepSeek V4 Pro vs Gemini 3.8 Flash",
+    "slug": "deepseek-v4-pro-vs-gemini-4-helium-eap",
+    "title": "DeepSeek V4 Pro vs Gemini 4 Helium Eap",
     "modelA": "deepseek-v4-pro",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
-    "slug": "deepseek-v3-2-vs-gemini-3-8-flash",
-    "title": "DeepSeek V3.2 vs Gemini 3.8 Flash",
+    "slug": "deepseek-v3-2-vs-gemini-4-helium-eap",
+    "title": "DeepSeek V3.2 vs Gemini 4 Helium Eap",
     "modelA": "deepseek-v3-2",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
-    "slug": "deepseek-v3-vs-gemini-3-8-flash",
-    "title": "DeepSeek V3 vs Gemini 3.8 Flash",
+    "slug": "deepseek-v3-vs-gemini-4-helium-eap",
+    "title": "DeepSeek V3 vs Gemini 4 Helium Eap",
     "modelA": "deepseek-v3",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
-    "slug": "deepseek-r1-vs-gemini-3-8-flash",
-    "title": "DeepSeek r1 vs Gemini 3.8 Flash",
+    "slug": "deepseek-r1-vs-gemini-4-helium-eap",
+    "title": "DeepSeek r1 vs Gemini 4 Helium Eap",
     "modelA": "deepseek-r1",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
-    "slug": "deepseek-coder-vs-gemini-3-8-flash",
-    "title": "DeepSeek Coder vs Gemini 3.8 Flash",
+    "slug": "deepseek-coder-vs-gemini-4-helium-eap",
+    "title": "DeepSeek Coder vs Gemini 4 Helium Eap",
     "modelA": "deepseek-coder",
-    "modelB": "gemini-3-8-flash"
+    "modelB": "gemini-4-helium-eap"
   },
   {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-7",
-    "title": "Gemini 3.8 Flash vs Grok 4.7",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-xai-grok-4-7",
+    "title": "Gemini 4 Helium Eap vs Grok 4.7",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "xai-grok-4-7"
   },
   {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-6",
-    "title": "Gemini 3.8 Flash vs Grok 4.6",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-xai-grok-4-6",
+    "title": "Gemini 4 Helium Eap vs Grok 4.6",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "xai-grok-4-6"
   },
   {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-5",
-    "title": "Gemini 3.8 Flash vs Grok 4.5",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-xai-grok-4-5",
+    "title": "Gemini 4 Helium Eap vs Grok 4.5",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-3",
-    "title": "Gemini 3.8 Flash vs Grok 4.3",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-xai-grok-4-3",
+    "title": "Gemini 4 Helium Eap vs Grok 4.3",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "xai-grok-4-3"
   },
   {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-20",
-    "title": "Gemini 3.8 Flash vs Grok 4.20",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-xai-grok-4-20",
+    "title": "Gemini 4 Helium Eap vs Grok 4.20",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "xai-grok-4-20"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-4",
-    "title": "Gemini 3.8 Flash vs Zai Glm 5.4",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-4",
+    "title": "Gemini 4 Helium Eap vs Zai Glm 5.4",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "mistral-zai-glm-5-4"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-3",
-    "title": "Gemini 3.8 Flash vs Zai Glm 5.3",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-3",
+    "title": "Gemini 4 Helium Eap vs Zai Glm 5.3",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "mistral-zai-glm-5-3"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-3-flash",
-    "title": "Gemini 3.8 Flash vs Zai Glm 5.3 Flash",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-3-flash",
+    "title": "Gemini 4 Helium Eap vs Zai Glm 5.3 Flash",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5",
-    "title": "Gemini 3.8 Flash vs Zai Glm 5",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5",
+    "title": "Gemini 4 Helium Eap vs Zai Glm 5",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-3-8-flash-vs-mistral-5-nano",
-    "title": "Gemini 3.8 Flash vs Mistral 5 Nano",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-mistral-5-nano",
+    "title": "Gemini 4 Helium Eap vs Mistral 5 Nano",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "mistral-5-nano"
   },
   {
-    "slug": "gemini-3-8-flash-vs-groq-qwen-qwen3-8-27b",
-    "title": "Gemini 3.8 Flash vs qwen/qwen3.8-27b",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-groq-qwen-qwen3-8-27b",
+    "title": "Gemini 4 Helium Eap vs qwen/qwen3.8-27b",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "groq-qwen-qwen3-8-27b"
   },
   {
-    "slug": "gemini-3-8-flash-vs-groq-openai-gpt-oss-20b",
-    "title": "Gemini 3.8 Flash vs openai/gpt-oss-20b",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-groq-openai-gpt-oss-20b",
+    "title": "Gemini 4 Helium Eap vs openai/gpt-oss-20b",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "groq-openai-gpt-oss-20b"
   },
   {
-    "slug": "gemini-3-8-flash-vs-groq-openai-gpt-oss-120b",
-    "title": "Gemini 3.8 Flash vs openai/gpt-oss-120b",
-    "modelA": "gemini-3-8-flash",
+    "slug": "gemini-4-helium-eap-vs-groq-openai-gpt-oss-120b",
+    "title": "Gemini 4 Helium Eap vs openai/gpt-oss-120b",
+    "modelA": "gemini-4-helium-eap",
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {

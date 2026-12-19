@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "events": [
+    {
+      "date": "2026-12-19",
+      "type": "new",
+      "slug": "gemini-4-helium-eap",
+      "name": "Gemini 4 Helium Eap",
+      "provider": "gemini",
+      "providerLabel": "Google Gemini",
+      "inputNew": 1.5,
+      "outputNew": 7.5
+    },
+    {
+      "date": "2026-12-19",
+      "type": "new",
+      "slug": "gemini-helium",
+      "name": "Gemini Helium",
+      "provider": "gemini",
+      "providerLabel": "Google Gemini",
+      "inputNew": 1.5,
+      "outputNew": 7.5
+    },
     {
       "date": "2026-12-18",
       "type": "new",

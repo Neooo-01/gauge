@@ -459,11 +459,11 @@
         "savingsPct": 19.0
       },
       {
-        "slug": "mistral-code-agent-latest",
-        "name": "Mistral Code Agent Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.8,
-        "savingsPct": 23.8
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -680,6 +680,13 @@
     "successorModel": "gpt-6.2-sol",
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 12.7
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -687,22 +694,15 @@
         "savingsPct": 12.7
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 12.7
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 12.7
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 12.7
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 12.7
@@ -742,6 +742,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 12.7
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -749,22 +756,15 @@
         "savingsPct": 12.7
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 12.7
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 12.7
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 12.7
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 12.7
@@ -805,6 +805,13 @@
     "successorModel": "gpt-6-luna",
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -812,22 +819,15 @@
         "savingsPct": 14.3
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 14.3
@@ -883,16 +883,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -1004,16 +1004,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -1125,16 +1125,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -3388,16 +3388,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -3451,16 +3451,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -4849,11 +4849,11 @@
         "savingsPct": 24.4
       },
       {
-        "slug": "gemini-3-1-flash-lite",
-        "name": "Gemini 3.1 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.5625,
-        "savingsPct": 50.0
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 25.3
       }
     ]
   },
@@ -5252,12 +5252,144 @@
     ]
   },
   {
+    "id": "gemini/gemini-4-helium-eap",
+    "slug": "gemini-4-helium-eap",
+    "name": "Gemini 4 Helium Eap",
+    "provider": "gemini",
+    "providerLabel": "Google Gemini",
+    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+    "mode": "chat",
+    "inputPer1M": 1.5,
+    "outputPer1M": 7.5,
+    "blendedPer1M": 3.0,
+    "cacheReadPer1M": 0.075,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": 0.75,
+    "batchOutputPer1M": 3.75,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "rpm": 2000.0,
+    "tpm": 800000.0,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Web Search",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "mistral-zai-glm-5-4",
+        "name": "Zai Glm 5.4",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 2.15,
+        "savingsPct": 28.3
+      },
+      {
+        "slug": "openai-gpt-6-1-terra",
+        "name": "GPT-6.1 terra",
+        "providerLabel": "OpenAI",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "anthropic-claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      }
+    ]
+  },
+  {
     "id": "gemini/gemini-4-hydrogen",
     "slug": "gemini-4-hydrogen",
     "name": "Gemini 4 Hydrogen",
     "provider": "gemini",
     "providerLabel": "Google Gemini",
     "providerWebsite": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+    "mode": "chat",
+    "inputPer1M": 1.5,
+    "outputPer1M": 7.5,
+    "blendedPer1M": 3.0,
+    "cacheReadPer1M": 0.075,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": 0.75,
+    "batchOutputPer1M": 3.75,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "rpm": 2000.0,
+    "tpm": 800000.0,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Web Search",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "mistral-zai-glm-5-4",
+        "name": "Zai Glm 5.4",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 2.15,
+        "savingsPct": 28.3
+      },
+      {
+        "slug": "openai-gpt-6-1-terra",
+        "name": "GPT-6.1 terra",
+        "providerLabel": "OpenAI",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "anthropic-claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "providerLabel": "Anthropic",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      },
+      {
+        "slug": "gemini-robotics-er-2-preview",
+        "name": "Gemini Robotics Er 2 Preview",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 2.0,
+        "savingsPct": 33.3
+      }
+    ]
+  },
+  {
+    "id": "gemini/gemini-helium",
+    "slug": "gemini-helium",
+    "name": "Gemini Helium",
+    "provider": "gemini",
+    "providerLabel": "Google Gemini",
+    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
     "mode": "chat",
     "inputPer1M": 1.5,
     "outputPer1M": 7.5,
@@ -5354,6 +5486,13 @@
     "successorModel": "gemini/gemini-3.6-flash",
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -5361,22 +5500,15 @@
         "savingsPct": 11.1
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 11.1
@@ -5413,6 +5545,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -5420,22 +5559,15 @@
         "savingsPct": 11.1
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 11.1
@@ -5474,6 +5606,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -5481,22 +5620,15 @@
         "savingsPct": 11.1
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 11.1
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 11.1
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 11.1
@@ -5820,6 +5952,64 @@
         "providerLabel": "Anthropic",
         "blendedPer1M": 4.0,
         "savingsPct": 11.1
+      }
+    ]
+  },
+  {
+    "id": "gemini/gemini-2.5-pro-preview-tts",
+    "slug": "gemini-2-5-pro-preview-tts",
+    "name": "Gemini 2.5 Pro Preview Tts",
+    "provider": "gemini",
+    "providerLabel": "Google Gemini",
+    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
+    "mode": "chat",
+    "inputPer1M": 1.0,
+    "outputPer1M": 20.0,
+    "blendedPer1M": 5.75,
+    "cacheReadPer1M": 0.125,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": 0.5,
+    "batchOutputPer1M": 10.0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 16384,
+    "rpm": 10000,
+    "tpm": 10000000,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Prompt Caching"
+    ],
+    "deprecationDate": "2027-01-30",
+    "successorModel": "gemini/gemini-3.8-flash-tts",
+    "cheaperAlternatives": [
+      {
+        "slug": "openai-gpt-5-2",
+        "name": "GPT-5.2",
+        "providerLabel": "OpenAI",
+        "blendedPer1M": 4.8125,
+        "savingsPct": 16.3
+      },
+      {
+        "slug": "openai-gpt-5-6-terra",
+        "name": "GPT-5.6 terra",
+        "providerLabel": "OpenAI",
+        "blendedPer1M": 4.5,
+        "savingsPct": 21.7
+      },
+      {
+        "slug": "gemini-3-1-pro-preview",
+        "name": "Gemini 3.1 Pro Preview",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 4.5,
+        "savingsPct": 21.7
+      },
+      {
+        "slug": "gemini-3-1-pro-preview-customtools",
+        "name": "Gemini 3.1 Pro Preview Customtools",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 4.5,
+        "savingsPct": 21.7
       }
     ]
   },
@@ -6248,11 +6438,11 @@
         "savingsPct": 11.5
       },
       {
-        "slug": "mistral-code-agent-latest",
-        "name": "Mistral Code Agent Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.8,
-        "savingsPct": 16.7
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 12.5
       }
     ]
   },
@@ -8691,11 +8881,11 @@
         "savingsPct": 19.0
       },
       {
-        "slug": "gemini-3-1-flash-lite",
-        "name": "Gemini 3.1 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.5625,
-        "savingsPct": 46.4
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -8753,11 +8943,11 @@
         "savingsPct": 19.0
       },
       {
-        "slug": "gemini-3-1-flash-lite",
-        "name": "Gemini 3.1 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.5625,
-        "savingsPct": 46.4
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -8815,11 +9005,11 @@
         "savingsPct": 19.0
       },
       {
-        "slug": "gemini-3-1-flash-lite",
-        "name": "Gemini 3.1 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.5625,
-        "savingsPct": 46.4
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -10349,11 +10539,11 @@
         "savingsPct": 15.0
       },
       {
-        "slug": "mistral-code-agent-latest",
-        "name": "Mistral Code Agent Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.8,
-        "savingsPct": 20.0
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 16.0
       }
     ]
   },
@@ -10446,6 +10636,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -10453,22 +10650,15 @@
         "savingsPct": 14.3
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 14.3
@@ -10505,6 +10695,13 @@
     "successorModel": null,
     "cheaperAlternatives": [
       {
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "gemini-4-hydrogen",
         "name": "Gemini 4 Hydrogen",
         "providerLabel": "Google Gemini",
@@ -10512,22 +10709,15 @@
         "savingsPct": 14.3
       },
       {
+        "slug": "gemini-helium",
+        "name": "Gemini Helium",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 3.0,
+        "savingsPct": 14.3
+      },
+      {
         "slug": "xai-grok-4-5",
         "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-6",
-        "name": "Grok 4.6",
-        "providerLabel": "xAI (Grok)",
-        "blendedPer1M": 3.0,
-        "savingsPct": 14.3
-      },
-      {
-        "slug": "xai-grok-4-7",
-        "name": "Grok 4.7",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 3.0,
         "savingsPct": 14.3
@@ -11525,6 +11715,68 @@
     ]
   },
   {
+    "id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+    "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+    "provider": "together_ai",
+    "providerLabel": "Together AI",
+    "providerWebsite": "https://api.together.ai/v1/models",
+    "mode": "chat",
+    "inputPer1M": 0.48,
+    "outputPer1M": 1.92,
+    "blendedPer1M": 0.84,
+    "cacheReadPer1M": 0.0096,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "gemini-3-1-flash-lite",
+        "name": "Gemini 3.1 Flash Lite",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 0.5625,
+        "savingsPct": 33.0
+      },
+      {
+        "slug": "deepseek-flash",
+        "name": "DeepSeek Flash",
+        "providerLabel": "DeepSeek",
+        "blendedPer1M": 0.525,
+        "savingsPct": 37.5
+      },
+      {
+        "slug": "mistral-deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4 1 Flash 1017",
+        "providerLabel": "Mistral AI",
+        "blendedPer1M": 0.525,
+        "savingsPct": 37.5
+      },
+      {
+        "slug": "together-ai-thinkingmachines-inkling-2-small",
+        "name": "thinkingmachines/Inkling-2-Small",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.475,
+        "savingsPct": 43.5
+      }
+    ]
+  },
+  {
     "id": "together-ai-41.1b-80b",
     "slug": "together-ai-41-1b-80b",
     "name": "together-ai-41.1b-80b",
@@ -11634,11 +11886,11 @@
         "savingsPct": 19.0
       },
       {
-        "slug": "gemini-3-1-flash-lite",
-        "name": "Gemini 3.1 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.5625,
-        "savingsPct": 46.4
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-fast",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.84,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -12115,16 +12367,16 @@
         "savingsPct": 15.6
       },
       {
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen",
+        "slug": "gemini-4-helium-eap",
+        "name": "Gemini 4 Helium Eap",
         "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       },
       {
-        "slug": "xai-grok-4-5",
-        "name": "Grok 4.5",
-        "providerLabel": "xAI (Grok)",
+        "slug": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "providerLabel": "Google Gemini",
         "blendedPer1M": 3.0,
         "savingsPct": 25.0
       }
@@ -20140,6 +20392,41 @@
     "cheaperAlternatives": []
   },
   {
+    "id": "gemini-2.5-flash-preview-tts",
+    "slug": "gemini-2-5-flash-preview-tts",
+    "name": "Gemini 2.5 Flash Preview Tts",
+    "provider": "gemini",
+    "providerLabel": "Google Gemini",
+    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
+    "mode": "audio_speech",
+    "inputPer1M": 0.5,
+    "outputPer1M": 10.0,
+    "blendedPer1M": 2.875,
+    "cacheReadPer1M": null,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": 0.25,
+    "batchOutputPer1M": 5.0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 16384,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [],
+    "deprecationDate": "2027-01-30",
+    "successorModel": "gemini/gemini-3.8-flash-tts",
+    "cheaperAlternatives": [
+      {
+        "slug": "gemini-3-8-flash-lite-tts",
+        "name": "Gemini 3.8 Flash Lite Tts",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 1.875,
+        "savingsPct": 34.8
+      }
+    ]
+  },
+  {
     "id": "gemini/gemini-live-duplex-1",
     "slug": "gemini-live-duplex-1",
     "name": "Gemini Live Duplex 1",
@@ -20278,6 +20565,55 @@
         "providerLabel": "Google Gemini",
         "blendedPer1M": 2.8125,
         "savingsPct": 50.0
+      }
+    ]
+  },
+  {
+    "id": "gemini/gemini-3.1-flash-tts-preview",
+    "slug": "gemini-3-1-flash-tts-preview",
+    "name": "Gemini 3.1 Flash Tts Preview",
+    "provider": "gemini",
+    "providerLabel": "Google Gemini",
+    "providerWebsite": "https://ai.google.dev/gemini-api/docs/pricing",
+    "mode": "audio_speech",
+    "inputPer1M": 1.0,
+    "outputPer1M": 20.0,
+    "blendedPer1M": 5.75,
+    "cacheReadPer1M": null,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": 0.5,
+    "batchOutputPer1M": 10.0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 16384,
+    "rpm": 10,
+    "tpm": 4000000,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [],
+    "deprecationDate": "2027-01-30",
+    "successorModel": "gemini/gemini-3.8-flash-tts",
+    "cheaperAlternatives": [
+      {
+        "slug": "gemini-2-5-flash-preview-tts",
+        "name": "Gemini 2.5 Flash Preview Tts",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 2.875,
+        "savingsPct": 50.0
+      },
+      {
+        "slug": "gemini-3-8-flash-tts",
+        "name": "Gemini 3.8 Flash Tts",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 2.625,
+        "savingsPct": 54.3
+      },
+      {
+        "slug": "gemini-3-8-flash-lite-tts",
+        "name": "Gemini 3.8 Flash Lite Tts",
+        "providerLabel": "Google Gemini",
+        "blendedPer1M": 1.875,
+        "savingsPct": 67.4
       }
     ]
   },
