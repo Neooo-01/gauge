@@ -55,6 +55,8 @@ jobs:
       AFF_MAXCLOUDON_URL: ${{ vars.AFF_MAXCLOUDON_URL }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # newest commit, even if this run waited behind another one
 
       # ubuntu-latest already has Python 3.12; the sync uses only the standard library
       - name: Fetch today's prices and record changes
@@ -139,7 +141,7 @@ jobs:
             echo "No data changes."
           else
             git commit -q -m "Daily prices $(date -u +%F) [skip ci]"
-            git pull -q --rebase origin main
+            git pull -q --rebase -X theirs origin main # on a clash, keep today's data
             git push -q origin HEAD:main
             if [ "$HAS_MAIN_PUSH" = "true" ]; then
               git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
