@@ -1,6 +1,7 @@
 /**
  * Senders for the channels that have a free posting API.
- * Each returns { ok: true, url } or { ok: false, error }. Credentials come from .env only.
+ * Each returns { ok: true, url } or { ok: false, error }. Credentials come from
+ * GitHub secrets (daily job) or .env (your computer).
  */
 
 export const API_CHANNELS = ['bluesky', 'mastodon', 'telegram'];
@@ -94,11 +95,4 @@ export async function sendTo(channel, text, env, opts = {}) {
   } catch (err) {
     return { ok: false, error: `${channel}: ${err.message}` };
   }
-}
-
-/** Compose links for channels without a free API: one click opens the post, ready to publish. */
-export function composeUrl(channel, text) {
-  if (channel === 'x') return `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
-  if (channel === 'linkedin') return `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
-  return '';
 }

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { extractUrlsFromXml, chunkArray, diffUrls, submitBatch, changedUrls } from '../scripts/submit_indexnow.mjs';
 
 test('extractUrlsFromXml parses <loc> tags cleanly', () => {
-  const xml = `<?xml version="1.0"?><urlset><url><loc>https://gauge.pages.dev/</loc></url><url><loc>https://gauge.pages.dev/models/</loc></url></urlset>`;
+  const xml = `<?xml version="1.0"?><urlset><url><loc>https://gaugeai.pages.dev/</loc></url><url><loc>https://gaugeai.pages.dev/models/</loc></url></urlset>`;
   const urls = extractUrlsFromXml(xml);
   assert.deepEqual(urls, [
-    'https://gauge.pages.dev/',
-    'https://gauge.pages.dev/models/',
+    'https://gaugeai.pages.dev/',
+    'https://gaugeai.pages.dev/models/',
   ]);
 });
 
@@ -28,10 +28,10 @@ test('diffUrls filters out previously submitted URLs', () => {
 
 test('submitBatch dryRun returns structured summary without network calls', async () => {
   const res = await submitBatch({
-    host: 'gauge.pages.dev',
+    host: 'gaugeai.pages.dev',
     key: 'testkey123456',
-    keyLocation: 'https://gauge.pages.dev/testkey123456.txt',
-    urlList: ['https://gauge.pages.dev/'],
+    keyLocation: 'https://gaugeai.pages.dev/testkey123456.txt',
+    urlList: ['https://gaugeai.pages.dev/'],
     dryRun: true,
   });
   assert.equal(res.status, 200);
@@ -46,8 +46,8 @@ test('changedUrls resubmits pages whose price changed today', () => {
     { date: '2026-12-14', type: 'price', slug: 'odd', review: true },
     { date: '2026-12-13', type: 'new', slug: 'old' },
   ] };
-  assert.deepEqual(changedUrls(changes, 'https://gauge.pages.dev/', '2026-12-14').sort(), [
-    'https://gauge.pages.dev/', 'https://gauge.pages.dev/changes/', 'https://gauge.pages.dev/models/a/',
+  assert.deepEqual(changedUrls(changes, 'https://gaugeai.pages.dev/', '2026-12-14').sort(), [
+    'https://gaugeai.pages.dev/', 'https://gaugeai.pages.dev/changes/', 'https://gaugeai.pages.dev/models/a/',
   ]);
-  assert.deepEqual(changedUrls(changes, 'https://gauge.pages.dev', '2026-12-20'), []);
+  assert.deepEqual(changedUrls(changes, 'https://gaugeai.pages.dev', '2026-12-20'), []);
 });

@@ -72,6 +72,7 @@ const synced = new Date(stats.syncedAt).toLocaleDateString('en-US', { month: 'sh
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {process.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={process.env.PUBLIC_GOOGLE_VERIFICATION} />}
     <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: AI price changes`} href="/rss.xml" />
@@ -113,9 +114,8 @@ const synced = new Date(stats.syncedAt).toLocaleDateString('en-US', { month: 'sh
       <div class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
         <a href="/" class="group flex items-center gap-2 text-[1.05rem] font-semibold tracking-tight" aria-label="Gauge home">
           <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
-            <path d="M4 22a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-            <path d="M16 22 L24 11" stroke="var(--c-signal)" stroke-width="3" stroke-linecap="round" class="origin-[16px_22px] transition-transform duration-500 ease-[var(--ease-needle)] group-hover:-rotate-[70deg]" />
-            <circle cx="16" cy="22" r="2.6" fill="currentColor" />
+            <path d="M21.4 5.8A11.5 11.5 0 1 0 27.5 16" fill="none" stroke="currentColor" stroke-width="4" />
+            <path d="M16 16L27.7 9.2" stroke="var(--c-signal)" stroke-width="4" class="origin-[16px_16px] transition-transform duration-500 ease-[var(--ease-needle)] group-hover:rotate-[30deg]" />
           </svg>
           Gauge
         </a>

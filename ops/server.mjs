@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Gauge daily console.  `npm run today`
+ * Optional console.  `npm run today`
  *
- * Pulls the latest prices, builds today's posts, and serves a private page on
- * http://127.0.0.1:4777 with one "Send all" button. Only listens on localhost.
+ * GitHub Actions posts every day by itself (ops/social.mjs). This private page on
+ * http://127.0.0.1:4777 shows what went out, and can send anything that didn't.
  */
 
 import fs from 'node:fs';
@@ -12,14 +12,15 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildDailyPosts, render } from './posts.mjs';
-import { API_CHANNELS, channelConfigured, composeUrl, sendTo } from './send.mjs';
+import { API_CHANNELS, channelConfigured, sendTo } from './send.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GEN = path.join(ROOT, 'src', 'data', 'generated');
 const HIST = path.join(ROOT, 'src', 'data', 'history');
 const STATE_FILE = path.join(ROOT, 'data', 'ops', 'sent.json');
 const PORT = Number(process.env.GAUGE_OPS_PORT || 4777);
-const MANUAL_CHANNELS = ['x', 'linkedin'];
+/** What the daily job has posted. Committed, so it never posts the same thing twice. */
+export const SENT_FILE = path.join(ROOT, 'data', 'social_sent.json');
 
 export function parseEnv(text) {
   const out = {};
@@ -49,8 +50,12 @@ const readJson = (file, fallback) => {
   }
 };
 
-export function loadState(file = STATE_FILE) {
-  return readJson(file, {});
+/** Local sends plus what the daily job posted, so the console never repeats a post. */
+export function loadState(file = STATE_FILE, sentFile = SENT_FILE) {
+  const local = readJson(file, {});
+  const merged = { ...local };
+  for (const [id, chans] of Object.entries(readJson(sentFile, {}))) merged[id] = { ...local[id], ...chans };
+  return merged;
 }
 
 export function saveState(state, file = STATE_FILE) {
@@ -78,7 +83,7 @@ export function buildToday({ env, state, today = todayLocal(), root = ROOT }) {
   };
   const stats = readJson(path.join(gen, 'stats.json'), {});
   const events = readJson(path.join(hist, 'changes.json'), { events: [] }).events;
-  const site = (env.SITE_URL || 'https://gauge.pages.dev').replace(/\/+$/, '');
+  const site = (env.SITE_URL || 'https://gaugeai.pages.dev').replace(/\/+$/, '');
   const cDate = changeDate(events, today);
   const { posts: changePosts, held } = buildDailyPosts({ events, data, date: cDate, site });
   // Change posts use the event date; the evergreen post always uses today
@@ -86,11 +91,10 @@ export function buildToday({ env, state, today = todayLocal(), root = ROOT }) {
   const { posts: todays } = buildDailyPosts({ events: [], data, date: today, site });
   posts.push(...todays);
 
-  const channels = [...API_CHANNELS.map((c) => ({ id: c, api: true, ready: channelConfigured(c, env) })), ...MANUAL_CHANNELS.map((c) => ({ id: c, api: false, ready: true }))];
+  const channels = API_CHANNELS.map((c) => ({ id: c, ready: channelConfigured(c, env) }));
   const out = posts.map((p) => ({
     ...p,
     renders: Object.fromEntries(channels.map((c) => [c.id, render(p, c.id)])),
-    compose: Object.fromEntries(MANUAL_CHANNELS.map((c) => [c, composeUrl(c, render(p, c))])),
     status: state[p.id] || {},
   }));
 
@@ -99,7 +103,7 @@ export function buildToday({ env, state, today = todayLocal(), root = ROOT }) {
   const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
   const dom = Number(today.slice(8, 10));
   const checklist = [
-    { id: 'posts', label: "Send today's posts", done: out.every((p) => channels.filter((c) => c.ready && c.api).every((c) => p.status[c.id]?.ok)) },
+    { id: 'posts', label: "Send today's posts", done: out.every((p) => channels.filter((c) => c.ready).every((c) => p.status[c.id]?.ok)) },
     {
       id: 'data',
       label: ageHours < 36 ? 'Prices are up to date' : `Prices last updated ${syncedAt.slice(0, 10) || 'never'}: check the GitHub Actions run`,
@@ -108,7 +112,7 @@ export function buildToday({ env, state, today = todayLocal(), root = ROOT }) {
     },
     ...(weekday === 1 ? [{ id: 'gsc', label: 'Monday: look at Search Console > Performance (2 min)', done: false, link: 'https://search.google.com/search-console' }] : []),
     ...(dom === 1 ? [{ id: 'payouts', label: '1st of the month: check ad and partner dashboards', done: false }] : []),
-    ...API_CHANNELS.filter((c) => !channelConfigured(c, env)).map((c) => ({ id: `setup-${c}`, label: `Connect ${c[0].toUpperCase() + c.slice(1)}: add its keys to .env (see README)`, done: false })),
+    ...API_CHANNELS.filter((c) => !channelConfigured(c, env)).map((c) => ({ id: `setup-${c}`, label: `Connect ${c[0].toUpperCase() + c.slice(1)}: add its keys to .env (see TODO.md)`, done: false })),
   ];
 
   return { today, site, syncedAt, posts: out, held, channels, checklist, counts: stats.counts || {} };
@@ -124,7 +128,7 @@ function pull() {
   }
 }
 
-async function sendPost(post, channelIds, env, state) {
+export async function sendPost(post, channelIds, env, state, { save = saveState, fetchImpl } = {}) {
   const results = {};
   for (const ch of channelIds) {
     if (state[post.id]?.[ch]?.ok) {
@@ -132,10 +136,10 @@ async function sendPost(post, channelIds, env, state) {
       continue;
     }
     const text = post.renders[ch];
-    const res = await sendTo(ch, text, env, { idempotencyKey: `${post.id}-${ch}` });
+    const res = await sendTo(ch, text, env, { idempotencyKey: `${post.id}-${ch}`, fetchImpl });
     results[ch] = { ...res, at: new Date().toISOString() };
     state[post.id] = { ...(state[post.id] || {}), [ch]: results[ch] };
-    saveState(state);
+    save(state);
   }
   return results;
 }
@@ -182,7 +186,7 @@ export function createServer({ env = loadEnv(), pullNote = '' } = {}) {
     if (req.method === 'POST' && url.pathname === '/api/send') {
       const body = await readBody(req);
       const day = buildToday({ env, state });
-      const ready = day.channels.filter((c) => c.api && c.ready).map((c) => c.id);
+      const ready = day.channels.filter((c) => c.ready).map((c) => c.id);
       const targets = day.posts.filter((p) => !body.postId || p.id === body.postId);
       const edits = body.edits || {};
       const results = {};
@@ -194,13 +198,6 @@ export function createServer({ env = loadEnv(), pullNote = '' } = {}) {
       return send(200, { results, day: buildToday({ env, state: loadState() }) });
     }
 
-    if (req.method === 'POST' && url.pathname === '/api/mark') {
-      const body = await readBody(req);
-      if (!body.postId || !body.channel) return send(400, { error: 'postId and channel required' });
-      state[body.postId] = { ...(state[body.postId] || {}), [body.channel]: { ok: true, manual: true, at: new Date().toISOString() } };
-      saveState(state);
-      return send(200, { day: buildToday({ env, state }) });
-    }
     return send(404, { error: 'not found' });
   });
 }

@@ -1,4 +1,4 @@
-const rawUrl = (import.meta.env.SITE as string | undefined) || 'https://gauge.pages.dev';
+const rawUrl = (import.meta.env.SITE as string | undefined) || 'https://gaugeai.pages.dev';
 
 export const SITE = {
   name: 'Gauge',

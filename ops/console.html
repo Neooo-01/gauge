@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gauge: today</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111418'/%3E%3Cpath d='M5 22a11 11 0 0 1 22 0' fill='none' stroke='%23f4f2ec' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 22 L23 12' stroke='%23ff5b1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111418'/%3E%3Cpath d='M20.5 7.5A9.6 9.6 0 1 0 25.6 16' fill='none' stroke='%23f4f2ec' stroke-width='3.6'/%3E%3Cpath d='M16 16L25.9 10.3' stroke='%23ff5b1f' stroke-width='3.6'/%3E%3C/svg%3E" />
 <style>
   :root {
     --ink: #111418; --bone: #f4f2ec; --signal: #ff5b1f;
@@ -67,7 +67,7 @@
   .box { width: 18px; height: 18px; flex: none; border: 1.5px solid var(--muted); border-radius: 5px; display: inline-grid; place-items: center; transform: translateY(3px); }
   .box.done { background: var(--text); border-color: var(--text); color: var(--bg); }
   .err-text { color: var(--signal-ink); font-size: .85rem; margin-top: 8px; }
-  .needle { transform-origin: 16px 22px; transition: transform 1s var(--spring); transform: rotate(-70deg); }
+  .needle { transform-origin: 16px 16px; transition: transform 1s var(--spring); transform: rotate(30deg); }
   .done-all .needle { transform: rotate(0deg); }
   .held { border-left: 3px solid var(--signal); padding-left: 12px; margin-top: 10px; }
   a { color: inherit; }
@@ -77,7 +77,7 @@
 <body>
 <main id="app">
   <header>
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="needle" d="M16 22 L24 11" stroke="#ff5b1f" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22" r="2.6" fill="currentColor"/></svg>
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.4 5.8A11.5 11.5 0 1 0 27.5 16" fill="none" stroke="currentColor" stroke-width="4"/><path class="needle" d="M16 16L27.7 9.2" stroke="#ff5b1f" stroke-width="4"/></svg>
     Gauge
     <span class="muted" style="font-weight:400;margin-left:auto" id="meta"></span>
   </header>
@@ -102,7 +102,7 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const NAMES = { bluesky: 'Bluesky', mastodon: 'Mastodon', telegram: 'Telegram', x: 'X', linkedin: 'LinkedIn' };
+  const NAMES = { bluesky: 'Bluesky', mastodon: 'Mastodon', telegram: 'Telegram' };
   const tick = '<svg class="check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let day = null;
   const selected = {};
@@ -114,18 +114,14 @@
     return res.json();
   };
 
-  const apiReady = () => day.channels.filter((c) => c.api && c.ready).map((c) => c.id);
+  const apiReady = () => day.channels.filter((c) => c.ready).map((c) => c.id);
   const pending = () => day.posts.filter((p) => apiReady().some((c) => !p.status[c]?.ok));
 
   function pill(post, ch, busy) {
     const st = post.status[ch.id];
-    if (!ch.api) {
-      if (st?.ok) return `<span class="pill ok">${tick} ${NAMES[ch.id]}</span>`;
-      return `<a class="pill" href="${esc(post.compose[ch.id])}" target="_blank" rel="noopener" data-manual="${esc(post.id)}|${ch.id}"><span class="dot"></span> Open in ${NAMES[ch.id]}</a>`;
-    }
+    if (st?.ok) return st.url ? `<a class="pill ok" href="${esc(st.url)}" target="_blank" rel="noopener">${tick} ${NAMES[ch.id]}</a>` : `<span class="pill ok">${tick} ${NAMES[ch.id]}</span>`;
     if (!ch.ready) return `<span class="pill off" title="Add keys to .env"><span class="dot"></span> ${NAMES[ch.id]} not connected</span>`;
     if (busy) return `<span class="pill busy"><span class="dot"></span> ${NAMES[ch.id]}</span>`;
-    if (st?.ok) return st.url ? `<a class="pill ok" href="${esc(st.url)}" target="_blank" rel="noopener">${tick} ${NAMES[ch.id]}</a>` : `<span class="pill ok">${tick} ${NAMES[ch.id]}</span>`;
     if (st && !st.ok) return `<span class="pill err" title="${esc(st.error)}"><span class="dot"></span> ${NAMES[ch.id]} failed</span>`;
     return `<span class="pill"><span class="dot"></span> ${NAMES[ch.id]}</span>`;
   }
@@ -138,14 +134,14 @@
     const d = new Date(day.today + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     $('#meta').textContent = d;
     $('#headline').textContent = !ready.length
-      ? 'Connect a channel to start'
+      ? "Today's posts"
       : allDone ? "You're done for today" : `${left} post${left === 1 ? '' : 's'} ready to go`;
     const age = day.syncedAt ? Math.round((Date.now() - Date.parse(day.syncedAt)) / 3600000) : null;
     $('#sub').textContent = `Prices checked ${age === null ? 'never' : age < 1 ? 'under an hour ago' : `${age} hours ago`}. ${day.pullNote ? day.pullNote[0].toUpperCase() + day.pullNote.slice(1) + '.' : ''}`;
     const btn = $('#send-all');
     btn.disabled = busy || !left || !ready.length;
     btn.textContent = busy ? 'Sending…' : allDone ? 'All sent' : ready.length ? `Send all to ${ready.map((c) => NAMES[c]).join(', ')}` : 'Send all';
-    $('#send-note').textContent = !ready.length ? 'Add Bluesky, Mastodon or Telegram keys to .env, then restart.' : allDone ? 'X and LinkedIn are one click each below.' : '';
+    $('#send-note').textContent = !ready.length ? 'GitHub posts these every morning. To send from here too, add the keys to .env.' : allDone ? '' : '';
 
     $('#posts').innerHTML = day.posts.map((p, i) => {
       const tab = selected[p.id] || day.channels.find((c) => c.ready)?.id || 'bluesky';
@@ -156,7 +152,7 @@
         <div class="tabs" role="tablist">${day.channels.map((c) => `<button class="tab" role="tab" aria-selected="${c.id === tab}" data-tab="${esc(p.id)}|${c.id}">${NAMES[c.id]}</button>`).join('')}</div>
         <textarea class="preview" data-edit="${esc(p.id)}|${tab}" aria-label="Post text for ${NAMES[tab]}">${esc(text)}</textarea>
         <div class="muted" style="font-size:.8rem;margin-top:4px">${[...text].length} characters. Edits apply to this channel only.</div>
-        <div class="pills">${day.channels.map((c) => pill(p, c, busy && c.api && c.ready && !p.status[c.id]?.ok)).join('')}</div>
+        <div class="pills">${day.channels.map((c) => pill(p, c, busy && c.ready && !p.status[c.id]?.ok)).join('')}</div>
         ${errors}
       </article>`;
     }).join('') || '<p class="card muted">No posts today.</p>';
@@ -173,12 +169,6 @@
       selected[id] = ch;
       render();
       return;
-    }
-    const m = e.target.closest('[data-manual]');
-    if (m) {
-      const [postId, channel] = m.dataset.manual.split('|');
-      // The compose window opens via the link; record it as done so the list stays honest
-      setTimeout(async () => { day = (await api('/api/mark', { postId, channel })).day; render(); }, 400);
     }
   });
 

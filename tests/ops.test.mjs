@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { buildDailyPosts, changePost, evergreenPost, render, LIMITS, money, dayIndex } from '../ops/posts.mjs';
-import { linkFacets, sendTo, composeUrl, channelConfigured } from '../ops/send.mjs';
+import { buildDailyPosts, changePost, evergreenPost, buildLinkedInWeek, render, LIMITS, money, dayIndex } from '../ops/posts.mjs';
+import { linkFacets, sendTo, channelConfigured } from '../ops/send.mjs';
 import { parseEnv, buildToday, changeDate, createServer } from '../ops/server.mjs';
+import { postToday } from '../ops/social.mjs';
+import { mondayOf, toMarkdown } from '../ops/linkedin.mjs';
 
-const site = 'https://gauge.pages.dev';
+const site = 'https://gaugeai.pages.dev';
 const ev = (o) => ({ date: '2026-12-14', type: 'price', slug: 's', name: 'Model', provider: 'openai', providerLabel: 'OpenAI', inputOld: 2, inputNew: 1, outputOld: 8, outputNew: 4, changePct: -50, review: false, ...o });
 const models = [
   { slug: 'a', name: 'GPT-5', provider: 'openai', providerLabel: 'OpenAI', mode: 'chat', inputPer1M: 1.25, outputPer1M: 10, blendedPer1M: 3.4, maxInputTokens: 1_000_000 },
@@ -36,7 +38,7 @@ test('changePost lists cuts first and links digests to the change log', () => {
   const { post } = changePost([ev({ slug: 'up', changePct: 20, name: 'Up' }), ev({ slug: 'down', name: 'Down' }), ev({ type: 'new', slug: 'n', name: 'New one' })], '2026-12-14', site);
   assert.match(post.lines[0], /^Down/);
   assert.equal(post.link, `${site}/changes/`);
-  assert.match(post.head, /3 AI API price changes today, 1 cut/);
+  assert.match(post.head, /^AI API prices, 14 Dec: 1 price cut, 1 price increase, 1 new model$/);
 });
 
 test('changePost is empty on quiet days', () => {
@@ -59,7 +61,7 @@ test('render keeps every channel inside its limit and keeps the link', () => {
   const long = { id: 'p', kind: 'changes', head: 'Big day', lines: Array.from({ length: 40 }, (_, i) => `Model number ${i} changed its price by a lot today`), link: `${site}/changes/`, tags: ['AI', 'LLM'] };
   for (const ch of Object.keys(LIMITS)) {
     const text = render(long, ch);
-    const size = ch === 'x' ? [...text].length - long.link.length + 23 : [...text].length;
+    const size = [...text].length;
     assert.ok(size <= LIMITS[ch], `${ch} is ${size}`);
     assert.ok(text.includes(long.link), `${ch} keeps link`);
   }
@@ -75,10 +77,10 @@ test('buildDailyPosts gives a change post plus an evergreen one', () => {
 });
 
 test('linkFacets uses UTF-8 byte offsets', () => {
-  const text = 'Prix réduit → https://gauge.pages.dev/x/ ok';
+  const text = 'Prix réduit → https://gaugeai.pages.dev/x/ ok';
   const [f] = linkFacets(text);
   const bytes = new TextEncoder().encode(text);
-  assert.equal(new TextDecoder().decode(bytes.slice(f.index.byteStart, f.index.byteEnd)), 'https://gauge.pages.dev/x/');
+  assert.equal(new TextDecoder().decode(bytes.slice(f.index.byteStart, f.index.byteEnd)), 'https://gaugeai.pages.dev/x/');
 });
 
 test('sendTo posts to Bluesky, Mastodon and Telegram with the right calls', async () => {
@@ -92,7 +94,7 @@ test('sendTo posts to Bluesky, Mastodon and Telegram with the right calls', asyn
     return new Response('nope', { status: 404 });
   };
   const env = { BLUESKY_HANDLE: 'me.bsky.social', BLUESKY_APP_PASSWORD: 'p', MASTODON_INSTANCE: 'https://m.social/', MASTODON_TOKEN: 't', TELEGRAM_BOT_TOKEN: 'b', TELEGRAM_CHAT_ID: '@chan' };
-  const b = await sendTo('bluesky', 'hi https://gauge.pages.dev/', env, { fetchImpl: fake });
+  const b = await sendTo('bluesky', 'hi https://gaugeai.pages.dev/', env, { fetchImpl: fake });
   assert.deepEqual(b, { ok: true, url: 'https://bsky.app/profile/me.bsky.social/post/abc' });
   assert.equal(calls[1].body.record.facets.length, 1);
   const m = await sendTo('mastodon', 'hi', env, { fetchImpl: fake, idempotencyKey: 'k' });
@@ -112,11 +114,9 @@ test('sendTo reports failures instead of throwing', async () => {
   assert.equal(boom.ok, false);
 });
 
-test('channelConfigured and composeUrl', () => {
+test('channelConfigured', () => {
   assert.equal(channelConfigured('bluesky', {}), false);
   assert.equal(channelConfigured('telegram', { TELEGRAM_BOT_TOKEN: 'a', TELEGRAM_CHAT_ID: 'b' }), true);
-  assert.match(composeUrl('x', 'a b'), /^https:\/\/x\.com\/intent\/post\?text=a%20b$/);
-  assert.match(composeUrl('linkedin', 'hi'), /linkedin\.com/);
 });
 
 test('parseEnv handles comments, quotes and blank lines', () => {
@@ -149,11 +149,64 @@ test('buildToday assembles posts, channel readiness and checklist', () => {
   assert.equal(day.channels.find((c) => c.id === 'bluesky').ready, true);
   assert.equal(day.channels.find((c) => c.id === 'mastodon').ready, false);
   assert.ok(day.posts[0].renders.bluesky.length <= 300);
-  assert.ok(day.posts[0].compose.x.startsWith('https://x.com/'));
   assert.ok(day.checklist.find((c) => c.id === 'data').done);
   assert.ok(day.checklist.some((c) => c.id === 'setup-mastodon'));
   const done = buildToday({ env, state: Object.fromEntries(day.posts.map((p) => [p.id, { bluesky: { ok: true } }])), today: '2026-12-14', root });
   assert.ok(done.checklist.find((c) => c.id === 'posts').done);
+});
+
+test('changePost counts "5" and "5.0" aliases once', () => {
+  const { post } = changePost([ev({ type: 'new', slug: 'a', name: 'Mistral 5.0 Nano' }), ev({ type: 'new', slug: 'b', name: 'Mistral 5 Nano' })], '2026-12-14', site);
+  assert.equal(post.lines.length, 1);
+});
+
+test('daily job posts once per channel, remembers it, and retries only failures', async () => {
+  const root = tempRoot([ev({ slug: 'a' })]);
+  const env = { TELEGRAM_BOT_TOKEN: 'secret-token', TELEGRAM_CHAT_ID: '@c', MASTODON_INSTANCE: 'https://m', MASTODON_TOKEN: 't' };
+  let mastodonUp = false;
+  const sent = [];
+  const fetchImpl = async (url) => {
+    if (url.includes('telegram')) { sent.push('telegram'); return new Response(JSON.stringify({ result: { message_id: 1 } })); }
+    if (!mastodonUp) return new Response('down', { status: 503 });
+    sent.push('mastodon');
+    return new Response(JSON.stringify({ url: 'https://m/1' }));
+  };
+  let saved = {};
+  const run = (state) => postToday({ env, state, today: '2026-12-14', root, fetchImpl, live: async () => true, save: (s) => { saved = structuredClone(s); } });
+  const first = await run({});
+  assert.equal(first.failed, true);
+  assert.deepEqual(sent, ['telegram', 'telegram']);
+  assert.doesNotMatch(JSON.stringify(saved), /secret-token|503/);
+  mastodonUp = true;
+  assert.equal((await run(structuredClone(saved))).failed, false);
+  assert.deepEqual(sent, ['telegram', 'telegram', 'mastodon', 'mastodon']);
+  await run(structuredClone(saved));
+  assert.equal(sent.length, 4, 'a third run sends nothing');
+});
+
+test('daily job never posts a page that is not live, and is fine with no channels', async () => {
+  const root = tempRoot([]);
+  const fetchImpl = async () => assert.fail('must not send');
+  const env = { TELEGRAM_BOT_TOKEN: 'b', TELEGRAM_CHAT_ID: '@c' };
+  assert.equal((await postToday({ env, today: '2026-12-14', root, fetchImpl, live: async () => false })).failed, true);
+  assert.equal((await postToday({ env: {}, today: '2026-12-14', root, fetchImpl })).failed, false);
+});
+
+test('LinkedIn week has 7 different dated posts from real data', () => {
+  assert.equal(mondayOf('2026-12-21'), '2026-12-21');
+  assert.equal(mondayOf('2026-12-27'), '2026-12-21');
+  const read = (f) => JSON.parse(fs.readFileSync(new URL(`../src/data/generated/${f}`, import.meta.url), 'utf8'));
+  const real = { models: read('models.json'), comparisons: read('comparisons.json'), httpErrors: read('http_errors.json') };
+  for (let w = 0; w < 12; w++) {
+    const monday = new Date(Date.parse('2026-12-21T00:00:00Z') + w * 7 * 86_400_000).toISOString().slice(0, 10);
+    for (const events of [[], [ev({ date: monday }), ev({ slug: 'held', name: 'Held', date: monday, review: true })]]) {
+      const week = buildLinkedInWeek({ events, data: real, monday, site });
+      assert.equal(week.length, 7);
+      assert.equal(new Set(week.map((p) => p.text)).size, 7, `repeat in week of ${monday}`);
+      assert.ok(week.every((p) => p.text.length < 3000 && p.text.includes(site) && !/undefined|NaN|Held/.test(p.text)));
+      assert.equal(toMarkdown(week).match(/```text/g).length, 7);
+    }
+  }
 });
 
 test('console server refuses cross-site requests', async () => {

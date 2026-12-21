@@ -9,25 +9,19 @@
 
 ## What it is
 
-**Gauge** (gauge.pages.dev): live prices, cost calculators and a daily price-change log for 366 AI models, 528 model comparisons, 720 error-fix pages (Node.js, Postgres, HTTP, exit codes) and 6 developer tools: 1,639 pages. A static Astro site rebuilt every morning by GitHub Actions from open data (LiteLLM prices, HTTP codes, Postgres errcodes, Node.js errors doc) and deployed to Cloudflare Pages. It earns from ads and partner links, both switched on with GitHub variables. README.md covers setup; SCALING.md covers the revenue plan and limits.
+**Gauge** (gaugeai.pages.dev): live prices, cost calculators and a daily price-change log for 366 AI models, 528 model comparisons, 720 error-fix pages (Node.js, Postgres, HTTP, exit codes) and 6 developer tools: 1,639 pages. A static Astro site rebuilt every morning by GitHub Actions from open data (LiteLLM prices, HTTP codes, Postgres errcodes, Node.js errors doc) and deployed to Cloudflare Pages. It earns from ads and partner links, both switched on with GitHub variables. README.md explains the project; TODO.md is the owner's setup list.
 
-## Status (15 Dec 2026)
+## Status (21 Dec 2026)
 
-- Rebuilt and renamed from StackMeter (that name and domain belong to someone else)
-- Tests: 35 Python, 24 Node, 11 built-site, all passing. `astro check` shows 0 errors, the build makes 1,639 pages in about 10 seconds, and the SEO audit is clean.
-- Price history was backfilled from LiteLLM's git history: 78 real events since 23 Oct 2026
-- Daily console: `npm run today`, one-click send to Bluesky, Mastodon and Telegram, with compose links for X and LinkedIn
-- Repos: canonical github.com/The-Neo-Programmer/gauge (main account); the daily job runs on the mirror github.com/Neooo-01/gauge (Neo01 Google sign-in). `git push` updates both; `git pull` takes data from the mirror. A verified run on GitHub takes 45s: 35 tests pass and all 1,639 pages build in 2.5s.
-
-## Plans and research for this project
-
-- `SCALING.md`: the honest path to $100–200 a month, about 25–35k pageviews
+- The daily job (GitHub Actions, about a minute, capped at 3) rebuilds and deploys the site, posts to Bluesky, Mastodon and Telegram, and on Mondays opens an issue with 7 LinkedIn posts
+- Not live yet: waiting on the owner's Cloudflare keys (TODO.md). `gauge.pages.dev` belongs to someone else, so the site uses `gaugeai.pages.dev`
+- Repos: canonical github.com/The-Neo-Programmer/gauge; the job runs on the mirror github.com/Neooo-01/gauge. `npm run sync:repos` keeps them equal
 
 ## Environment variables the code reads (names only)
 
-- Build: `SITE_URL`, `PUBLIC_AD_PROVIDER`, `PUBLIC_ETHICALADS_ID`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT`, `PUBLIC_CARBON_SERVE`, `PUBLIC_CF_ANALYTICS_TOKEN`, `AFF_RUNPOD_URL`, `AFF_NOVITA_URL`, `AFF_VASTAI_URL`, `AFF_DIGITALOCEAN_URL`, `AFF_CLOUDWAYS_URL`, `AFF_VULTR_URL`, `AFF_MAXCLOUDON_URL`
+- Build: `SITE_URL`, `PUBLIC_AD_PROVIDER`, `PUBLIC_ETHICALADS_ID`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT`, `PUBLIC_CARBON_SERVE`, `PUBLIC_CF_ANALYTICS_TOKEN`, `PUBLIC_GOOGLE_VERIFICATION`, `AFF_RUNPOD_URL`, `AFF_NOVITA_URL`, `AFF_VASTAI_URL`, `AFF_DIGITALOCEAN_URL`, `AFF_CLOUDWAYS_URL`, `AFF_VULTR_URL`, `AFF_MAXCLOUDON_URL`
 - Daily job: `INDEXNOW_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `MAIN_REPO_TOKEN`, `ACTIONS_REPO`, `MAIN_REPO`, `CF_PAGES_PROJECT`
-- Console (`.env`, local only): `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `ACTIONS_URL`
+- Posting (GitHub secrets; `.env` only for the optional local console): `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `ACTIONS_URL`
 
 ## Files that hold secrets (do not open, print or commit; rotate the keys)
 
@@ -45,6 +39,5 @@
 
 ## Next
 
-- Owner: finish the GitHub, Cloudflare and Search Console setup in README.md, add the social keys to `.env`, and apply to EthicalAds and the GPU partners
-- Then: post daily with `npm run today` and check Search Console on Mondays. Add a dataset only once the data shows which pages get clicks.
+- Owner: work through TODO.md. Then check Search Console on Mondays, and add a dataset only once the data shows which pages get clicks.
 - Build order: **#4 of 105, Wave 1 (Dec-Jan)**. See `My-Projects/BUILD_ORDER.md`.

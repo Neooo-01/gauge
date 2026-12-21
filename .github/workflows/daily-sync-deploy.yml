@@ -1,12 +1,11 @@
-name: Daily price update and deploy
+name: Daily rebuild, deploy and post
 
 # Runs only in the repository named by the ACTIONS_REPO variable (the Actions
 # account's mirror), so the canonical repo on the main account never double-deploys.
 #
-# Kept short on purpose:
-# - quiet days (no price or data change) only save the sync timestamp, then stop
-# - the type check runs only when code changed (pushes), not on data-only days
-# - one wrangler install does both the project check and the deploy
+# Every day it: fetches prices, rebuilds and tests the whole site, deploys it, pings search
+# engines, posts to every connected channel, and saves the data. On Mondays it also opens an
+# issue with the week's 7 LinkedIn posts. Takes about a minute; GitHub stops it at 3.
 
 on:
   schedule:
@@ -16,8 +15,8 @@ on:
     paths-ignore: ['**.md', 'docs/**', '.env.example']
   workflow_dispatch:
     inputs:
-      force:
-        description: 'Build and deploy even if no data changed'
+      linkedin:
+        description: "Make this week's LinkedIn posts now, not just on Monday"
         type: boolean
         default: false
 
@@ -27,14 +26,15 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
     if: ${{ vars.ACTIONS_REPO == '' || vars.ACTIONS_REPO == github.repository }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 3
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://gauge.pages.dev' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://gaugeai.pages.dev' }}
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
       HAS_INDEXNOW: ${{ secrets.INDEXNOW_KEY != '' }}
       HAS_MAIN_PUSH: ${{ secrets.MAIN_REPO_TOKEN != '' && vars.MAIN_REPO != '' }}
@@ -45,6 +45,7 @@ jobs:
       PUBLIC_ADSENSE_SLOT: ${{ vars.PUBLIC_ADSENSE_SLOT }}
       PUBLIC_CARBON_SERVE: ${{ vars.PUBLIC_CARBON_SERVE }}
       PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+      PUBLIC_GOOGLE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_VERIFICATION }}
       AFF_RUNPOD_URL: ${{ vars.AFF_RUNPOD_URL }}
       AFF_NOVITA_URL: ${{ vars.AFF_NOVITA_URL }}
       AFF_VASTAI_URL: ${{ vars.AFF_VASTAI_URL }}
@@ -57,80 +58,97 @@ jobs:
 
       # ubuntu-latest already has Python 3.12; the sync uses only the standard library
       - name: Fetch today's prices and record changes
-        id: sync
         run: python3 scripts/sync_datasets.py
 
-      - name: Decide whether to build
-        id: plan
-        run: |
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ] || [ "${{ steps.sync.outputs.changed }}" = "true" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "build=false" >> "$GITHUB_OUTPUT"
-            echo "No price or data changes today: saving the timestamp only."
-          fi
-
       - uses: actions/setup-node@v4
-        if: steps.plan.outputs.build == 'true'
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install
-        if: steps.plan.outputs.build == 'true'
         run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Unit tests
-        if: steps.plan.outputs.build == 'true'
         run: npm test
 
       - name: Type check (code changes only)
-        if: steps.plan.outputs.build == 'true' && github.event_name != 'schedule'
+        if: github.event_name != 'schedule'
         run: npm run check
 
       - name: Write IndexNow key file
-        if: steps.plan.outputs.build == 'true' && env.HAS_INDEXNOW == 'true'
+        if: env.HAS_INDEXNOW == 'true'
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: echo "$INDEXNOW_KEY" > "public/$INDEXNOW_KEY.txt"
 
       - name: Build site
-        if: steps.plan.outputs.build == 'true'
         run: npm run build
 
       - name: SEO audit and built-site tests
-        if: steps.plan.outputs.build == 'true'
         run: npm run audit && npm run test:site
 
       - name: Deploy to Cloudflare Pages
-        if: steps.plan.outputs.build == 'true' && env.HAS_CF == 'true'
+        if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           # Creates the Pages project on the very first run; a no-op after that
-          preCommands: wrangler pages project create "${{ vars.CF_PAGES_PROJECT || 'gauge' }}" --production-branch=main || true
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'gauge' }} --branch=main
+          preCommands: wrangler pages project create "${{ vars.CF_PAGES_PROJECT || 'gaugeai' }}" --production-branch=main || true
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'gaugeai' }} --branch=main
 
       - name: Tell search engines about new and changed pages
-        if: steps.plan.outputs.build == 'true' && env.HAS_INDEXNOW == 'true' && env.HAS_CF == 'true'
+        if: env.HAS_INDEXNOW == 'true' && env.HAS_CF == 'true'
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        continue-on-error: true
         run: node scripts/submit_indexnow.mjs --diff
 
+      # Needs a deploy first: social.mjs also checks each page is live before posting it
+      - name: Post to Bluesky, Mastodon and Telegram
+        id: social
+        if: github.event_name != 'push' && env.HAS_CF == 'true'
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node ops/social.mjs
+
+      - name: Monday's 7 LinkedIn posts
+        id: linkedin
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.linkedin }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "$FORCE" = "true" ]; then node ops/linkedin.mjs --issue; else echo "Not Monday."; fi
+
       # Last, so a failed deploy leaves the data uncommitted and tomorrow's run retries it
-      - name: Save price history and IndexNow memory
+      - name: Save the day's data
         run: |
           git config user.name "gauge-bot"
           git config user.email "gauge-bot@users.noreply.github.com"
           git add src/data/generated src/data/history
-          [ -f data/indexnow_submitted.json ] && git add data/indexnow_submitted.json
+          for f in data/indexnow_submitted.json data/social_sent.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "No data changes."
           else
             git commit -q -m "Daily prices $(date -u +%F) [skip ci]"
+            git pull -q --rebase origin main
             git push -q origin HEAD:main
             if [ "$HAS_MAIN_PUSH" = "true" ]; then
               git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
             fi
           fi
+
+      # The site and data are already safe by now; this turns the run red so GitHub emails you
+      - name: Report posting problems
+        if: steps.social.outcome == 'failure' || steps.linkedin.outcome == 'failure'
+        run: |
+          echo "::error::A post did not go out. Open the posting step above for the reason."
+          exit 1

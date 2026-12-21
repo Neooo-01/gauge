@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Source of linkedin-banner.png: open at 2100x350, 2x scale -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inst; src: url(../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2); font-weight: 400 700; }
+  body { margin: 0; width: 2100px; height: 350px; background: #111418; overflow: hidden; }
+  svg { display: block; }
+  text { font: 600 92px Inst; fill: #f4f2ec; letter-spacing: -3px; word-spacing: 6px; }
+</style>
+<svg id="s" width="2100" height="350" viewBox="0 0 2100 350">
+  <text x="560" y="172">What will your AI bill be?</text>
+</svg>
+<script>
+  // A ruler-style gauge along the bottom edge, with one needle
+  const NEEDLE = 82, svg = document.getElementById('s');
+  for (let i = 0; i <= 105; i++) {
+    const x = i * 20, on = i === NEEDLE, major = i % 10 === 2;
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const h = on ? 236 : major ? 78 : 42, w = on ? 14 : 4;
+    for (const [k, v] of Object.entries({ x: x - w / 2, y: 350 - h, width: w, height: h, fill: on ? '#ff5b1f' : '#f4f2ec', 'fill-opacity': on ? 1 : major ? 0.6 : 0.28 })) r.setAttribute(k, v);
+    svg.append(r);
+  }
+</script>

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE = 'https://gauge.pages.dev';
+const SITE = (process.env.SITE_URL || 'https://gaugeai.pages.dev').replace(/\/+$/, '');
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -98,7 +98,7 @@ test('feeds and machine files are valid', { skip: !built }, () => {
   const index = JSON.parse(read(path.join(DIST, 'search-index.json')));
   assert.ok(index.length > 300);
   for (const e of index.slice(0, 50)) assert.ok(e.u && e.t && resolves(e.u), JSON.stringify(e));
-  assert.match(read(path.join(DIST, 'robots.txt')), /Sitemap: https:\/\/gauge\.pages\.dev\/sitemap-index\.xml/);
+  assert.ok(read(path.join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE}/sitemap-index.xml`));
   assert.match(read(path.join(DIST, 'llms.txt')), /Gauge/);
   assert.ok(fs.statSync(path.join(DIST, 'og.png')).size > 5000);
 });

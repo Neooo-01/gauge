@@ -4,7 +4,7 @@
  * Supports incremental diffing (--diff) for large programmatic sites.
  *
  * Usage:
- *   INDEXNOW_KEY=yourkey SITE_URL=https://gauge.pages.dev node scripts/submit_indexnow.mjs --diff
+ *   INDEXNOW_KEY=yourkey SITE_URL=https://gaugeai.pages.dev node scripts/submit_indexnow.mjs --diff
  *   node scripts/submit_indexnow.mjs --dry-run --diff
  */
 
@@ -105,7 +105,7 @@ export async function submitBatch({ host, key, keyLocation, urlList, dryRun = fa
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const useDiff = process.argv.includes('--diff');
-  const siteUrl = (process.env.SITE_URL || 'https://gauge.pages.dev').replace(/\/+$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://gaugeai.pages.dev').replace(/\/+$/, '');
   const host = new URL(siteUrl).host;
   const key = process.env.INDEXNOW_KEY || (dryRun ? 'dryrun00000000000000000000000000' : '');
 
