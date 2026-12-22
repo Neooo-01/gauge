@@ -17,7 +17,7 @@ Don't connect Git inside Cloudflare. The daily job does the deploying.
 ## 2. Keep both repos the same (3 min)
 
 - [ ] Signed in as **The-Neo-Programmer** (092): Settings > Developer settings > Fine-grained tokens > Generate. Only the `gauge` repo, Contents: Read and write, longest expiry
-- [ ] Save it on the **mirror** as secret `MAIN_REPO_TOKEN`
+- [ ] Save it on the **mirror** as secret `MAIN_REPO_TOKEN` (`MAIN_REPO_SECRET` also works)
 - [ ] Set a reminder to replace it before it expires
 
 ## 3. Automatic posts (5 min each, all optional)

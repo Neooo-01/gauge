@@ -37,7 +37,7 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL || 'https://gaugeai.pages.dev' }}
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
       HAS_INDEXNOW: ${{ secrets.INDEXNOW_KEY != '' }}
-      HAS_MAIN_PUSH: ${{ secrets.MAIN_REPO_TOKEN != '' && vars.MAIN_REPO != '' }}
+      HAS_MAIN_PUSH: ${{ (secrets.MAIN_REPO_TOKEN != '' || secrets.MAIN_REPO_SECRET != '') && vars.MAIN_REPO != '' }}
       # Revenue switches: unset means off. Read by the build and the built-site tests.
       PUBLIC_AD_PROVIDER: ${{ vars.PUBLIC_AD_PROVIDER }}
       PUBLIC_ETHICALADS_ID: ${{ vars.PUBLIC_ETHICALADS_ID }}
@@ -144,7 +144,7 @@ jobs:
             git pull -q --rebase -X theirs origin main # on a clash, keep today's data
             git push -q origin HEAD:main
             if [ "$HAS_MAIN_PUSH" = "true" ]; then
-              git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
+              git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN || secrets.MAIN_REPO_SECRET }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
             fi
           fi
 
