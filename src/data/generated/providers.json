@@ -4,7 +4,7 @@
     "provider": "openai",
     "label": "OpenAI",
     "website": "https://platform.openai.com/docs/pricing",
-    "modelCount": 67,
+    "modelCount": 69,
     "cheapestModel": {
       "slug": "openai-gpt-6-luna",
       "name": "GPT-6 luna",
@@ -17,7 +17,7 @@
     "provider": "anthropic",
     "label": "Anthropic",
     "website": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-    "modelCount": 18,
+    "modelCount": 20,
     "cheapestModel": {
       "slug": "anthropic-claude-haiku-5-5",
       "name": "Claude Haiku 5.5",
@@ -30,7 +30,7 @@
     "provider": "gemini",
     "label": "Google Gemini",
     "website": "https://ai.google.dev/gemini-api/docs/pricing",
-    "modelCount": 49,
+    "modelCount": 48,
     "cheapestModel": {
       "slug": "gemini-2-5-flash-lite",
       "name": "Gemini 2.5 Flash Lite",
@@ -121,7 +121,7 @@
     "provider": "together_ai",
     "label": "Together AI",
     "website": "https://www.together.ai/pricing",
-    "modelCount": 30,
+    "modelCount": 35,
     "cheapestModel": {
       "slug": "together-ai-arize-ai-qwen-2-1-5b-instruct",
       "name": "arize-ai/qwen-2-1.5b-instruct",

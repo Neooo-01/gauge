@@ -1060,6 +1060,19 @@
     "deprecated": false
   },
   {
+    "code": "ERR_HEAP_PROFILE_HAVE_BEEN_STARTED",
+    "slug": "err-heap-profile-have-been-started",
+    "group": "node",
+    "area": "the Node.js runtime",
+    "summary": "An attempt was made to start a sampling heap profile while one is already running in the same thread or worker.",
+    "details": [],
+    "cause": "Node.js raises this from its the Node.js runtime code when the condition above is met. The stack trace shows which call triggered it.",
+    "fix": "Read the stack trace to find the API call that threw, then check that API's docs for your Node.js version (node -v). Many error codes appear or change between major versions.",
+    "family": "",
+    "curated": false,
+    "deprecated": false
+  },
+  {
     "code": "ERR_HEAP_PROFILE_NOT_STARTED",
     "slug": "err-heap-profile-not-started",
     "group": "node",

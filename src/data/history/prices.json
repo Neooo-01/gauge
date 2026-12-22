@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -17,9 +17,11 @@
     "anthropic-claude-opus-4-8",
     "anthropic-claude-opus-5",
     "anthropic-claude-opus-5-5",
+    "anthropic-claude-opus-5-6",
     "anthropic-claude-sonnet-4-6",
     "anthropic-claude-sonnet-5",
     "anthropic-claude-sonnet-5-5",
+    "anthropic-claude-sonnet-5-6",
     "cohere-c4ai-aya-expanse-32b",
     "cohere-command-a-03-2025",
     "cohere-command-r-08-2024",
@@ -183,7 +185,6 @@
     "gemini-3-8-live-extended-thinking",
     "gemini-3-flash-preview",
     "gemini-4-carbon",
-    "gemini-4-helium-eap",
     "gemini-4-hydrogen",
     "gemini-4-live",
     "gemini-4-neon",
@@ -296,10 +297,12 @@
     "openai-gpt-6-2-astra",
     "openai-gpt-6-2-astra-healthcare",
     "openai-gpt-6-2-astra-law",
+    "openai-gpt-6-2-cyber",
     "openai-gpt-6-2-sol",
     "openai-gpt-6-2-sol-healthcare",
     "openai-gpt-6-3-astra",
     "openai-gpt-6-3-astra-healthcare",
+    "openai-gpt-6-3-astra-law",
     "openai-gpt-6-astra",
     "openai-gpt-6-astra-healthcare",
     "openai-gpt-6-astra-law",
@@ -356,6 +359,11 @@
     "together-ai-moonshotai-kimi-k3-1-pro",
     "together-ai-nvidia-nemotron-3-5-super-vl",
     "together-ai-qwen-qwen3-5-9b",
+    "together-ai-qwen-qwen3-6-plus",
+    "together-ai-qwen-qwen3-7-max",
+    "together-ai-qwen-qwen3-7-plus",
+    "together-ai-qwen-qwen3-8-flash",
+    "together-ai-qwen-qwen4-max",
     "together-ai-ricursive-ai-ripple-65b-preview",
     "together-ai-stepfun-ai-step-5",
     "together-ai-tencent-hy4",
@@ -480,6 +488,13 @@
         20.0
       ]
     ],
+    "anthropic-claude-opus-5-6": [
+      [
+        "2026-12-22",
+        4.0,
+        20.0
+      ]
+    ],
     "anthropic-claude-sonnet-4-5": [
       [
         "2026-10-23",
@@ -504,6 +519,13 @@
     "anthropic-claude-sonnet-5-5": [
       [
         "2026-10-23",
+        2.0,
+        10.0
+      ]
+    ],
+    "anthropic-claude-sonnet-5-6": [
+      [
+        "2026-12-22",
         2.0,
         10.0
       ]
@@ -2792,6 +2814,13 @@
         40.0
       ]
     ],
+    "openai-gpt-6-2-cyber": [
+      [
+        "2026-12-22",
+        40.0,
+        200.0
+      ]
+    ],
     "openai-gpt-6-2-sol": [
       [
         "2026-11-20",
@@ -2816,6 +2845,13 @@
     "openai-gpt-6-3-astra-healthcare": [
       [
         "2026-12-16",
+        8.0,
+        40.0
+      ]
+    ],
+    "openai-gpt-6-3-astra-law": [
+      [
+        "2026-12-22",
         8.0,
         40.0
       ]
@@ -3695,6 +3731,11 @@
       "providerLabel": "Anthropic",
       "provider": "anthropic"
     },
+    "anthropic-claude-opus-5-6": {
+      "name": "Claude Opus 5.6",
+      "providerLabel": "Anthropic",
+      "provider": "anthropic"
+    },
     "anthropic-claude-sonnet-4-5": {
       "name": "Claude Sonnet 4.5",
       "providerLabel": "Anthropic",
@@ -3712,6 +3753,11 @@
     },
     "anthropic-claude-sonnet-5-5": {
       "name": "Claude Sonnet 5.5",
+      "providerLabel": "Anthropic",
+      "provider": "anthropic"
+    },
+    "anthropic-claude-sonnet-5-6": {
+      "name": "Claude Sonnet 5.6",
       "providerLabel": "Anthropic",
       "provider": "anthropic"
     },
@@ -5275,6 +5321,11 @@
       "providerLabel": "OpenAI",
       "provider": "openai"
     },
+    "openai-gpt-6-2-cyber": {
+      "name": "GPT-6.2 cyber",
+      "providerLabel": "OpenAI",
+      "provider": "openai"
+    },
     "openai-gpt-6-2-sol": {
       "name": "GPT-6.2 sol",
       "providerLabel": "OpenAI",
@@ -5292,6 +5343,11 @@
     },
     "openai-gpt-6-3-astra-healthcare": {
       "name": "GPT-6.3 astra healthcare",
+      "providerLabel": "OpenAI",
+      "provider": "openai"
+    },
+    "openai-gpt-6-3-astra-law": {
+      "name": "GPT-6.3 astra law",
       "providerLabel": "OpenAI",
       "provider": "openai"
     },

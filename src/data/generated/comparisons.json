@@ -12,15 +12,27 @@
     "modelB": "openai-gpt-6-3-astra"
   },
   {
+    "slug": "openai-gpt-6-2-cyber-vs-openai-gpt-6-3-astra",
+    "title": "GPT-6.2 cyber vs GPT-6.3 astra",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "openai-gpt-6-3-astra"
+  },
+  {
     "slug": "openai-gpt-6-1-sol-vs-openai-gpt-6-3-astra",
     "title": "GPT-6.1 sol vs GPT-6.3 astra",
     "modelA": "openai-gpt-6-1-sol",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-openai-gpt-6-3-astra",
-    "title": "GPT-6.1 terra vs GPT-6.3 astra",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-openai-gpt-6-3-astra",
+    "title": "Claude Opus 5.6 vs GPT-6.3 astra",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "openai-gpt-6-3-astra"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-openai-gpt-6-3-astra",
+    "title": "Claude Sonnet 5.6 vs GPT-6.3 astra",
+    "modelA": "anthropic-claude-sonnet-5-6",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
@@ -39,18 +51,6 @@
     "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-3-astra",
     "title": "Claude Sonnet 5.5 vs GPT-6.3 astra",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "openai-gpt-6-3-astra"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-openai-gpt-6-3-astra",
-    "title": "Claude Fable 5.2 vs GPT-6.3 astra",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "openai-gpt-6-3-astra"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-openai-gpt-6-3-astra",
-    "title": "Claude Mythos 5.2 vs GPT-6.3 astra",
-    "modelA": "anthropic-claude-mythos-5-2",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
@@ -78,9 +78,9 @@
     "modelB": "openai-gpt-6-3-astra"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-3-astra",
-    "title": "Gemini 4 Helium Eap vs GPT-6.3 astra",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-openai-gpt-6-3-astra",
+    "title": "Gemini 3.8 Flash vs GPT-6.3 astra",
+    "modelA": "gemini-3-8-flash",
     "modelB": "openai-gpt-6-3-astra"
   },
   {
@@ -198,15 +198,27 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
+    "slug": "openai-gpt-6-2-cyber-vs-openai-gpt-6-2-sol",
+    "title": "GPT-6.2 cyber vs GPT-6.2 sol",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "openai-gpt-6-2-sol"
+  },
+  {
     "slug": "openai-gpt-6-1-sol-vs-openai-gpt-6-2-sol",
     "title": "GPT-6.1 sol vs GPT-6.2 sol",
     "modelA": "openai-gpt-6-1-sol",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-openai-gpt-6-2-sol",
-    "title": "GPT-6.1 terra vs GPT-6.2 sol",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-openai-gpt-6-2-sol",
+    "title": "Claude Opus 5.6 vs GPT-6.2 sol",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "openai-gpt-6-2-sol"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-openai-gpt-6-2-sol",
+    "title": "Claude Sonnet 5.6 vs GPT-6.2 sol",
+    "modelA": "anthropic-claude-sonnet-5-6",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
@@ -225,18 +237,6 @@
     "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-2-sol",
     "title": "Claude Sonnet 5.5 vs GPT-6.2 sol",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "openai-gpt-6-2-sol"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-openai-gpt-6-2-sol",
-    "title": "Claude Fable 5.2 vs GPT-6.2 sol",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "openai-gpt-6-2-sol"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-openai-gpt-6-2-sol",
-    "title": "Claude Mythos 5.2 vs GPT-6.2 sol",
-    "modelA": "anthropic-claude-mythos-5-2",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
@@ -264,9 +264,9 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-2-sol",
-    "title": "Gemini 4 Helium Eap vs GPT-6.2 sol",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-openai-gpt-6-2-sol",
+    "title": "Gemini 3.8 Flash vs GPT-6.2 sol",
+    "modelA": "gemini-3-8-flash",
     "modelB": "openai-gpt-6-2-sol"
   },
   {
@@ -378,15 +378,27 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
+    "slug": "openai-gpt-6-2-astra-vs-openai-gpt-6-2-cyber",
+    "title": "GPT-6.2 astra vs GPT-6.2 cyber",
+    "modelA": "openai-gpt-6-2-astra",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
     "slug": "openai-gpt-6-1-sol-vs-openai-gpt-6-2-astra",
     "title": "GPT-6.1 sol vs GPT-6.2 astra",
     "modelA": "openai-gpt-6-1-sol",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-openai-gpt-6-2-astra",
-    "title": "GPT-6.1 terra vs GPT-6.2 astra",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-openai-gpt-6-2-astra",
+    "title": "Claude Opus 5.6 vs GPT-6.2 astra",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "openai-gpt-6-2-astra"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-openai-gpt-6-2-astra",
+    "title": "Claude Sonnet 5.6 vs GPT-6.2 astra",
+    "modelA": "anthropic-claude-sonnet-5-6",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
@@ -405,18 +417,6 @@
     "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-2-astra",
     "title": "Claude Sonnet 5.5 vs GPT-6.2 astra",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "openai-gpt-6-2-astra"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-openai-gpt-6-2-astra",
-    "title": "Claude Fable 5.2 vs GPT-6.2 astra",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "openai-gpt-6-2-astra"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-openai-gpt-6-2-astra",
-    "title": "Claude Mythos 5.2 vs GPT-6.2 astra",
-    "modelA": "anthropic-claude-mythos-5-2",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
@@ -444,9 +444,9 @@
     "modelB": "openai-gpt-6-2-astra"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-2-astra",
-    "title": "Gemini 4 Helium Eap vs GPT-6.2 astra",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-openai-gpt-6-2-astra",
+    "title": "Gemini 3.8 Flash vs GPT-6.2 astra",
+    "modelA": "gemini-3-8-flash",
     "modelB": "openai-gpt-6-2-astra"
   },
   {
@@ -558,10 +558,190 @@
     "modelB": "openai-gpt-6-2-astra"
   },
   {
-    "slug": "openai-gpt-6-1-sol-vs-openai-gpt-6-1-terra",
-    "title": "GPT-6.1 sol vs GPT-6.1 terra",
+    "slug": "openai-gpt-6-1-sol-vs-openai-gpt-6-2-cyber",
+    "title": "GPT-6.1 sol vs GPT-6.2 cyber",
     "modelA": "openai-gpt-6-1-sol",
-    "modelB": "openai-gpt-6-1-terra"
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-6-vs-openai-gpt-6-2-cyber",
+    "title": "Claude Opus 5.6 vs GPT-6.2 cyber",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-openai-gpt-6-2-cyber",
+    "title": "Claude Sonnet 5.6 vs GPT-6.2 cyber",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-5-vs-openai-gpt-6-2-cyber",
+    "title": "Claude Opus 5.5 vs GPT-6.2 cyber",
+    "modelA": "anthropic-claude-opus-5-5",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-haiku-5-5-vs-openai-gpt-6-2-cyber",
+    "title": "Claude Haiku 5.5 vs GPT-6.2 cyber",
+    "modelA": "anthropic-claude-haiku-5-5",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-2-cyber",
+    "title": "Claude Sonnet 5.5 vs GPT-6.2 cyber",
+    "modelA": "anthropic-claude-sonnet-5-5",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "gemini-genie-4-vs-openai-gpt-6-2-cyber",
+    "title": "Genie 4 vs GPT-6.2 cyber",
+    "modelA": "gemini-genie-4",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "gemini-4-neon-vs-openai-gpt-6-2-cyber",
+    "title": "Gemini 4 Neon vs GPT-6.2 cyber",
+    "modelA": "gemini-4-neon",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "gemini-4-carbon-vs-openai-gpt-6-2-cyber",
+    "title": "Gemini 4 Carbon vs GPT-6.2 cyber",
+    "modelA": "gemini-4-carbon",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "gemini-4-hydrogen-vs-openai-gpt-6-2-cyber",
+    "title": "Gemini 4 Hydrogen vs GPT-6.2 cyber",
+    "modelA": "gemini-4-hydrogen",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "gemini-3-8-flash-vs-openai-gpt-6-2-cyber",
+    "title": "Gemini 3.8 Flash vs GPT-6.2 cyber",
+    "modelA": "gemini-3-8-flash",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "deepseek-v4-pro-vs-openai-gpt-6-2-cyber",
+    "title": "DeepSeek V4 Pro vs GPT-6.2 cyber",
+    "modelA": "deepseek-v4-pro",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "deepseek-v3-2-vs-openai-gpt-6-2-cyber",
+    "title": "DeepSeek V3.2 vs GPT-6.2 cyber",
+    "modelA": "deepseek-v3-2",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "deepseek-v3-vs-openai-gpt-6-2-cyber",
+    "title": "DeepSeek V3 vs GPT-6.2 cyber",
+    "modelA": "deepseek-v3",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "deepseek-r1-vs-openai-gpt-6-2-cyber",
+    "title": "DeepSeek r1 vs GPT-6.2 cyber",
+    "modelA": "deepseek-r1",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "deepseek-coder-vs-openai-gpt-6-2-cyber",
+    "title": "DeepSeek Coder vs GPT-6.2 cyber",
+    "modelA": "deepseek-coder",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-7",
+    "title": "GPT-6.2 cyber vs Grok 4.7",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-4-7"
+  },
+  {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-6",
+    "title": "GPT-6.2 cyber vs Grok 4.6",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-5",
+    "title": "GPT-6.2 cyber vs Grok 4.5",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-3",
+    "title": "GPT-6.2 cyber vs Grok 4.3",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-20",
+    "title": "GPT-6.2 cyber vs Grok 4.20",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-4-20"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-2-cyber",
+    "title": "Zai Glm 5.4 vs GPT-6.2 cyber",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-openai-gpt-6-2-cyber",
+    "title": "Zai Glm 5.3 vs GPT-6.2 cyber",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-flash-vs-openai-gpt-6-2-cyber",
+    "title": "Zai Glm 5.3 Flash vs GPT-6.2 cyber",
+    "modelA": "mistral-zai-glm-5-3-flash",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-openai-gpt-6-2-cyber",
+    "title": "Zai Glm 5 vs GPT-6.2 cyber",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "mistral-5-nano-vs-openai-gpt-6-2-cyber",
+    "title": "Mistral 5 Nano vs GPT-6.2 cyber",
+    "modelA": "mistral-5-nano",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-openai-gpt-6-2-cyber",
+    "title": "qwen/qwen3.8-27b vs GPT-6.2 cyber",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-openai-gpt-6-2-cyber",
+    "title": "openai/gpt-oss-20b vs GPT-6.2 cyber",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-120b-vs-openai-gpt-6-2-cyber",
+    "title": "openai/gpt-oss-120b vs GPT-6.2 cyber",
+    "modelA": "groq-openai-gpt-oss-120b",
+    "modelB": "openai-gpt-6-2-cyber"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-6-vs-openai-gpt-6-1-sol",
+    "title": "Claude Opus 5.6 vs GPT-6.1 sol",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "openai-gpt-6-1-sol"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-openai-gpt-6-1-sol",
+    "title": "Claude Sonnet 5.6 vs GPT-6.1 sol",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "openai-gpt-6-1-sol"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-openai-gpt-6-1-sol",
@@ -579,18 +759,6 @@
     "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-1-sol",
     "title": "Claude Sonnet 5.5 vs GPT-6.1 sol",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "openai-gpt-6-1-sol"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-openai-gpt-6-1-sol",
-    "title": "Claude Fable 5.2 vs GPT-6.1 sol",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "openai-gpt-6-1-sol"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-openai-gpt-6-1-sol",
-    "title": "Claude Mythos 5.2 vs GPT-6.1 sol",
-    "modelA": "anthropic-claude-mythos-5-2",
     "modelB": "openai-gpt-6-1-sol"
   },
   {
@@ -618,9 +786,9 @@
     "modelB": "openai-gpt-6-1-sol"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-1-sol",
-    "title": "Gemini 4 Helium Eap vs GPT-6.1 sol",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-openai-gpt-6-1-sol",
+    "title": "Gemini 3.8 Flash vs GPT-6.1 sol",
+    "modelA": "gemini-3-8-flash",
     "modelB": "openai-gpt-6-1-sol"
   },
   {
@@ -732,172 +900,322 @@
     "modelB": "openai-gpt-6-1-sol"
   },
   {
-    "slug": "anthropic-claude-opus-5-5-vs-openai-gpt-6-1-terra",
-    "title": "Claude Opus 5.5 vs GPT-6.1 terra",
+    "slug": "anthropic-claude-opus-5-6-vs-anthropic-claude-sonnet-5-6",
+    "title": "Claude Opus 5.6 vs Claude Sonnet 5.6",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "anthropic-claude-sonnet-5-6"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-5-vs-anthropic-claude-opus-5-6",
+    "title": "Claude Opus 5.5 vs Claude Opus 5.6",
     "modelA": "anthropic-claude-opus-5-5",
-    "modelB": "openai-gpt-6-1-terra"
+    "modelB": "anthropic-claude-opus-5-6"
   },
   {
-    "slug": "anthropic-claude-haiku-5-5-vs-openai-gpt-6-1-terra",
-    "title": "Claude Haiku 5.5 vs GPT-6.1 terra",
+    "slug": "anthropic-claude-haiku-5-5-vs-anthropic-claude-opus-5-6",
+    "title": "Claude Haiku 5.5 vs Claude Opus 5.6",
     "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "openai-gpt-6-1-terra"
+    "modelB": "anthropic-claude-opus-5-6"
   },
   {
-    "slug": "anthropic-claude-sonnet-5-5-vs-openai-gpt-6-1-terra",
-    "title": "Claude Sonnet 5.5 vs GPT-6.1 terra",
-    "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-anthropic-claude-sonnet-5-5",
+    "title": "Claude Opus 5.6 vs Claude Sonnet 5.5",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "anthropic-claude-sonnet-5-5"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-openai-gpt-6-1-terra",
-    "title": "Claude Fable 5.2 vs GPT-6.1 terra",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-gemini-genie-4",
+    "title": "Claude Opus 5.6 vs Genie 4",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "gemini-genie-4"
   },
   {
-    "slug": "anthropic-claude-mythos-5-2-vs-openai-gpt-6-1-terra",
-    "title": "Claude Mythos 5.2 vs GPT-6.1 terra",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-gemini-4-neon",
+    "title": "Claude Opus 5.6 vs Gemini 4 Neon",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "gemini-4-neon"
   },
   {
-    "slug": "gemini-genie-4-vs-openai-gpt-6-1-terra",
-    "title": "Genie 4 vs GPT-6.1 terra",
-    "modelA": "gemini-genie-4",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-gemini-4-carbon",
+    "title": "Claude Opus 5.6 vs Gemini 4 Carbon",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "gemini-4-carbon"
   },
   {
-    "slug": "gemini-4-neon-vs-openai-gpt-6-1-terra",
-    "title": "Gemini 4 Neon vs GPT-6.1 terra",
-    "modelA": "gemini-4-neon",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-gemini-4-hydrogen",
+    "title": "Claude Opus 5.6 vs Gemini 4 Hydrogen",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "gemini-4-carbon-vs-openai-gpt-6-1-terra",
-    "title": "Gemini 4 Carbon vs GPT-6.1 terra",
-    "modelA": "gemini-4-carbon",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-gemini-3-8-flash",
+    "title": "Claude Opus 5.6 vs Gemini 3.8 Flash",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "gemini-4-hydrogen-vs-openai-gpt-6-1-terra",
-    "title": "Gemini 4 Hydrogen vs GPT-6.1 terra",
-    "modelA": "gemini-4-hydrogen",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-deepseek-v4-pro",
+    "title": "Claude Opus 5.6 vs DeepSeek V4 Pro",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "deepseek-v4-pro"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-openai-gpt-6-1-terra",
-    "title": "Gemini 4 Helium Eap vs GPT-6.1 terra",
-    "modelA": "gemini-4-helium-eap",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-deepseek-v3-2",
+    "title": "Claude Opus 5.6 vs DeepSeek V3.2",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "deepseek-v3-2"
   },
   {
-    "slug": "deepseek-v4-pro-vs-openai-gpt-6-1-terra",
-    "title": "DeepSeek V4 Pro vs GPT-6.1 terra",
-    "modelA": "deepseek-v4-pro",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-deepseek-v3",
+    "title": "Claude Opus 5.6 vs DeepSeek V3",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "deepseek-v3"
   },
   {
-    "slug": "deepseek-v3-2-vs-openai-gpt-6-1-terra",
-    "title": "DeepSeek V3.2 vs GPT-6.1 terra",
-    "modelA": "deepseek-v3-2",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-deepseek-r1",
+    "title": "Claude Opus 5.6 vs DeepSeek r1",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "deepseek-r1"
   },
   {
-    "slug": "deepseek-v3-vs-openai-gpt-6-1-terra",
-    "title": "DeepSeek V3 vs GPT-6.1 terra",
-    "modelA": "deepseek-v3",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-deepseek-coder",
+    "title": "Claude Opus 5.6 vs DeepSeek Coder",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "deepseek-coder"
   },
   {
-    "slug": "deepseek-r1-vs-openai-gpt-6-1-terra",
-    "title": "DeepSeek r1 vs GPT-6.1 terra",
-    "modelA": "deepseek-r1",
-    "modelB": "openai-gpt-6-1-terra"
-  },
-  {
-    "slug": "deepseek-coder-vs-openai-gpt-6-1-terra",
-    "title": "DeepSeek Coder vs GPT-6.1 terra",
-    "modelA": "deepseek-coder",
-    "modelB": "openai-gpt-6-1-terra"
-  },
-  {
-    "slug": "openai-gpt-6-1-terra-vs-xai-grok-4-7",
-    "title": "GPT-6.1 terra vs Grok 4.7",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-7",
+    "title": "Claude Opus 5.6 vs Grok 4.7",
+    "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-7"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-xai-grok-4-6",
-    "title": "GPT-6.1 terra vs Grok 4.6",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-6",
+    "title": "Claude Opus 5.6 vs Grok 4.6",
+    "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-6"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-xai-grok-4-5",
-    "title": "GPT-6.1 terra vs Grok 4.5",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-5",
+    "title": "Claude Opus 5.6 vs Grok 4.5",
+    "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-xai-grok-4-3",
-    "title": "GPT-6.1 terra vs Grok 4.3",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-3",
+    "title": "Claude Opus 5.6 vs Grok 4.3",
+    "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-3"
   },
   {
-    "slug": "openai-gpt-6-1-terra-vs-xai-grok-4-20",
-    "title": "GPT-6.1 terra vs Grok 4.20",
-    "modelA": "openai-gpt-6-1-terra",
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-20",
+    "title": "Claude Opus 5.6 vs Grok 4.20",
+    "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-20"
   },
   {
-    "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-1-terra",
-    "title": "Zai Glm 5.4 vs GPT-6.1 terra",
-    "modelA": "mistral-zai-glm-5-4",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-mistral-zai-glm-5-4",
+    "title": "Claude Opus 5.6 vs Zai Glm 5.4",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "mistral-zai-glm-5-4"
   },
   {
-    "slug": "mistral-zai-glm-5-3-vs-openai-gpt-6-1-terra",
-    "title": "Zai Glm 5.3 vs GPT-6.1 terra",
-    "modelA": "mistral-zai-glm-5-3",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-mistral-zai-glm-5-3",
+    "title": "Claude Opus 5.6 vs Zai Glm 5.3",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "mistral-zai-glm-5-3"
   },
   {
-    "slug": "mistral-zai-glm-5-3-flash-vs-openai-gpt-6-1-terra",
-    "title": "Zai Glm 5.3 Flash vs GPT-6.1 terra",
-    "modelA": "mistral-zai-glm-5-3-flash",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-mistral-zai-glm-5-3-flash",
+    "title": "Claude Opus 5.6 vs Zai Glm 5.3 Flash",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
-    "slug": "mistral-zai-glm-5-vs-openai-gpt-6-1-terra",
-    "title": "Zai Glm 5 vs GPT-6.1 terra",
-    "modelA": "mistral-zai-glm-5",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-mistral-zai-glm-5",
+    "title": "Claude Opus 5.6 vs Zai Glm 5",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "mistral-5-nano-vs-openai-gpt-6-1-terra",
-    "title": "Mistral 5 Nano vs GPT-6.1 terra",
-    "modelA": "mistral-5-nano",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-mistral-5-nano",
+    "title": "Claude Opus 5.6 vs Mistral 5 Nano",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "mistral-5-nano"
   },
   {
-    "slug": "groq-qwen-qwen3-8-27b-vs-openai-gpt-6-1-terra",
-    "title": "qwen/qwen3.8-27b vs GPT-6.1 terra",
-    "modelA": "groq-qwen-qwen3-8-27b",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-groq-qwen-qwen3-8-27b",
+    "title": "Claude Opus 5.6 vs qwen/qwen3.8-27b",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "groq-qwen-qwen3-8-27b"
   },
   {
-    "slug": "groq-openai-gpt-oss-20b-vs-openai-gpt-6-1-terra",
-    "title": "openai/gpt-oss-20b vs GPT-6.1 terra",
-    "modelA": "groq-openai-gpt-oss-20b",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-groq-openai-gpt-oss-20b",
+    "title": "Claude Opus 5.6 vs openai/gpt-oss-20b",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "groq-openai-gpt-oss-20b"
   },
   {
-    "slug": "groq-openai-gpt-oss-120b-vs-openai-gpt-6-1-terra",
-    "title": "openai/gpt-oss-120b vs GPT-6.1 terra",
-    "modelA": "groq-openai-gpt-oss-120b",
-    "modelB": "openai-gpt-6-1-terra"
+    "slug": "anthropic-claude-opus-5-6-vs-groq-openai-gpt-oss-120b",
+    "title": "Claude Opus 5.6 vs openai/gpt-oss-120b",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "groq-openai-gpt-oss-120b"
+  },
+  {
+    "slug": "anthropic-claude-opus-5-5-vs-anthropic-claude-sonnet-5-6",
+    "title": "Claude Opus 5.5 vs Claude Sonnet 5.6",
+    "modelA": "anthropic-claude-opus-5-5",
+    "modelB": "anthropic-claude-sonnet-5-6"
+  },
+  {
+    "slug": "anthropic-claude-haiku-5-5-vs-anthropic-claude-sonnet-5-6",
+    "title": "Claude Haiku 5.5 vs Claude Sonnet 5.6",
+    "modelA": "anthropic-claude-haiku-5-5",
+    "modelB": "anthropic-claude-sonnet-5-6"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-5-vs-anthropic-claude-sonnet-5-6",
+    "title": "Claude Sonnet 5.5 vs Claude Sonnet 5.6",
+    "modelA": "anthropic-claude-sonnet-5-5",
+    "modelB": "anthropic-claude-sonnet-5-6"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-gemini-genie-4",
+    "title": "Claude Sonnet 5.6 vs Genie 4",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "gemini-genie-4"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-gemini-4-neon",
+    "title": "Claude Sonnet 5.6 vs Gemini 4 Neon",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "gemini-4-neon"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-gemini-4-carbon",
+    "title": "Claude Sonnet 5.6 vs Gemini 4 Carbon",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "gemini-4-carbon"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-gemini-4-hydrogen",
+    "title": "Claude Sonnet 5.6 vs Gemini 4 Hydrogen",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "gemini-4-hydrogen"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-gemini-3-8-flash",
+    "title": "Claude Sonnet 5.6 vs Gemini 3.8 Flash",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "gemini-3-8-flash"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-deepseek-v4-pro",
+    "title": "Claude Sonnet 5.6 vs DeepSeek V4 Pro",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "deepseek-v4-pro"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-deepseek-v3-2",
+    "title": "Claude Sonnet 5.6 vs DeepSeek V3.2",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "deepseek-v3-2"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-deepseek-v3",
+    "title": "Claude Sonnet 5.6 vs DeepSeek V3",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "deepseek-v3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-deepseek-r1",
+    "title": "Claude Sonnet 5.6 vs DeepSeek r1",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "deepseek-r1"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-deepseek-coder",
+    "title": "Claude Sonnet 5.6 vs DeepSeek Coder",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "deepseek-coder"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-7",
+    "title": "Claude Sonnet 5.6 vs Grok 4.7",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-4-7"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-6",
+    "title": "Claude Sonnet 5.6 vs Grok 4.6",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-4-6"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-5",
+    "title": "Claude Sonnet 5.6 vs Grok 4.5",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-4-5"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-3",
+    "title": "Claude Sonnet 5.6 vs Grok 4.3",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-4-3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-20",
+    "title": "Claude Sonnet 5.6 vs Grok 4.20",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-4-20"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-mistral-zai-glm-5-4",
+    "title": "Claude Sonnet 5.6 vs Zai Glm 5.4",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "mistral-zai-glm-5-4"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-mistral-zai-glm-5-3",
+    "title": "Claude Sonnet 5.6 vs Zai Glm 5.3",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "mistral-zai-glm-5-3"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-mistral-zai-glm-5-3-flash",
+    "title": "Claude Sonnet 5.6 vs Zai Glm 5.3 Flash",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "mistral-zai-glm-5-3-flash"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-mistral-zai-glm-5",
+    "title": "Claude Sonnet 5.6 vs Zai Glm 5",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "mistral-zai-glm-5"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-mistral-5-nano",
+    "title": "Claude Sonnet 5.6 vs Mistral 5 Nano",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "mistral-5-nano"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-groq-qwen-qwen3-8-27b",
+    "title": "Claude Sonnet 5.6 vs qwen/qwen3.8-27b",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "groq-qwen-qwen3-8-27b"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-groq-openai-gpt-oss-20b",
+    "title": "Claude Sonnet 5.6 vs openai/gpt-oss-20b",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "groq-openai-gpt-oss-20b"
+  },
+  {
+    "slug": "anthropic-claude-sonnet-5-6-vs-groq-openai-gpt-oss-120b",
+    "title": "Claude Sonnet 5.6 vs openai/gpt-oss-120b",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "groq-openai-gpt-oss-120b"
   },
   {
     "slug": "anthropic-claude-haiku-5-5-vs-anthropic-claude-opus-5-5",
@@ -910,18 +1228,6 @@
     "title": "Claude Opus 5.5 vs Claude Sonnet 5.5",
     "modelA": "anthropic-claude-opus-5-5",
     "modelB": "anthropic-claude-sonnet-5-5"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-anthropic-claude-opus-5-5",
-    "title": "Claude Fable 5.2 vs Claude Opus 5.5",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "anthropic-claude-opus-5-5"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-anthropic-claude-opus-5-5",
-    "title": "Claude Mythos 5.2 vs Claude Opus 5.5",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "anthropic-claude-opus-5-5"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-gemini-genie-4",
@@ -948,10 +1254,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-opus-5-5-vs-gemini-4-helium-eap",
-    "title": "Claude Opus 5.5 vs Gemini 4 Helium Eap",
+    "slug": "anthropic-claude-opus-5-5-vs-gemini-3-8-flash",
+    "title": "Claude Opus 5.5 vs Gemini 3.8 Flash",
     "modelA": "anthropic-claude-opus-5-5",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-deepseek-v4-pro",
@@ -1068,18 +1374,6 @@
     "modelB": "anthropic-claude-sonnet-5-5"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-anthropic-claude-haiku-5-5",
-    "title": "Claude Fable 5.2 vs Claude Haiku 5.5",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "anthropic-claude-haiku-5-5"
-  },
-  {
-    "slug": "anthropic-claude-haiku-5-5-vs-anthropic-claude-mythos-5-2",
-    "title": "Claude Haiku 5.5 vs Claude Mythos 5.2",
-    "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "anthropic-claude-mythos-5-2"
-  },
-  {
     "slug": "anthropic-claude-haiku-5-5-vs-gemini-genie-4",
     "title": "Claude Haiku 5.5 vs Genie 4",
     "modelA": "anthropic-claude-haiku-5-5",
@@ -1104,10 +1398,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-haiku-5-5-vs-gemini-4-helium-eap",
-    "title": "Claude Haiku 5.5 vs Gemini 4 Helium Eap",
+    "slug": "anthropic-claude-haiku-5-5-vs-gemini-3-8-flash",
+    "title": "Claude Haiku 5.5 vs Gemini 3.8 Flash",
     "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
     "slug": "anthropic-claude-haiku-5-5-vs-deepseek-v4-pro",
@@ -1218,18 +1512,6 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-anthropic-claude-sonnet-5-5",
-    "title": "Claude Fable 5.2 vs Claude Sonnet 5.5",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "anthropic-claude-sonnet-5-5"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-anthropic-claude-sonnet-5-5",
-    "title": "Claude Mythos 5.2 vs Claude Sonnet 5.5",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "anthropic-claude-sonnet-5-5"
-  },
-  {
     "slug": "anthropic-claude-sonnet-5-5-vs-gemini-genie-4",
     "title": "Claude Sonnet 5.5 vs Genie 4",
     "modelA": "anthropic-claude-sonnet-5-5",
@@ -1254,10 +1536,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "anthropic-claude-sonnet-5-5-vs-gemini-4-helium-eap",
-    "title": "Claude Sonnet 5.5 vs Gemini 4 Helium Eap",
+    "slug": "anthropic-claude-sonnet-5-5-vs-gemini-3-8-flash",
+    "title": "Claude Sonnet 5.5 vs Gemini 3.8 Flash",
     "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
     "slug": "anthropic-claude-sonnet-5-5-vs-deepseek-v4-pro",
@@ -1368,288 +1650,6 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "anthropic-claude-fable-5-2-vs-anthropic-claude-mythos-5-2",
-    "title": "Claude Fable 5.2 vs Claude Mythos 5.2",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "anthropic-claude-mythos-5-2"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-genie-4",
-    "title": "Claude Fable 5.2 vs Genie 4",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-genie-4"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-4-neon",
-    "title": "Claude Fable 5.2 vs Gemini 4 Neon",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-4-neon"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-4-carbon",
-    "title": "Claude Fable 5.2 vs Gemini 4 Carbon",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-4-carbon"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-4-hydrogen",
-    "title": "Claude Fable 5.2 vs Gemini 4 Hydrogen",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-4-hydrogen"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-gemini-4-helium-eap",
-    "title": "Claude Fable 5.2 vs Gemini 4 Helium Eap",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "gemini-4-helium-eap"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-deepseek-v4-pro",
-    "title": "Claude Fable 5.2 vs DeepSeek V4 Pro",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "deepseek-v4-pro"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-deepseek-v3-2",
-    "title": "Claude Fable 5.2 vs DeepSeek V3.2",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "deepseek-v3-2"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-deepseek-v3",
-    "title": "Claude Fable 5.2 vs DeepSeek V3",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "deepseek-v3"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-deepseek-r1",
-    "title": "Claude Fable 5.2 vs DeepSeek r1",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "deepseek-r1"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-deepseek-coder",
-    "title": "Claude Fable 5.2 vs DeepSeek Coder",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "deepseek-coder"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-xai-grok-4-7",
-    "title": "Claude Fable 5.2 vs Grok 4.7",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "xai-grok-4-7"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-xai-grok-4-6",
-    "title": "Claude Fable 5.2 vs Grok 4.6",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "xai-grok-4-6"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-xai-grok-4-5",
-    "title": "Claude Fable 5.2 vs Grok 4.5",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "xai-grok-4-5"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-xai-grok-4-3",
-    "title": "Claude Fable 5.2 vs Grok 4.3",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-xai-grok-4-20",
-    "title": "Claude Fable 5.2 vs Grok 4.20",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-zai-glm-5-4",
-    "title": "Claude Fable 5.2 vs Zai Glm 5.4",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-zai-glm-5-4"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-zai-glm-5-3",
-    "title": "Claude Fable 5.2 vs Zai Glm 5.3",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-zai-glm-5-3"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-zai-glm-5-3-flash",
-    "title": "Claude Fable 5.2 vs Zai Glm 5.3 Flash",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-zai-glm-5-3-flash"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-zai-glm-5",
-    "title": "Claude Fable 5.2 vs Zai Glm 5",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-zai-glm-5"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-mistral-5-nano",
-    "title": "Claude Fable 5.2 vs Mistral 5 Nano",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "mistral-5-nano"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-groq-qwen-qwen3-8-27b",
-    "title": "Claude Fable 5.2 vs qwen/qwen3.8-27b",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "groq-qwen-qwen3-8-27b"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-groq-openai-gpt-oss-20b",
-    "title": "Claude Fable 5.2 vs openai/gpt-oss-20b",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "groq-openai-gpt-oss-20b"
-  },
-  {
-    "slug": "anthropic-claude-fable-5-2-vs-groq-openai-gpt-oss-120b",
-    "title": "Claude Fable 5.2 vs openai/gpt-oss-120b",
-    "modelA": "anthropic-claude-fable-5-2",
-    "modelB": "groq-openai-gpt-oss-120b"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-genie-4",
-    "title": "Claude Mythos 5.2 vs Genie 4",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-genie-4"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-4-neon",
-    "title": "Claude Mythos 5.2 vs Gemini 4 Neon",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-4-neon"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-4-carbon",
-    "title": "Claude Mythos 5.2 vs Gemini 4 Carbon",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-4-carbon"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-4-hydrogen",
-    "title": "Claude Mythos 5.2 vs Gemini 4 Hydrogen",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-4-hydrogen"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-gemini-4-helium-eap",
-    "title": "Claude Mythos 5.2 vs Gemini 4 Helium Eap",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "gemini-4-helium-eap"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-deepseek-v4-pro",
-    "title": "Claude Mythos 5.2 vs DeepSeek V4 Pro",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "deepseek-v4-pro"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-deepseek-v3-2",
-    "title": "Claude Mythos 5.2 vs DeepSeek V3.2",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "deepseek-v3-2"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-deepseek-v3",
-    "title": "Claude Mythos 5.2 vs DeepSeek V3",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "deepseek-v3"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-deepseek-r1",
-    "title": "Claude Mythos 5.2 vs DeepSeek r1",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "deepseek-r1"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-deepseek-coder",
-    "title": "Claude Mythos 5.2 vs DeepSeek Coder",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "deepseek-coder"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-xai-grok-4-7",
-    "title": "Claude Mythos 5.2 vs Grok 4.7",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "xai-grok-4-7"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-xai-grok-4-6",
-    "title": "Claude Mythos 5.2 vs Grok 4.6",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "xai-grok-4-6"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-xai-grok-4-5",
-    "title": "Claude Mythos 5.2 vs Grok 4.5",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "xai-grok-4-5"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-xai-grok-4-3",
-    "title": "Claude Mythos 5.2 vs Grok 4.3",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-xai-grok-4-20",
-    "title": "Claude Mythos 5.2 vs Grok 4.20",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-zai-glm-5-4",
-    "title": "Claude Mythos 5.2 vs Zai Glm 5.4",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-zai-glm-5-4"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-zai-glm-5-3",
-    "title": "Claude Mythos 5.2 vs Zai Glm 5.3",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-zai-glm-5-3"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-zai-glm-5-3-flash",
-    "title": "Claude Mythos 5.2 vs Zai Glm 5.3 Flash",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-zai-glm-5-3-flash"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-zai-glm-5",
-    "title": "Claude Mythos 5.2 vs Zai Glm 5",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-zai-glm-5"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-mistral-5-nano",
-    "title": "Claude Mythos 5.2 vs Mistral 5 Nano",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "mistral-5-nano"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-groq-qwen-qwen3-8-27b",
-    "title": "Claude Mythos 5.2 vs qwen/qwen3.8-27b",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "groq-qwen-qwen3-8-27b"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-groq-openai-gpt-oss-20b",
-    "title": "Claude Mythos 5.2 vs openai/gpt-oss-20b",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "groq-openai-gpt-oss-20b"
-  },
-  {
-    "slug": "anthropic-claude-mythos-5-2-vs-groq-openai-gpt-oss-120b",
-    "title": "Claude Mythos 5.2 vs openai/gpt-oss-120b",
-    "modelA": "anthropic-claude-mythos-5-2",
-    "modelB": "groq-openai-gpt-oss-120b"
-  },
-  {
     "slug": "gemini-4-neon-vs-gemini-genie-4",
     "title": "Gemini 4 Neon vs Genie 4",
     "modelA": "gemini-4-neon",
@@ -1668,9 +1668,9 @@
     "modelB": "gemini-genie-4"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-gemini-genie-4",
-    "title": "Gemini 4 Helium Eap vs Genie 4",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-gemini-genie-4",
+    "title": "Gemini 3.8 Flash vs Genie 4",
+    "modelA": "gemini-3-8-flash",
     "modelB": "gemini-genie-4"
   },
   {
@@ -1794,9 +1794,9 @@
     "modelB": "gemini-4-neon"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-gemini-4-neon",
-    "title": "Gemini 4 Helium Eap vs Gemini 4 Neon",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-gemini-4-neon",
+    "title": "Gemini 3.8 Flash vs Gemini 4 Neon",
+    "modelA": "gemini-3-8-flash",
     "modelB": "gemini-4-neon"
   },
   {
@@ -1914,10 +1914,10 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
-    "slug": "gemini-4-carbon-vs-gemini-4-helium-eap",
-    "title": "Gemini 4 Carbon vs Gemini 4 Helium Eap",
-    "modelA": "gemini-4-carbon",
-    "modelB": "gemini-4-helium-eap"
+    "slug": "gemini-3-8-flash-vs-gemini-4-carbon",
+    "title": "Gemini 3.8 Flash vs Gemini 4 Carbon",
+    "modelA": "gemini-3-8-flash",
+    "modelB": "gemini-4-carbon"
   },
   {
     "slug": "deepseek-v4-pro-vs-gemini-4-carbon",
@@ -2028,9 +2028,9 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-gemini-4-hydrogen",
-    "title": "Gemini 4 Helium Eap vs Gemini 4 Hydrogen",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-gemini-4-hydrogen",
+    "title": "Gemini 3.8 Flash vs Gemini 4 Hydrogen",
+    "modelA": "gemini-3-8-flash",
     "modelB": "gemini-4-hydrogen"
   },
   {
@@ -2142,111 +2142,111 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
-    "slug": "deepseek-v4-pro-vs-gemini-4-helium-eap",
-    "title": "DeepSeek V4 Pro vs Gemini 4 Helium Eap",
+    "slug": "deepseek-v4-pro-vs-gemini-3-8-flash",
+    "title": "DeepSeek V4 Pro vs Gemini 3.8 Flash",
     "modelA": "deepseek-v4-pro",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "deepseek-v3-2-vs-gemini-4-helium-eap",
-    "title": "DeepSeek V3.2 vs Gemini 4 Helium Eap",
+    "slug": "deepseek-v3-2-vs-gemini-3-8-flash",
+    "title": "DeepSeek V3.2 vs Gemini 3.8 Flash",
     "modelA": "deepseek-v3-2",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "deepseek-v3-vs-gemini-4-helium-eap",
-    "title": "DeepSeek V3 vs Gemini 4 Helium Eap",
+    "slug": "deepseek-v3-vs-gemini-3-8-flash",
+    "title": "DeepSeek V3 vs Gemini 3.8 Flash",
     "modelA": "deepseek-v3",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "deepseek-r1-vs-gemini-4-helium-eap",
-    "title": "DeepSeek r1 vs Gemini 4 Helium Eap",
+    "slug": "deepseek-r1-vs-gemini-3-8-flash",
+    "title": "DeepSeek r1 vs Gemini 3.8 Flash",
     "modelA": "deepseek-r1",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "deepseek-coder-vs-gemini-4-helium-eap",
-    "title": "DeepSeek Coder vs Gemini 4 Helium Eap",
+    "slug": "deepseek-coder-vs-gemini-3-8-flash",
+    "title": "DeepSeek Coder vs Gemini 3.8 Flash",
     "modelA": "deepseek-coder",
-    "modelB": "gemini-4-helium-eap"
+    "modelB": "gemini-3-8-flash"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-xai-grok-4-7",
-    "title": "Gemini 4 Helium Eap vs Grok 4.7",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-xai-grok-4-7",
+    "title": "Gemini 3.8 Flash vs Grok 4.7",
+    "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-7"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-xai-grok-4-6",
-    "title": "Gemini 4 Helium Eap vs Grok 4.6",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-xai-grok-4-6",
+    "title": "Gemini 3.8 Flash vs Grok 4.6",
+    "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-6"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-xai-grok-4-5",
-    "title": "Gemini 4 Helium Eap vs Grok 4.5",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-xai-grok-4-5",
+    "title": "Gemini 3.8 Flash vs Grok 4.5",
+    "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-xai-grok-4-3",
-    "title": "Gemini 4 Helium Eap vs Grok 4.3",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-xai-grok-4-3",
+    "title": "Gemini 3.8 Flash vs Grok 4.3",
+    "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-3"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-xai-grok-4-20",
-    "title": "Gemini 4 Helium Eap vs Grok 4.20",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-xai-grok-4-20",
+    "title": "Gemini 3.8 Flash vs Grok 4.20",
+    "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-20"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-4",
-    "title": "Gemini 4 Helium Eap vs Zai Glm 5.4",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-4",
+    "title": "Gemini 3.8 Flash vs Zai Glm 5.4",
+    "modelA": "gemini-3-8-flash",
     "modelB": "mistral-zai-glm-5-4"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-3",
-    "title": "Gemini 4 Helium Eap vs Zai Glm 5.3",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-3",
+    "title": "Gemini 3.8 Flash vs Zai Glm 5.3",
+    "modelA": "gemini-3-8-flash",
     "modelB": "mistral-zai-glm-5-3"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5-3-flash",
-    "title": "Gemini 4 Helium Eap vs Zai Glm 5.3 Flash",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-3-flash",
+    "title": "Gemini 3.8 Flash vs Zai Glm 5.3 Flash",
+    "modelA": "gemini-3-8-flash",
     "modelB": "mistral-zai-glm-5-3-flash"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-mistral-zai-glm-5",
-    "title": "Gemini 4 Helium Eap vs Zai Glm 5",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5",
+    "title": "Gemini 3.8 Flash vs Zai Glm 5",
+    "modelA": "gemini-3-8-flash",
     "modelB": "mistral-zai-glm-5"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-mistral-5-nano",
-    "title": "Gemini 4 Helium Eap vs Mistral 5 Nano",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-mistral-5-nano",
+    "title": "Gemini 3.8 Flash vs Mistral 5 Nano",
+    "modelA": "gemini-3-8-flash",
     "modelB": "mistral-5-nano"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-groq-qwen-qwen3-8-27b",
-    "title": "Gemini 4 Helium Eap vs qwen/qwen3.8-27b",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-groq-qwen-qwen3-8-27b",
+    "title": "Gemini 3.8 Flash vs qwen/qwen3.8-27b",
+    "modelA": "gemini-3-8-flash",
     "modelB": "groq-qwen-qwen3-8-27b"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-groq-openai-gpt-oss-20b",
-    "title": "Gemini 4 Helium Eap vs openai/gpt-oss-20b",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-groq-openai-gpt-oss-20b",
+    "title": "Gemini 3.8 Flash vs openai/gpt-oss-20b",
+    "modelA": "gemini-3-8-flash",
     "modelB": "groq-openai-gpt-oss-20b"
   },
   {
-    "slug": "gemini-4-helium-eap-vs-groq-openai-gpt-oss-120b",
-    "title": "Gemini 4 Helium Eap vs openai/gpt-oss-120b",
-    "modelA": "gemini-4-helium-eap",
+    "slug": "gemini-3-8-flash-vs-groq-openai-gpt-oss-120b",
+    "title": "Gemini 3.8 Flash vs openai/gpt-oss-120b",
+    "modelA": "gemini-3-8-flash",
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {

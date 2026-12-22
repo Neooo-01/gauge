@@ -1,6 +1,54 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "events": [
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "slug": "openai-gpt-6-3-astra-law",
+      "name": "GPT-6.3 astra law",
+      "provider": "openai",
+      "providerLabel": "OpenAI",
+      "inputNew": 8.0,
+      "outputNew": 40.0
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "slug": "openai-gpt-6-2-cyber",
+      "name": "GPT-6.2 cyber",
+      "provider": "openai",
+      "providerLabel": "OpenAI",
+      "inputNew": 40.0,
+      "outputNew": 200.0
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "slug": "anthropic-claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "provider": "anthropic",
+      "providerLabel": "Anthropic",
+      "inputNew": 2.0,
+      "outputNew": 10.0
+    },
+    {
+      "date": "2026-12-22",
+      "type": "new",
+      "slug": "anthropic-claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "provider": "anthropic",
+      "providerLabel": "Anthropic",
+      "inputNew": 4.0,
+      "outputNew": 20.0
+    },
+    {
+      "date": "2026-12-22",
+      "type": "removed",
+      "slug": "gemini-4-helium-eap",
+      "name": "Gemini 4 Helium Eap",
+      "providerLabel": "Google Gemini",
+      "provider": "gemini"
+    },
     {
       "date": "2026-12-19",
       "type": "new",
