@@ -144,7 +144,7 @@ jobs:
             git pull -q --rebase --autostash -X theirs origin main # on a clash, keep today's data
             git push -q origin HEAD:main
             if [ "$HAS_MAIN_PUSH" = "true" ]; then
-              git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN || secrets.MAIN_REPO_SECRET }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
+              git push "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN || secrets.MAIN_REPO_SECRET }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
             fi
           fi
 
