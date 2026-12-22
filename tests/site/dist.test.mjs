@@ -124,3 +124,8 @@ test('change log shows the backfilled events', { skip: !built }, () => {
   const changes = JSON.parse(read(path.join(ROOT, 'src', 'data', 'history', 'changes.json')));
   if (changes.events.some((e) => !e.review)) assert.doesNotMatch(s, /No price changes yet/);
 });
+
+test('the stylesheet keeps the brand colors', { skip: !built }, () => {
+  const css = files.filter((f) => f.endsWith('.css')).map(read).join('\n');
+  for (const v of ['--c-signal:', '--c-bg:', '--brand-ink:']) assert.ok(css.includes(v), `${v} missing: Tailwind dropped the theme`);
+});
