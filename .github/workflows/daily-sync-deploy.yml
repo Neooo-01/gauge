@@ -141,7 +141,7 @@ jobs:
             echo "No data changes."
           else
             git commit -q -m "Daily prices $(date -u +%F) [skip ci]"
-            git pull -q --rebase -X theirs origin main # on a clash, keep today's data
+            git pull -q --rebase --autostash -X theirs origin main # on a clash, keep today's data
             git push -q origin HEAD:main
             if [ "$HAS_MAIN_PUSH" = "true" ]; then
               git push -q "https://x-access-token:${{ secrets.MAIN_REPO_TOKEN || secrets.MAIN_REPO_SECRET }}@github.com/${{ vars.MAIN_REPO }}.git" HEAD:main || echo "::warning::Could not push data to the main repo"
