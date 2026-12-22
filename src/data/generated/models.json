@@ -7414,18 +7414,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-hy4-flash",
         "name": "hy4-flash",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 18.2
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-flex",
-        "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -7475,18 +7475,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-hy4-flash",
         "name": "hy4-flash",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 18.2
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-flex",
-        "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -7536,18 +7536,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-hy4-flash",
         "name": "hy4-flash",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 18.2
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-flex",
-        "name": "glm-5p3-flash-flex",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 20.8
       }
     ]
   },
@@ -7597,18 +7597,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-gpt-oss-20b",
         "name": "gpt-oss-20b",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 15.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 18.2
       }
     ]
   },
@@ -7657,18 +7657,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "deepinfra-qwen-qwen3-32b",
         "name": "Qwen/Qwen3-32B",
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.13,
         "savingsPct": 13.3
-      },
-      {
-        "slug": "fireworks-ai-gpt-oss-20b",
-        "name": "gpt-oss-20b",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.1275,
-        "savingsPct": 15.0
       }
     ]
   },
@@ -7717,18 +7717,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "deepinfra-qwen-qwen3-32b",
         "name": "Qwen/Qwen3-32B",
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.13,
         "savingsPct": 13.3
-      },
-      {
-        "slug": "fireworks-ai-gpt-oss-20b",
-        "name": "gpt-oss-20b",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.1275,
-        "savingsPct": 15.0
       }
     ]
   },
@@ -7786,11 +7786,11 @@
         "savingsPct": 14.6
       },
       {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
         "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 20.2
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
       }
     ]
   },
@@ -7848,11 +7848,11 @@
         "savingsPct": 14.6
       },
       {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
         "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 20.2
+        "blendedPer1M": 0.13125,
+        "savingsPct": 14.6
       }
     ]
   },
@@ -15503,6 +15503,54 @@
     ]
   },
   {
+    "id": "fireworks_ai/accounts/fireworks/routers/minimax-m3p1-flash-spot",
+    "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+    "name": "minimax-m3p1-flash-spot",
+    "provider": "fireworks_ai",
+    "providerLabel": "Fireworks AI",
+    "providerWebsite": "https://docs.fireworks.ai/guides/spot-serverless",
+    "mode": "chat",
+    "inputPer1M": 0.075,
+    "outputPer1M": 0.3,
+    "blendedPer1M": 0.13125,
+    "cacheReadPer1M": 0.0075,
+    "cacheWritePer1M": null,
+    "batchInputPer1M": null,
+    "batchOutputPer1M": null,
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "rpm": null,
+    "tpm": null,
+    "modalities": [
+      "text"
+    ],
+    "capabilities": [
+      "Vision",
+      "Tool Calling",
+      "Reasoning",
+      "Prompt Caching",
+      "Structured Output"
+    ],
+    "deprecationDate": null,
+    "successorModel": null,
+    "cheaperAlternatives": [
+      {
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.105,
+        "savingsPct": 20.0
+      },
+      {
+        "slug": "fireworks-ai-hy4-flash-spot",
+        "name": "hy4-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.061375,
+        "savingsPct": 53.2
+      }
+    ]
+  },
+  {
     "id": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot",
     "slug": "fireworks-ai-deepseek-v4p1-flash-1214-us-spot",
     "name": "deepseek-v4p1-flash-1214-us-spot",
@@ -15556,11 +15604,11 @@
         "savingsPct": 20.0
       },
       {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
         "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 25.2
+        "blendedPer1M": 0.13125,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -16133,62 +16181,6 @@
     "id": "fireworks_ai/accounts/fireworks/models/cogito-v1-preview-llama-8b",
     "slug": "fireworks-ai-cogito-v1-preview-llama-8b",
     "name": "cogito-v1-preview-llama-8b",
-    "provider": "fireworks_ai",
-    "providerLabel": "Fireworks AI",
-    "providerWebsite": "https://fireworks.ai/pricing",
-    "mode": "chat",
-    "inputPer1M": 0.2,
-    "outputPer1M": 0.2,
-    "blendedPer1M": 0.2,
-    "cacheReadPer1M": null,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": null,
-    "batchOutputPer1M": null,
-    "maxInputTokens": 131072,
-    "maxOutputTokens": 131072,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [],
-    "deprecationDate": null,
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-meta-llama-guard-4-12b",
-        "name": "meta-llama/Llama-Guard-4-12B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.18,
-        "savingsPct": 10.0
-      },
-      {
-        "slug": "fireworks-ai-glm-5p3-flash-us-spot",
-        "name": "glm-5p3-flash-us-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.178125,
-        "savingsPct": 10.9
-      },
-      {
-        "slug": "gemini-2-5-flash-lite",
-        "name": "Gemini 2.5 Flash Lite",
-        "providerLabel": "Google Gemini",
-        "blendedPer1M": 0.175,
-        "savingsPct": 12.5
-      },
-      {
-        "slug": "deepseek-coder",
-        "name": "DeepSeek Coder",
-        "providerLabel": "DeepSeek",
-        "blendedPer1M": 0.175,
-        "savingsPct": 12.5
-      }
-    ]
-  },
-  {
-    "id": "fireworks_ai/accounts/fireworks/models/cogito-v1-preview-qwen-14b",
-    "slug": "fireworks-ai-cogito-v1-preview-qwen-14b",
-    "name": "cogito-v1-preview-qwen-14b",
     "provider": "fireworks_ai",
     "providerLabel": "Fireworks AI",
     "providerWebsite": "https://fireworks.ai/pricing",
@@ -17787,18 +17779,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "fireworks-ai-gpt-oss-20b",
         "name": "gpt-oss-20b",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.1275,
         "savingsPct": 15.0
-      },
-      {
-        "slug": "fireworks-ai-hy4-flash",
-        "name": "hy4-flash",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.12275,
-        "savingsPct": 18.2
       }
     ]
   },
@@ -17845,18 +17837,18 @@
         "savingsPct": 12.5
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 12.5
+      },
+      {
         "slug": "deepinfra-qwen-qwen3-32b",
         "name": "Qwen/Qwen3-32B",
         "providerLabel": "DeepInfra",
         "blendedPer1M": 0.13,
         "savingsPct": 13.3
-      },
-      {
-        "slug": "fireworks-ai-gpt-oss-20b",
-        "name": "gpt-oss-20b",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.1275,
-        "savingsPct": 15.0
       }
     ]
   },
@@ -17906,18 +17898,18 @@
         "savingsPct": 13.9
       },
       {
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
+        "providerLabel": "Fireworks AI",
+        "blendedPer1M": 0.13125,
+        "savingsPct": 13.9
+      },
+      {
         "slug": "fireworks-ai-hy4-flash",
         "name": "hy4-flash",
         "providerLabel": "Fireworks AI",
         "blendedPer1M": 0.12275,
         "savingsPct": 19.5
-      },
-      {
-        "slug": "fireworks-ai-inkling-2-mini-spot",
-        "name": "inkling-2-mini-spot",
-        "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.11875,
-        "savingsPct": 22.1
       }
     ]
   },
@@ -17971,11 +17963,11 @@
         "savingsPct": 15.3
       },
       {
-        "slug": "fireworks-ai-gpt-oss-20b",
-        "name": "gpt-oss-20b",
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
         "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.1275,
-        "savingsPct": 17.7
+        "blendedPer1M": 0.13125,
+        "savingsPct": 15.3
       }
     ]
   },
@@ -18031,11 +18023,11 @@
         "savingsPct": 16.0
       },
       {
-        "slug": "fireworks-ai-gpt-oss-20b",
-        "name": "gpt-oss-20b",
+        "slug": "fireworks-ai-minimax-m3p1-flash-spot",
+        "name": "minimax-m3p1-flash-spot",
         "providerLabel": "Fireworks AI",
-        "blendedPer1M": 0.1275,
-        "savingsPct": 18.4
+        "blendedPer1M": 0.13125,
+        "savingsPct": 16.0
       }
     ]
   },

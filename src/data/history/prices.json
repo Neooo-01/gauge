@@ -112,7 +112,6 @@
     "fireworks-ai-codegemma-7b",
     "fireworks-ai-cogito-v1-preview-llama-3b",
     "fireworks-ai-cogito-v1-preview-llama-8b",
-    "fireworks-ai-cogito-v1-preview-qwen-14b",
     "fireworks-ai-deepseek-coder-1b-base",
     "fireworks-ai-deepseek-r1-distill-qwen-1p5b",
     "fireworks-ai-deepseek-v4p1-flash-1214-flex",
@@ -138,6 +137,7 @@
     "fireworks-ai-llama-v3p2-3b",
     "fireworks-ai-llama-v3p2-3b-instruct",
     "fireworks-ai-minimax-m1-80k",
+    "fireworks-ai-minimax-m3p1-flash-spot",
     "fireworks-ai-ministral-3-3b-instruct-2512",
     "fireworks-ai-nemotron-lightning-3p5-30b-a3b",
     "fireworks-ai-nemotron-lightning-3p5-30b-a3b-spot",
@@ -1484,6 +1484,13 @@
         "2026-10-23",
         0.1,
         0.1
+      ]
+    ],
+    "fireworks-ai-minimax-m3p1-flash-spot": [
+      [
+        "2026-12-22",
+        0.075,
+        0.3
       ]
     ],
     "fireworks-ai-ministral-3-3b-instruct-2512": [
@@ -4423,6 +4430,11 @@
     },
     "fireworks-ai-minimax-m1-80k": {
       "name": "minimax-m1-80k",
+      "providerLabel": "Fireworks AI",
+      "provider": "fireworks_ai"
+    },
+    "fireworks-ai-minimax-m3p1-flash-spot": {
+      "name": "minimax-m3p1-flash-spot",
       "providerLabel": "Fireworks AI",
       "provider": "fireworks_ai"
     },
