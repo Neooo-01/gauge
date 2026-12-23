@@ -69,7 +69,7 @@
     "provider": "mistral",
     "label": "Mistral AI",
     "website": "https://docs.mistral.ai/getting-started/models/",
-    "modelCount": 45,
+    "modelCount": 46,
     "cheapestModel": {
       "slug": "mistral-ministral-3-3b-2512",
       "name": "Ministral 3 3B 2512",

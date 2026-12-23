@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T12:24:32.874Z",
-  "count": 1652,
+  "updatedAt": "2026-12-23T02:19:21.384Z",
+  "count": 1653,
   "urls": [
     "https://gaugeai.pages.dev/",
     "https://gaugeai.pages.dev/changes/",
@@ -1480,6 +1480,7 @@
     "https://gaugeai.pages.dev/models/mistral-codestral-latest/",
     "https://gaugeai.pages.dev/models/mistral-codestral-mamba-latest/",
     "https://gaugeai.pages.dev/models/mistral-deepseek-v4-1-flash-1017/",
+    "https://gaugeai.pages.dev/models/mistral-deepseek-v4-1-flash-1214/",
     "https://gaugeai.pages.dev/models/mistral-embed/",
     "https://gaugeai.pages.dev/models/mistral-glm-5-latest/",
     "https://gaugeai.pages.dev/models/mistral-large-3/",

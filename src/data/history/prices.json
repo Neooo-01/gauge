@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -226,6 +226,7 @@
     "mistral-codestral-latest",
     "mistral-codestral-mamba-latest",
     "mistral-deepseek-v4-1-flash-1017",
+    "mistral-deepseek-v4-1-flash-1214",
     "mistral-embed",
     "mistral-glm-5-latest",
     "mistral-large-2512",
@@ -2165,6 +2166,13 @@
     "mistral-deepseek-v4-1-flash-1017": [
       [
         "2026-10-31",
+        0.3,
+        1.2
+      ]
+    ],
+    "mistral-deepseek-v4-1-flash-1214": [
+      [
+        "2026-12-23",
         0.3,
         1.2
       ]
@@ -4900,6 +4908,11 @@
     },
     "mistral-deepseek-v4-1-flash-1017": {
       "name": "DeepSeek V4 1 Flash 1017",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    "mistral-deepseek-v4-1-flash-1214": {
+      "name": "DeepSeek V4 1 Flash 1214",
       "providerLabel": "Mistral AI",
       "provider": "mistral"
     },
