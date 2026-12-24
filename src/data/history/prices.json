@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -112,9 +112,9 @@
     "fireworks-ai-codegemma-7b",
     "fireworks-ai-cogito-v1-preview-llama-3b",
     "fireworks-ai-cogito-v1-preview-llama-8b",
+    "fireworks-ai-cogito-v1-preview-qwen-14b",
     "fireworks-ai-deepseek-coder-1b-base",
     "fireworks-ai-deepseek-r1-distill-qwen-1p5b",
-    "fireworks-ai-deepseek-v4p1-flash-1214-flex",
     "fireworks-ai-deepseek-v4p1-flash-1214-spot",
     "fireworks-ai-deepseek-v4p1-flash-1214-us-spot",
     "fireworks-ai-ernie-4p5-21b-a3b-pt",

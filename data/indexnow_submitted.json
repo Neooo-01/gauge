@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:19:21.384Z",
+  "updatedAt": "2026-12-24T02:21:35.984Z",
   "count": 1653,
   "urls": [
     "https://gaugeai.pages.dev/",
@@ -1366,9 +1366,9 @@
     "https://gaugeai.pages.dev/models/fireworks-ai-codegemma-7b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-llama-3b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-llama-8b/",
+    "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-qwen-14b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-coder-1b-base/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-r1-distill-qwen-1p5b/",
-    "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-v4p1-flash-1214-flex/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-v4p1-flash-1214-spot/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-v4p1-flash-1214-us-spot/",
     "https://gaugeai.pages.dev/models/fireworks-ai-ernie-4p5-21b-a3b-pt/",
