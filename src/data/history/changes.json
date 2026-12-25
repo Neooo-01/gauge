@@ -1,6 +1,14 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "events": [
+    {
+      "date": "2026-12-25",
+      "type": "removed",
+      "slug": "mistral-deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4 1 Flash 1214",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
     {
       "date": "2026-12-23",
       "type": "new",
