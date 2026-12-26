@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:21:11.963Z",
+  "updatedAt": "2026-12-26T02:16:00.301Z",
   "count": 1652,
   "urls": [
     "https://gaugeai.pages.dev/",
@@ -1366,7 +1366,6 @@
     "https://gaugeai.pages.dev/models/fireworks-ai-codegemma-7b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-llama-3b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-llama-8b/",
-    "https://gaugeai.pages.dev/models/fireworks-ai-cogito-v1-preview-qwen-14b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-coder-1b-base/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-r1-distill-qwen-1p5b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-deepseek-v4p1-flash-1214-spot/",
@@ -1380,6 +1379,7 @@
     "https://gaugeai.pages.dev/models/fireworks-ai-gpt-oss-20b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-hy4-flash-spot/",
     "https://gaugeai.pages.dev/models/fireworks-ai-hy4-flash/",
+    "https://gaugeai.pages.dev/models/fireworks-ai-hy4p1-flash/",
     "https://gaugeai.pages.dev/models/fireworks-ai-inkling-2-mini-spot/",
     "https://gaugeai.pages.dev/models/fireworks-ai-llama-guard-3-1b/",
     "https://gaugeai.pages.dev/models/fireworks-ai-llama-v2-70b/",
