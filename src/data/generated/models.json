@@ -9224,6 +9224,7 @@
     ],
     "capabilities": [
       "Tool Calling",
+      "Reasoning",
       "Prompt Caching",
       "Structured Output"
     ],
@@ -9252,8 +9253,8 @@
         "savingsPct": 27.3
       },
       {
-        "slug": "xai-grok-4-20-non-reasoning-gv2",
-        "name": "Grok 4.20 Non Reasoning gv2",
+        "slug": "xai-grok-4-20-reasoning-gv2",
+        "name": "Grok 4.20 Reasoning gv2",
         "providerLabel": "xAI (Grok)",
         "blendedPer1M": 1.5625,
         "savingsPct": 27.3
