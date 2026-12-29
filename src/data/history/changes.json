@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "events": [
+    {
+      "date": "2026-12-29",
+      "type": "price",
+      "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+      "provider": "together_ai",
+      "providerLabel": "Together AI",
+      "inputOld": 0.06,
+      "inputNew": 0.075,
+      "outputOld": 0.24,
+      "outputNew": 0.3,
+      "changePct": 25.0,
+      "review": false
+    },
+    {
+      "date": "2026-12-29",
+      "type": "removed",
+      "slug": "openai-gpt-4o-mini-realtime-preview-2024-12-17",
+      "name": "GPT-4o mini realtime preview (2024-12-17)",
+      "providerLabel": "OpenAI",
+      "provider": "openai"
+    },
     {
       "date": "2026-12-28",
       "type": "price",

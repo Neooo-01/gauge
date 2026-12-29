@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T02:16:00.301Z",
-  "count": 1652,
+  "updatedAt": "2026-12-29T03:22:41.624Z",
+  "count": 1653,
   "urls": [
     "https://gaugeai.pages.dev/",
     "https://gaugeai.pages.dev/changes/",
@@ -792,6 +792,7 @@
     "https://gaugeai.pages.dev/errors/node/err-invalid-file-url-host/",
     "https://gaugeai.pages.dev/errors/node/err-invalid-file-url-path/",
     "https://gaugeai.pages.dev/errors/node/err-invalid-handle-type/",
+    "https://gaugeai.pages.dev/errors/node/err-invalid-json5/",
     "https://gaugeai.pages.dev/errors/node/err-invalid-module-specifier/",
     "https://gaugeai.pages.dev/errors/node/err-invalid-module/",
     "https://gaugeai.pages.dev/errors/node/err-invalid-object-define-property/",
@@ -916,6 +917,7 @@
     "https://gaugeai.pages.dev/errors/node/err-tls-required-server-name/",
     "https://gaugeai.pages.dev/errors/node/err-tls-session-attack/",
     "https://gaugeai.pages.dev/errors/node/err-tls-sni-from-server/",
+    "https://gaugeai.pages.dev/errors/node/err-toml-parse/",
     "https://gaugeai.pages.dev/errors/node/err-trace-events-category-required/",
     "https://gaugeai.pages.dev/errors/node/err-trace-events-unavailable/",
     "https://gaugeai.pages.dev/errors/node/err-trailing-junk-after-stream-end/",
@@ -1520,7 +1522,6 @@
     "https://gaugeai.pages.dev/models/openai-gpt-4-1/",
     "https://gaugeai.pages.dev/models/openai-gpt-4o-audio-preview-2024-12-17/",
     "https://gaugeai.pages.dev/models/openai-gpt-4o-mini-audio-preview-2024-12-17/",
-    "https://gaugeai.pages.dev/models/openai-gpt-4o-mini-realtime-preview-2024-12-17/",
     "https://gaugeai.pages.dev/models/openai-gpt-4o-mini-transcribe/",
     "https://gaugeai.pages.dev/models/openai-gpt-4o-mini-tts/",
     "https://gaugeai.pages.dev/models/openai-gpt-4o-mini/",
