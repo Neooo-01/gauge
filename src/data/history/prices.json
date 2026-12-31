@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -219,11 +219,7 @@
     "mistral-5-flash",
     "mistral-5-nano",
     "mistral-code-agent-latest",
-    "mistral-code-fim-latest",
-    "mistral-code-latest",
-    "mistral-codestral-2508",
     "mistral-codestral-embed",
-    "mistral-codestral-latest",
     "mistral-codestral-mamba-latest",
     "mistral-deepseek-v4-1-flash-1017",
     "mistral-embed",

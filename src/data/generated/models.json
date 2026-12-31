@@ -8530,246 +8530,6 @@
     ]
   },
   {
-    "id": "mistral/mistral-code-fim-latest",
-    "slug": "mistral-code-fim-latest",
-    "name": "Mistral Code Fim Latest",
-    "provider": "mistral",
-    "providerLabel": "Mistral AI",
-    "providerWebsite": "https://docs.mistral.ai/models/model-cards/codestral-25-08",
-    "mode": "chat",
-    "inputPer1M": 0.3,
-    "outputPer1M": 0.9,
-    "blendedPer1M": 0.45,
-    "cacheReadPer1M": 0.03,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.15,
-    "batchOutputPer1M": 0.45,
-    "maxInputTokens": 256000,
-    "maxOutputTokens": 128000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output",
-      "Prompt Caching"
-    ],
-    "deprecationDate": "2026-12-31",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-qwen-qwen3-vl-235b-a22b-instruct",
-        "name": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.37,
-        "savingsPct": 17.8
-      },
-      {
-        "slug": "deepinfra-qwen-qwen3-5-35b-a3b",
-        "name": "Qwen/Qwen3.5-35B-A3B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.355,
-        "savingsPct": 21.1
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      },
-      {
-        "slug": "deepinfra-meta-llama-4-maverick-17b-128e-instruct-fp8",
-        "name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      }
-    ]
-  },
-  {
-    "id": "mistral/mistral-code-latest",
-    "slug": "mistral-code-latest",
-    "name": "Mistral Code Latest",
-    "provider": "mistral",
-    "providerLabel": "Mistral AI",
-    "providerWebsite": "https://docs.mistral.ai/models/model-cards/codestral-25-08",
-    "mode": "chat",
-    "inputPer1M": 0.3,
-    "outputPer1M": 0.9,
-    "blendedPer1M": 0.45,
-    "cacheReadPer1M": 0.03,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.15,
-    "batchOutputPer1M": 0.45,
-    "maxInputTokens": 256000,
-    "maxOutputTokens": 128000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output",
-      "Prompt Caching"
-    ],
-    "deprecationDate": "2026-12-31",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-qwen-qwen3-vl-235b-a22b-instruct",
-        "name": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.37,
-        "savingsPct": 17.8
-      },
-      {
-        "slug": "deepinfra-qwen-qwen3-5-35b-a3b",
-        "name": "Qwen/Qwen3.5-35B-A3B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.355,
-        "savingsPct": 21.1
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      },
-      {
-        "slug": "deepinfra-meta-llama-4-maverick-17b-128e-instruct-fp8",
-        "name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      }
-    ]
-  },
-  {
-    "id": "mistral/codestral-2508",
-    "slug": "mistral-codestral-2508",
-    "name": "Codestral 2508",
-    "provider": "mistral",
-    "providerLabel": "Mistral AI",
-    "providerWebsite": "https://docs.mistral.ai/models/model-cards/codestral-25-08",
-    "mode": "chat",
-    "inputPer1M": 0.3,
-    "outputPer1M": 0.9,
-    "blendedPer1M": 0.45,
-    "cacheReadPer1M": 0.03,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.15,
-    "batchOutputPer1M": 0.45,
-    "maxInputTokens": 256000,
-    "maxOutputTokens": 128000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output",
-      "Prompt Caching"
-    ],
-    "deprecationDate": "2026-12-31",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-qwen-qwen3-vl-235b-a22b-instruct",
-        "name": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.37,
-        "savingsPct": 17.8
-      },
-      {
-        "slug": "deepinfra-qwen-qwen3-5-35b-a3b",
-        "name": "Qwen/Qwen3.5-35B-A3B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.355,
-        "savingsPct": 21.1
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      },
-      {
-        "slug": "deepinfra-meta-llama-4-maverick-17b-128e-instruct-fp8",
-        "name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      }
-    ]
-  },
-  {
-    "id": "mistral/codestral-latest",
-    "slug": "mistral-codestral-latest",
-    "name": "Codestral Latest",
-    "provider": "mistral",
-    "providerLabel": "Mistral AI",
-    "providerWebsite": "https://docs.mistral.ai/models/model-cards/codestral-25-08",
-    "mode": "chat",
-    "inputPer1M": 0.3,
-    "outputPer1M": 0.9,
-    "blendedPer1M": 0.45,
-    "cacheReadPer1M": 0.03,
-    "cacheWritePer1M": null,
-    "batchInputPer1M": 0.15,
-    "batchOutputPer1M": 0.45,
-    "maxInputTokens": 256000,
-    "maxOutputTokens": 128000,
-    "rpm": null,
-    "tpm": null,
-    "modalities": [
-      "text"
-    ],
-    "capabilities": [
-      "Tool Calling",
-      "Structured Output",
-      "Prompt Caching"
-    ],
-    "deprecationDate": "2026-12-31",
-    "successorModel": null,
-    "cheaperAlternatives": [
-      {
-        "slug": "deepinfra-qwen-qwen3-vl-235b-a22b-instruct",
-        "name": "Qwen/Qwen3-VL-235B-A22B-Instruct",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.37,
-        "savingsPct": 17.8
-      },
-      {
-        "slug": "deepinfra-qwen-qwen3-5-35b-a3b",
-        "name": "Qwen/Qwen3.5-35B-A3B",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.355,
-        "savingsPct": 21.1
-      },
-      {
-        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1017-spot",
-        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
-        "providerLabel": "Together AI",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      },
-      {
-        "slug": "deepinfra-meta-llama-4-maverick-17b-128e-instruct-fp8",
-        "name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
-        "providerLabel": "DeepInfra",
-        "blendedPer1M": 0.35,
-        "savingsPct": 22.2
-      }
-    ]
-  },
-  {
     "id": "mistral/deepseek-v4-1-flash-1017",
     "slug": "mistral-deepseek-v4-1-flash-1017",
     "name": "DeepSeek V4 1 Flash 1017",
@@ -11830,18 +11590,18 @@
         "savingsPct": 14.3
       },
       {
-        "slug": "mistral-code-fim-latest",
-        "name": "Mistral Code Fim Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.45,
-        "savingsPct": 14.3
+        "slug": "groq-openai-gpt-oss-120b",
+        "name": "openai/gpt-oss-120b",
+        "providerLabel": "Groq",
+        "blendedPer1M": 0.425,
+        "savingsPct": 19.0
       },
       {
-        "slug": "mistral-code-latest",
-        "name": "Mistral Code Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.45,
-        "savingsPct": 14.3
+        "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "providerLabel": "Together AI",
+        "blendedPer1M": 0.42,
+        "savingsPct": 20.0
       }
     ]
   },
@@ -11896,11 +11656,11 @@
         "savingsPct": 19.6
       },
       {
-        "slug": "mistral-code-fim-latest",
-        "name": "Mistral Code Fim Latest",
-        "providerLabel": "Mistral AI",
-        "blendedPer1M": 0.45,
-        "savingsPct": 19.6
+        "slug": "groq-openai-gpt-oss-120b",
+        "name": "openai/gpt-oss-120b",
+        "providerLabel": "Groq",
+        "blendedPer1M": 0.425,
+        "savingsPct": 24.1
       }
     ]
   },

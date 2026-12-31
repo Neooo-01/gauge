@@ -1,16 +1,16 @@
 {
-  "syncedAt": "2026-12-30T02:19:32.509653+00:00",
+  "syncedAt": "2026-12-31T02:19:15.937425+00:00",
   "counts": {
-    "models": 378,
+    "models": 374,
     "providers": 12,
     "comparisons": 528,
     "httpErrors": 58,
     "pgErrors": 263,
     "exitCodes": 15,
-    "nodeErrors": 388,
+    "nodeErrors": 390,
     "tools": 6,
-    "priceEventsToday": 0,
-    "totalProgrammaticPages": 1648
+    "priceEventsToday": 4,
+    "totalProgrammaticPages": 1646
   },
   "sources": [
     {

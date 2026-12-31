@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "events": [
+    {
+      "date": "2026-12-31",
+      "type": "removed",
+      "slug": "mistral-code-fim-latest",
+      "name": "Mistral Code Fim Latest",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "removed",
+      "slug": "mistral-code-latest",
+      "name": "Mistral Code Latest",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "removed",
+      "slug": "mistral-codestral-2508",
+      "name": "Codestral 2508",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "removed",
+      "slug": "mistral-codestral-latest",
+      "name": "Codestral Latest",
+      "providerLabel": "Mistral AI",
+      "provider": "mistral"
+    },
     {
       "date": "2026-12-29",
       "type": "price",
