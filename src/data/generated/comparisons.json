@@ -114,6 +114,12 @@
     "modelB": "openai-gpt-6-3-astra"
   },
   {
+    "slug": "openai-gpt-6-3-astra-vs-xai-grok-5-beta",
+    "title": "GPT-6.3 astra vs Grok 5 Beta",
+    "modelA": "openai-gpt-6-3-astra",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "openai-gpt-6-3-astra-vs-xai-grok-4-7",
     "title": "GPT-6.3 astra vs Grok 4.7",
     "modelA": "openai-gpt-6-3-astra",
@@ -136,12 +142,6 @@
     "title": "GPT-6.3 astra vs Grok 4.3",
     "modelA": "openai-gpt-6-3-astra",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "openai-gpt-6-3-astra-vs-xai-grok-4-20",
-    "title": "GPT-6.3 astra vs Grok 4.20",
-    "modelA": "openai-gpt-6-3-astra",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-3-astra",
@@ -300,6 +300,12 @@
     "modelB": "openai-gpt-6-2-sol"
   },
   {
+    "slug": "openai-gpt-6-2-sol-vs-xai-grok-5-beta",
+    "title": "GPT-6.2 sol vs Grok 5 Beta",
+    "modelA": "openai-gpt-6-2-sol",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "openai-gpt-6-2-sol-vs-xai-grok-4-7",
     "title": "GPT-6.2 sol vs Grok 4.7",
     "modelA": "openai-gpt-6-2-sol",
@@ -322,12 +328,6 @@
     "title": "GPT-6.2 sol vs Grok 4.3",
     "modelA": "openai-gpt-6-2-sol",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "openai-gpt-6-2-sol-vs-xai-grok-4-20",
-    "title": "GPT-6.2 sol vs Grok 4.20",
-    "modelA": "openai-gpt-6-2-sol",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-2-sol",
@@ -480,6 +480,12 @@
     "modelB": "openai-gpt-6-2-astra"
   },
   {
+    "slug": "openai-gpt-6-2-astra-vs-xai-grok-5-beta",
+    "title": "GPT-6.2 astra vs Grok 5 Beta",
+    "modelA": "openai-gpt-6-2-astra",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "openai-gpt-6-2-astra-vs-xai-grok-4-7",
     "title": "GPT-6.2 astra vs Grok 4.7",
     "modelA": "openai-gpt-6-2-astra",
@@ -502,12 +508,6 @@
     "title": "GPT-6.2 astra vs Grok 4.3",
     "modelA": "openai-gpt-6-2-astra",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "openai-gpt-6-2-astra-vs-xai-grok-4-20",
-    "title": "GPT-6.2 astra vs Grok 4.20",
-    "modelA": "openai-gpt-6-2-astra",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-2-astra",
@@ -654,6 +654,12 @@
     "modelB": "openai-gpt-6-2-cyber"
   },
   {
+    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-5-beta",
+    "title": "GPT-6.2 cyber vs Grok 5 Beta",
+    "modelA": "openai-gpt-6-2-cyber",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-7",
     "title": "GPT-6.2 cyber vs Grok 4.7",
     "modelA": "openai-gpt-6-2-cyber",
@@ -676,12 +682,6 @@
     "title": "GPT-6.2 cyber vs Grok 4.3",
     "modelA": "openai-gpt-6-2-cyber",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "openai-gpt-6-2-cyber-vs-xai-grok-4-20",
-    "title": "GPT-6.2 cyber vs Grok 4.20",
-    "modelA": "openai-gpt-6-2-cyber",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-2-cyber",
@@ -822,6 +822,12 @@
     "modelB": "openai-gpt-6-1-sol"
   },
   {
+    "slug": "openai-gpt-6-1-sol-vs-xai-grok-5-beta",
+    "title": "GPT-6.1 sol vs Grok 5 Beta",
+    "modelA": "openai-gpt-6-1-sol",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "openai-gpt-6-1-sol-vs-xai-grok-4-7",
     "title": "GPT-6.1 sol vs Grok 4.7",
     "modelA": "openai-gpt-6-1-sol",
@@ -844,12 +850,6 @@
     "title": "GPT-6.1 sol vs Grok 4.3",
     "modelA": "openai-gpt-6-1-sol",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "openai-gpt-6-1-sol-vs-xai-grok-4-20",
-    "title": "GPT-6.1 sol vs Grok 4.20",
-    "modelA": "openai-gpt-6-1-sol",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-4-vs-openai-gpt-6-1-sol",
@@ -984,6 +984,12 @@
     "modelB": "deepseek-coder"
   },
   {
+    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-5-beta",
+    "title": "Claude Opus 5.6 vs Grok 5 Beta",
+    "modelA": "anthropic-claude-opus-5-6",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-7",
     "title": "Claude Opus 5.6 vs Grok 4.7",
     "modelA": "anthropic-claude-opus-5-6",
@@ -1006,12 +1012,6 @@
     "title": "Claude Opus 5.6 vs Grok 4.3",
     "modelA": "anthropic-claude-opus-5-6",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-opus-5-6-vs-xai-grok-4-20",
-    "title": "Claude Opus 5.6 vs Grok 4.20",
-    "modelA": "anthropic-claude-opus-5-6",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "anthropic-claude-opus-5-6-vs-mistral-zai-glm-5-4",
@@ -1140,6 +1140,12 @@
     "modelB": "deepseek-coder"
   },
   {
+    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-5-beta",
+    "title": "Claude Sonnet 5.6 vs Grok 5 Beta",
+    "modelA": "anthropic-claude-sonnet-5-6",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-7",
     "title": "Claude Sonnet 5.6 vs Grok 4.7",
     "modelA": "anthropic-claude-sonnet-5-6",
@@ -1162,12 +1168,6 @@
     "title": "Claude Sonnet 5.6 vs Grok 4.3",
     "modelA": "anthropic-claude-sonnet-5-6",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-sonnet-5-6-vs-xai-grok-4-20",
-    "title": "Claude Sonnet 5.6 vs Grok 4.20",
-    "modelA": "anthropic-claude-sonnet-5-6",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "anthropic-claude-sonnet-5-6-vs-mistral-zai-glm-5-4",
@@ -1290,6 +1290,12 @@
     "modelB": "deepseek-coder"
   },
   {
+    "slug": "anthropic-claude-opus-5-5-vs-xai-grok-5-beta",
+    "title": "Claude Opus 5.5 vs Grok 5 Beta",
+    "modelA": "anthropic-claude-opus-5-5",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "anthropic-claude-opus-5-5-vs-xai-grok-4-7",
     "title": "Claude Opus 5.5 vs Grok 4.7",
     "modelA": "anthropic-claude-opus-5-5",
@@ -1312,12 +1318,6 @@
     "title": "Claude Opus 5.5 vs Grok 4.3",
     "modelA": "anthropic-claude-opus-5-5",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-opus-5-5-vs-xai-grok-4-20",
-    "title": "Claude Opus 5.5 vs Grok 4.20",
-    "modelA": "anthropic-claude-opus-5-5",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "anthropic-claude-opus-5-5-vs-mistral-zai-glm-5-4",
@@ -1434,6 +1434,12 @@
     "modelB": "deepseek-coder"
   },
   {
+    "slug": "anthropic-claude-haiku-5-5-vs-xai-grok-5-beta",
+    "title": "Claude Haiku 5.5 vs Grok 5 Beta",
+    "modelA": "anthropic-claude-haiku-5-5",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "anthropic-claude-haiku-5-5-vs-xai-grok-4-7",
     "title": "Claude Haiku 5.5 vs Grok 4.7",
     "modelA": "anthropic-claude-haiku-5-5",
@@ -1456,12 +1462,6 @@
     "title": "Claude Haiku 5.5 vs Grok 4.3",
     "modelA": "anthropic-claude-haiku-5-5",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-haiku-5-5-vs-xai-grok-4-20",
-    "title": "Claude Haiku 5.5 vs Grok 4.20",
-    "modelA": "anthropic-claude-haiku-5-5",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "anthropic-claude-haiku-5-5-vs-mistral-zai-glm-5-4",
@@ -1572,6 +1572,12 @@
     "modelB": "deepseek-coder"
   },
   {
+    "slug": "anthropic-claude-sonnet-5-5-vs-xai-grok-5-beta",
+    "title": "Claude Sonnet 5.5 vs Grok 5 Beta",
+    "modelA": "anthropic-claude-sonnet-5-5",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "anthropic-claude-sonnet-5-5-vs-xai-grok-4-7",
     "title": "Claude Sonnet 5.5 vs Grok 4.7",
     "modelA": "anthropic-claude-sonnet-5-5",
@@ -1594,12 +1600,6 @@
     "title": "Claude Sonnet 5.5 vs Grok 4.3",
     "modelA": "anthropic-claude-sonnet-5-5",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "anthropic-claude-sonnet-5-5-vs-xai-grok-4-20",
-    "title": "Claude Sonnet 5.5 vs Grok 4.20",
-    "modelA": "anthropic-claude-sonnet-5-5",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "anthropic-claude-sonnet-5-5-vs-mistral-zai-glm-5-4",
@@ -1704,6 +1704,12 @@
     "modelB": "gemini-genie-4"
   },
   {
+    "slug": "gemini-genie-4-vs-xai-grok-5-beta",
+    "title": "Genie 4 vs Grok 5 Beta",
+    "modelA": "gemini-genie-4",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "gemini-genie-4-vs-xai-grok-4-7",
     "title": "Genie 4 vs Grok 4.7",
     "modelA": "gemini-genie-4",
@@ -1726,12 +1732,6 @@
     "title": "Genie 4 vs Grok 4.3",
     "modelA": "gemini-genie-4",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "gemini-genie-4-vs-xai-grok-4-20",
-    "title": "Genie 4 vs Grok 4.20",
-    "modelA": "gemini-genie-4",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "gemini-genie-4-vs-mistral-zai-glm-5-4",
@@ -1830,6 +1830,12 @@
     "modelB": "gemini-4-neon"
   },
   {
+    "slug": "gemini-4-neon-vs-xai-grok-5-beta",
+    "title": "Gemini 4 Neon vs Grok 5 Beta",
+    "modelA": "gemini-4-neon",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "gemini-4-neon-vs-xai-grok-4-7",
     "title": "Gemini 4 Neon vs Grok 4.7",
     "modelA": "gemini-4-neon",
@@ -1852,12 +1858,6 @@
     "title": "Gemini 4 Neon vs Grok 4.3",
     "modelA": "gemini-4-neon",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "gemini-4-neon-vs-xai-grok-4-20",
-    "title": "Gemini 4 Neon vs Grok 4.20",
-    "modelA": "gemini-4-neon",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "gemini-4-neon-vs-mistral-zai-glm-5-4",
@@ -1950,6 +1950,12 @@
     "modelB": "gemini-4-carbon"
   },
   {
+    "slug": "gemini-4-carbon-vs-xai-grok-5-beta",
+    "title": "Gemini 4 Carbon vs Grok 5 Beta",
+    "modelA": "gemini-4-carbon",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "gemini-4-carbon-vs-xai-grok-4-7",
     "title": "Gemini 4 Carbon vs Grok 4.7",
     "modelA": "gemini-4-carbon",
@@ -1972,12 +1978,6 @@
     "title": "Gemini 4 Carbon vs Grok 4.3",
     "modelA": "gemini-4-carbon",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "gemini-4-carbon-vs-xai-grok-4-20",
-    "title": "Gemini 4 Carbon vs Grok 4.20",
-    "modelA": "gemini-4-carbon",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "gemini-4-carbon-vs-mistral-zai-glm-5-4",
@@ -2064,6 +2064,12 @@
     "modelB": "gemini-4-hydrogen"
   },
   {
+    "slug": "gemini-4-hydrogen-vs-xai-grok-5-beta",
+    "title": "Gemini 4 Hydrogen vs Grok 5 Beta",
+    "modelA": "gemini-4-hydrogen",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "gemini-4-hydrogen-vs-xai-grok-4-7",
     "title": "Gemini 4 Hydrogen vs Grok 4.7",
     "modelA": "gemini-4-hydrogen",
@@ -2086,12 +2092,6 @@
     "title": "Gemini 4 Hydrogen vs Grok 4.3",
     "modelA": "gemini-4-hydrogen",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "gemini-4-hydrogen-vs-xai-grok-4-20",
-    "title": "Gemini 4 Hydrogen vs Grok 4.20",
-    "modelA": "gemini-4-hydrogen",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "gemini-4-hydrogen-vs-mistral-zai-glm-5-4",
@@ -2172,6 +2172,12 @@
     "modelB": "gemini-3-8-flash"
   },
   {
+    "slug": "gemini-3-8-flash-vs-xai-grok-5-beta",
+    "title": "Gemini 3.8 Flash vs Grok 5 Beta",
+    "modelA": "gemini-3-8-flash",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "gemini-3-8-flash-vs-xai-grok-4-7",
     "title": "Gemini 3.8 Flash vs Grok 4.7",
     "modelA": "gemini-3-8-flash",
@@ -2194,12 +2200,6 @@
     "title": "Gemini 3.8 Flash vs Grok 4.3",
     "modelA": "gemini-3-8-flash",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "gemini-3-8-flash-vs-xai-grok-4-20",
-    "title": "Gemini 3.8 Flash vs Grok 4.20",
-    "modelA": "gemini-3-8-flash",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "gemini-3-8-flash-vs-mistral-zai-glm-5-4",
@@ -2274,6 +2274,12 @@
     "modelB": "deepseek-v4-pro"
   },
   {
+    "slug": "deepseek-v4-pro-vs-xai-grok-5-beta",
+    "title": "DeepSeek V4 Pro vs Grok 5 Beta",
+    "modelA": "deepseek-v4-pro",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "deepseek-v4-pro-vs-xai-grok-4-7",
     "title": "DeepSeek V4 Pro vs Grok 4.7",
     "modelA": "deepseek-v4-pro",
@@ -2296,12 +2302,6 @@
     "title": "DeepSeek V4 Pro vs Grok 4.3",
     "modelA": "deepseek-v4-pro",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "deepseek-v4-pro-vs-xai-grok-4-20",
-    "title": "DeepSeek V4 Pro vs Grok 4.20",
-    "modelA": "deepseek-v4-pro",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "deepseek-v4-pro-vs-mistral-zai-glm-5-4",
@@ -2370,6 +2370,12 @@
     "modelB": "deepseek-v3-2"
   },
   {
+    "slug": "deepseek-v3-2-vs-xai-grok-5-beta",
+    "title": "DeepSeek V3.2 vs Grok 5 Beta",
+    "modelA": "deepseek-v3-2",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "deepseek-v3-2-vs-xai-grok-4-7",
     "title": "DeepSeek V3.2 vs Grok 4.7",
     "modelA": "deepseek-v3-2",
@@ -2392,12 +2398,6 @@
     "title": "DeepSeek V3.2 vs Grok 4.3",
     "modelA": "deepseek-v3-2",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "deepseek-v3-2-vs-xai-grok-4-20",
-    "title": "DeepSeek V3.2 vs Grok 4.20",
-    "modelA": "deepseek-v3-2",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "deepseek-v3-2-vs-mistral-zai-glm-5-4",
@@ -2460,6 +2460,12 @@
     "modelB": "deepseek-v3"
   },
   {
+    "slug": "deepseek-v3-vs-xai-grok-5-beta",
+    "title": "DeepSeek V3 vs Grok 5 Beta",
+    "modelA": "deepseek-v3",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "deepseek-v3-vs-xai-grok-4-7",
     "title": "DeepSeek V3 vs Grok 4.7",
     "modelA": "deepseek-v3",
@@ -2482,12 +2488,6 @@
     "title": "DeepSeek V3 vs Grok 4.3",
     "modelA": "deepseek-v3",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "deepseek-v3-vs-xai-grok-4-20",
-    "title": "DeepSeek V3 vs Grok 4.20",
-    "modelA": "deepseek-v3",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "deepseek-v3-vs-mistral-zai-glm-5-4",
@@ -2544,6 +2544,12 @@
     "modelB": "deepseek-r1"
   },
   {
+    "slug": "deepseek-r1-vs-xai-grok-5-beta",
+    "title": "DeepSeek r1 vs Grok 5 Beta",
+    "modelA": "deepseek-r1",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "deepseek-r1-vs-xai-grok-4-7",
     "title": "DeepSeek r1 vs Grok 4.7",
     "modelA": "deepseek-r1",
@@ -2566,12 +2572,6 @@
     "title": "DeepSeek r1 vs Grok 4.3",
     "modelA": "deepseek-r1",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "deepseek-r1-vs-xai-grok-4-20",
-    "title": "DeepSeek r1 vs Grok 4.20",
-    "modelA": "deepseek-r1",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "deepseek-r1-vs-mistral-zai-glm-5-4",
@@ -2622,6 +2622,12 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
+    "slug": "deepseek-coder-vs-xai-grok-5-beta",
+    "title": "DeepSeek Coder vs Grok 5 Beta",
+    "modelA": "deepseek-coder",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "deepseek-coder-vs-xai-grok-4-7",
     "title": "DeepSeek Coder vs Grok 4.7",
     "modelA": "deepseek-coder",
@@ -2644,12 +2650,6 @@
     "title": "DeepSeek Coder vs Grok 4.3",
     "modelA": "deepseek-coder",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "deepseek-coder-vs-xai-grok-4-20",
-    "title": "DeepSeek Coder vs Grok 4.20",
-    "modelA": "deepseek-coder",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "deepseek-coder-vs-mistral-zai-glm-5-4",
@@ -2700,6 +2700,78 @@
     "modelB": "groq-openai-gpt-oss-120b"
   },
   {
+    "slug": "xai-grok-4-7-vs-xai-grok-5-beta",
+    "title": "Grok 4.7 vs Grok 5 Beta",
+    "modelA": "xai-grok-4-7",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "xai-grok-4-6-vs-xai-grok-5-beta",
+    "title": "Grok 4.6 vs Grok 5 Beta",
+    "modelA": "xai-grok-4-6",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "xai-grok-4-5-vs-xai-grok-5-beta",
+    "title": "Grok 4.5 vs Grok 5 Beta",
+    "modelA": "xai-grok-4-5",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "xai-grok-4-3-vs-xai-grok-5-beta",
+    "title": "Grok 4.3 vs Grok 5 Beta",
+    "modelA": "xai-grok-4-3",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "mistral-zai-glm-5-4-vs-xai-grok-5-beta",
+    "title": "Zai Glm 5.4 vs Grok 5 Beta",
+    "modelA": "mistral-zai-glm-5-4",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-vs-xai-grok-5-beta",
+    "title": "Zai Glm 5.3 vs Grok 5 Beta",
+    "modelA": "mistral-zai-glm-5-3",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "mistral-zai-glm-5-3-flash-vs-xai-grok-5-beta",
+    "title": "Zai Glm 5.3 Flash vs Grok 5 Beta",
+    "modelA": "mistral-zai-glm-5-3-flash",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "mistral-zai-glm-5-vs-xai-grok-5-beta",
+    "title": "Zai Glm 5 vs Grok 5 Beta",
+    "modelA": "mistral-zai-glm-5",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "mistral-5-nano-vs-xai-grok-5-beta",
+    "title": "Mistral 5 Nano vs Grok 5 Beta",
+    "modelA": "mistral-5-nano",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "groq-qwen-qwen3-8-27b-vs-xai-grok-5-beta",
+    "title": "qwen/qwen3.8-27b vs Grok 5 Beta",
+    "modelA": "groq-qwen-qwen3-8-27b",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-20b-vs-xai-grok-5-beta",
+    "title": "openai/gpt-oss-20b vs Grok 5 Beta",
+    "modelA": "groq-openai-gpt-oss-20b",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
+    "slug": "groq-openai-gpt-oss-120b-vs-xai-grok-5-beta",
+    "title": "openai/gpt-oss-120b vs Grok 5 Beta",
+    "modelA": "groq-openai-gpt-oss-120b",
+    "modelB": "xai-grok-5-beta"
+  },
+  {
     "slug": "xai-grok-4-6-vs-xai-grok-4-7",
     "title": "Grok 4.6 vs Grok 4.7",
     "modelA": "xai-grok-4-6",
@@ -2715,12 +2787,6 @@
     "slug": "xai-grok-4-3-vs-xai-grok-4-7",
     "title": "Grok 4.3 vs Grok 4.7",
     "modelA": "xai-grok-4-3",
-    "modelB": "xai-grok-4-7"
-  },
-  {
-    "slug": "xai-grok-4-20-vs-xai-grok-4-7",
-    "title": "Grok 4.20 vs Grok 4.7",
-    "modelA": "xai-grok-4-20",
     "modelB": "xai-grok-4-7"
   },
   {
@@ -2784,12 +2850,6 @@
     "modelB": "xai-grok-4-6"
   },
   {
-    "slug": "xai-grok-4-20-vs-xai-grok-4-6",
-    "title": "Grok 4.20 vs Grok 4.6",
-    "modelA": "xai-grok-4-20",
-    "modelB": "xai-grok-4-6"
-  },
-  {
     "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-6",
     "title": "Zai Glm 5.4 vs Grok 4.6",
     "modelA": "mistral-zai-glm-5-4",
@@ -2844,12 +2904,6 @@
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "xai-grok-4-20-vs-xai-grok-4-5",
-    "title": "Grok 4.20 vs Grok 4.5",
-    "modelA": "xai-grok-4-20",
-    "modelB": "xai-grok-4-5"
-  },
-  {
     "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-5",
     "title": "Zai Glm 5.4 vs Grok 4.5",
     "modelA": "mistral-zai-glm-5-4",
@@ -2898,12 +2952,6 @@
     "modelB": "xai-grok-4-5"
   },
   {
-    "slug": "xai-grok-4-20-vs-xai-grok-4-3",
-    "title": "Grok 4.20 vs Grok 4.3",
-    "modelA": "xai-grok-4-20",
-    "modelB": "xai-grok-4-3"
-  },
-  {
     "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-3",
     "title": "Zai Glm 5.4 vs Grok 4.3",
     "modelA": "mistral-zai-glm-5-4",
@@ -2950,54 +2998,6 @@
     "title": "openai/gpt-oss-120b vs Grok 4.3",
     "modelA": "groq-openai-gpt-oss-120b",
     "modelB": "xai-grok-4-3"
-  },
-  {
-    "slug": "mistral-zai-glm-5-4-vs-xai-grok-4-20",
-    "title": "Zai Glm 5.4 vs Grok 4.20",
-    "modelA": "mistral-zai-glm-5-4",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "mistral-zai-glm-5-3-vs-xai-grok-4-20",
-    "title": "Zai Glm 5.3 vs Grok 4.20",
-    "modelA": "mistral-zai-glm-5-3",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "mistral-zai-glm-5-3-flash-vs-xai-grok-4-20",
-    "title": "Zai Glm 5.3 Flash vs Grok 4.20",
-    "modelA": "mistral-zai-glm-5-3-flash",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "mistral-zai-glm-5-vs-xai-grok-4-20",
-    "title": "Zai Glm 5 vs Grok 4.20",
-    "modelA": "mistral-zai-glm-5",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "mistral-5-nano-vs-xai-grok-4-20",
-    "title": "Mistral 5 Nano vs Grok 4.20",
-    "modelA": "mistral-5-nano",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "groq-qwen-qwen3-8-27b-vs-xai-grok-4-20",
-    "title": "qwen/qwen3.8-27b vs Grok 4.20",
-    "modelA": "groq-qwen-qwen3-8-27b",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "groq-openai-gpt-oss-20b-vs-xai-grok-4-20",
-    "title": "openai/gpt-oss-20b vs Grok 4.20",
-    "modelA": "groq-openai-gpt-oss-20b",
-    "modelB": "xai-grok-4-20"
-  },
-  {
-    "slug": "groq-openai-gpt-oss-120b-vs-xai-grok-4-20",
-    "title": "openai/gpt-oss-120b vs Grok 4.20",
-    "modelA": "groq-openai-gpt-oss-120b",
-    "modelB": "xai-grok-4-20"
   },
   {
     "slug": "mistral-zai-glm-5-3-vs-mistral-zai-glm-5-4",

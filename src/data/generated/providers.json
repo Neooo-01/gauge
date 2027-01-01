@@ -56,11 +56,11 @@
     "provider": "xai",
     "label": "xAI (Grok)",
     "website": "https://docs.x.ai/docs/models",
-    "modelCount": 9,
+    "modelCount": 10,
     "cheapestModel": {
-      "slug": "xai-grok-4-20",
-      "name": "Grok 4.20",
-      "blendedPer1M": 1.5625
+      "slug": "xai-grok-5-beta",
+      "name": "Grok 5 Beta",
+      "blendedPer1M": 1.5
     },
     "maxContextTokens": 1000000
   },
@@ -121,7 +121,7 @@
     "provider": "together_ai",
     "label": "Together AI",
     "website": "https://www.together.ai/pricing",
-    "modelCount": 35,
+    "modelCount": 36,
     "cheapestModel": {
       "slug": "together-ai-arize-ai-qwen-2-1-5b-instruct",
       "name": "arize-ai/qwen-2-1.5b-instruct",

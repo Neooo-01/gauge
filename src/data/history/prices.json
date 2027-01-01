@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-10-23",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "active": [
     "anthropic-claude-fable-5",
     "anthropic-claude-fable-5-1",
@@ -352,6 +352,7 @@
     "together-ai-minimaxai-minimax-m3-1-flash",
     "together-ai-moonshotai-kimi-k3",
     "together-ai-moonshotai-kimi-k3-1-pro",
+    "together-ai-moonshotai-kimi-k3-1-pro-spot",
     "together-ai-nvidia-nemotron-3-5-super-vl",
     "together-ai-qwen-qwen3-5-9b",
     "together-ai-qwen-qwen3-6-plus",
@@ -375,6 +376,7 @@
     "xai-grok-4-5",
     "xai-grok-4-6",
     "xai-grok-4-7",
+    "xai-grok-5-beta",
     "xai-grok-build-latest"
   ],
   "series": {
@@ -3254,6 +3256,11 @@
         "2026-12-29",
         0.075,
         0.3
+      ],
+      [
+        "2027-01-01",
+        0.09,
+        0.36
       ]
     ],
     "together-ai-deepseek-ai-deepseek-v4-pro-0813": [
@@ -3387,6 +3394,13 @@
         "2026-11-04",
         2.0,
         10.0
+      ]
+    ],
+    "together-ai-moonshotai-kimi-k3-1-pro-spot": [
+      [
+        "2027-01-01",
+        1.0,
+        5.0
       ]
     ],
     "together-ai-nvidia-nemotron-3-5-super-vl": [
@@ -3643,6 +3657,13 @@
         "2026-10-23",
         2.0,
         6.0
+      ]
+    ],
+    "xai-grok-5-beta": [
+      [
+        "2027-01-01",
+        1.0,
+        3.0
       ]
     ],
     "xai-grok-build-0-1": [
@@ -5747,6 +5768,11 @@
       "providerLabel": "Together AI",
       "provider": "together_ai"
     },
+    "together-ai-moonshotai-kimi-k3-1-pro-spot": {
+      "name": "moonshotai/Kimi-K3.1-Pro-spot",
+      "providerLabel": "Together AI",
+      "provider": "together_ai"
+    },
     "together-ai-nvidia-nemotron-3-5-super-vl": {
       "name": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
       "providerLabel": "Together AI",
@@ -5909,6 +5935,11 @@
     },
     "xai-grok-4-7": {
       "name": "Grok 4.7",
+      "providerLabel": "xAI (Grok)",
+      "provider": "xai"
+    },
+    "xai-grok-5-beta": {
+      "name": "Grok 5 Beta",
       "providerLabel": "xAI (Grok)",
       "provider": "xai"
     },

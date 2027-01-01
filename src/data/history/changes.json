@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "events": [
+    {
+      "date": "2027-01-01",
+      "type": "new",
+      "slug": "xai-grok-5-beta",
+      "name": "Grok 5 Beta",
+      "provider": "xai",
+      "providerLabel": "xAI (Grok)",
+      "inputNew": 1.0,
+      "outputNew": 3.0
+    },
+    {
+      "date": "2027-01-01",
+      "type": "price",
+      "slug": "together-ai-deepseek-ai-deepseek-v4-1-flash-1214-spot",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+      "provider": "together_ai",
+      "providerLabel": "Together AI",
+      "inputOld": 0.075,
+      "inputNew": 0.09,
+      "outputOld": 0.3,
+      "outputNew": 0.36,
+      "changePct": 20.0,
+      "review": false
+    },
     {
       "date": "2026-12-31",
       "type": "removed",
