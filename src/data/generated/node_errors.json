@@ -1389,7 +1389,7 @@
     "slug": "err-http2-origin-length",
     "group": "node",
     "area": "HTTP/2",
-    "summary": "HTTP/2 ORIGIN frames are limited to a length of 16382 bytes.",
+    "summary": "HTTP/2 ORIGIN frames are limited to a length of 16384 bytes.",
     "details": [],
     "cause": "Node.js raises this from its HTTP/2 code when the condition above is met. The stack trace shows which call triggered it.",
     "fix": "Check the order of operations on the HTTP/2 session and stream: send headers once, don't write after the stream ends or is closed, and listen for 'error' on both the session and every stream.",
